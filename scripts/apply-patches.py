@@ -556,6 +556,47 @@ PATCHES = [
      "\n"
      "  TIMING_LOG(AIT_EXPLORER, TIMER_STOP);\n"),
 
+    # A computer player garrisons every city. The stock AI above the easy levels builds a defender
+    # only once it sees a threat, and counts on the soldiers it starts with; here everyone starts
+    # with a single Settlers unit, so its cities stood empty for the whole early game.
+    ("ai/default/daimilitary.c",
+     "  if (has_handicap(pplayer, H_DANGER) && 0 == total_danger) {\n"
+     "    /* Has to have some danger\n"
+     "     * Otherwise grave_danger will be ignored. */\n"
+     "    city_data->danger = 1;\n"
+     "  } else {\n",
+     "  if (has_handicap(pplayer, H_DANGER) && 0 == total_danger) {\n"
+     "    /* Has to have some danger\n"
+     "     * Otherwise grave_danger will be ignored. */\n"
+     "    city_data->danger = 1;\n"
+     "  } else if (0 == total_danger && !dai_city_has_garrison(pcity)) {\n"
+     "    /* An empty city is always worth one defender */\n"
+     "    city_data->danger = 1;\n"
+     "  } else {\n"),
+    ("ai/default/daimilitary.c",
+     "static unsigned int assess_danger(struct ai_type *ait,\n"
+     "                                  const struct civ_map *nmap,\n"
+     "                                  struct city *pcity,\n"
+     "                                  player_unit_list_getter ul_cb);\n",
+     "/**********************************************************************//**\n"
+     "  Does a soldier able to defend stand in the city?\n"
+     "**************************************************************************/\n"
+     "static bool dai_city_has_garrison(const struct city *pcity)\n"
+     "{\n"
+     "  unit_list_iterate(city_tile(pcity)->units, punit) {\n"
+     "    if (!unit_has_type_flag(punit, UTYF_CIVILIAN) && 0 < unit_type_get(punit)->defense_strength\n"
+     "        && unit_owner(punit) == city_owner(pcity)) {\n"
+     "      return TRUE;\n"
+     "    }\n"
+     "  } unit_list_iterate_end;\n"
+     "  return FALSE;\n"
+     "}\n"
+     "\n"
+     "static unsigned int assess_danger(struct ai_type *ait,\n"
+     "                                  const struct civ_map *nmap,\n"
+     "                                  struct city *pcity,\n"
+     "                                  player_unit_list_getter ul_cb);\n"),
+
     # The server ships as a fake .so in the app's native library directory,
     # the only place Android lets an app exec from.
     ("client/connectdlg_common.c",

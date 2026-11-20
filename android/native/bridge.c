@@ -833,6 +833,19 @@ static void can_add(struct sb *a, const char *id, const char *name)
   close_obj(a, "},");
 }
 
+/* Terrain changes say what the tile is now and what it becomes, so the page can name the work */
+static void can_terr(struct sb *a, const char *id, const struct terrain *from,
+                     const struct terrain *to)
+{
+  sb_add(a, "{\"id\":\"%s\",", id);
+  kv(a, "from", terrain_rule_name(from));
+  if (to != NULL) {
+    kv(a, "to", terrain_rule_name(to));
+    kv(a, "toName", terrain_name_translation(to));
+  }
+  close_obj(a, "},");
+}
+
 static void sync_can(struct unit *u)
 {
   struct sb a = SB_INIT;
@@ -874,13 +887,13 @@ static void sync_can(struct unit *u)
     can_add(&a, "cleanup", extra_name_translation(e));
   }
   if (can_unit_do_activity(m, u, ACTIVITY_CULTIVATE)) {
-    can_add(&a, "cultivate", NULL);
+    can_terr(&a, "cultivate", tile_terrain(t), tile_terrain(t)->cultivate_result);
   }
   if (can_unit_do_activity(m, u, ACTIVITY_PLANT)) {
-    can_add(&a, "plant", NULL);
+    can_terr(&a, "plant", tile_terrain(t), tile_terrain(t)->plant_result);
   }
   if (can_unit_do_activity(m, u, ACTIVITY_TRANSFORM)) {
-    can_add(&a, "transform", NULL);
+    can_terr(&a, "transform", tile_terrain(t), tile_terrain(t)->transform_result);
   }
   if (can_unit_do_autosettlers(u)) {
     can_add(&a, "auto", NULL);

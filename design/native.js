@@ -10,7 +10,7 @@ const DS = ['Перемирие', 'Война', 'Прекращение огня
 const dsColor = { 1: 'var(--red)', 3: 'var(--green)', 4: 'var(--green)', 2: 'var(--gold)', 0: 'var(--gold)' };
 const CLAUSE = { advance: 0, gold: 1, map: 2, seamap: 3, ceasefire: 5, peace: 6, alliance: 7, vision: 8, embassy: 9, cancel: 11 };
 const ACTIVITY = { 1: 'work', 2: 'work', 3: 'work', 4: 'fortify', 5: 'sentry', 6: 'work', 9: 'work', 10: 'fortify', 11: 'work', 12: 'work', 13: 'work', 14: 'work', 15: 'work' };
-statusText.work = 'Работает';
+statusText.work = 'Работает'; statusText.auto = 'Улучшает землю сам'; statusText.scout = 'Разведывает сам';
 
 /* ---------- Rules ---------- */
 // What a building does, in a sentence or two from the ruleset's help: enough to choose between a
@@ -101,7 +101,7 @@ function applyUnits(d) {
   d.forEach(n => {
     let u = G.units.find(x => x.id === n.id);
     const type = R.units[n.type].rule, moves = n.mf / R.frag;
-    const status = n.ord ? 'goto' : n.ssa ? 'auto' : ACTIVITY[n.act] || (n.done && n.mf > 0 ? 'skip' : '');
+    const status = n.ord ? 'goto' : n.ssa === 2 ? 'scout' : n.ssa ? 'auto' : ACTIVITY[n.act] || (n.done && n.mf > 0 ? 'skip' : '');
     if (!u) { u = { id: n.id, x: n.x, y: n.y, path: null }; G.units.push(u); }
     else if (u.x !== n.x || u.y !== n.y) {
       const ox = u.x, oy = u.y; u.x = n.x; u.y = n.y;
@@ -507,19 +507,24 @@ sendUnit = (u, path, dest) => {
   else send('goto', u.id, end.x, end.y);
   renderHud(); invalidate();
 };
-const ORDER_NAMES = { road: 'Дорога', irrigate: 'Орошение', mine: 'Шахта', fortress: 'Укрепление', cleanup: 'Очистка', cultivate: 'Возделать', plant: 'Посадить', transform: 'Преобразить', fortify: 'Укрепиться', sentry: 'Часовой', autowork: 'Авторабота', autoexplore: 'Авторазведка', pillage: 'Разграбить', homecity: 'Сменить родной город', upgrade: 'Улучшить', home: 'В город', join: 'Войти в город' };
+const ORDER_NAMES = { road: 'Дорога', irrigate: 'Орошение', mine: 'Шахта', fortress: 'Укрепление', cleanup: 'Очистка', cultivate: 'Расчистить', plant: 'Посадить', transform: 'Преобразить', fortify: 'Укрепиться', sentry: 'Часовой', autowork: 'Автоулучшение', autoexplore: 'Разведка', pillage: 'Разграбить', homecity: 'Сменить родной город', upgrade: 'Улучшить', home: 'В город', join: 'Войти в город' };
+// Changing the terrain is named by what happens to the tile: «Вырубить лес», not «Возделать»
+const CLEAR_NAMES = { Forest: 'Вырубить лес', Jungle: 'Вырубить джунгли', Swamp: 'Осушить болото' }, PLANT_NAMES = { Forest: 'Посадить лес', Jungle: 'Вырастить джунгли', Swamp: 'Заболотить' };
+const terrWork = (id, c) => !c || !c.toName ? null : id === 'cultivate' ? CLEAR_NAMES[c.from] || `Расчистить → ${c.toName}` : id === 'plant' ? PLANT_NAMES[c.to] || `Засадить → ${c.toName}` : id === 'transform' ? `Преобразить → ${c.toName}` : null;
 unitActions = u => {
   const can = S.can.get(u.id) || [], has = id => can.find(x => x.id === id), a = { main: [], move: [], work: [], orders: [] };
-  const item = (id, src, extra) => ({ id, name: (src && src.name) || ORDER_NAMES[id] || id, ...extra });
+  const item = (id, src, extra) => ({ id, name: terrWork(id, src) || (src && src.name) || ORDER_NAMES[id] || id, ...extra });
   if (has('found')) a.main.push({ id: 'found', name: 'Основать город', short: 'Основать', primary: true });
   if (has('join')) a.main.push({ id: 'join', name: 'Войти в город', short: 'В город' });
   a.move.push({ id: 'aim', name: 'Идти' });
   if (has('home')) a.move.push(item('home'));
   ['road', 'irrigate', 'mine', 'cultivate', 'plant', 'transform', 'fortress', 'cleanup'].forEach(id => { if (has(id)) a.work.push(item(id, has(id))); });
-  // Automatic means improving the land for workers and exploring the unknown for everyone else
+  // Two different orders with two different names: «Автоулучшение» builds roads, irrigation and mines
+  // without being told, «Разведка» walks into the unknown. Workers get the first, soldiers the second,
+  // Settlers both, and for Settlers neither goes to the quick row, where founding a city belongs
   const d = UNITS[u.type];
-  if (d.work && !d.settle) { if (has('auto')) a.orders.push({ id: 'autowork', name: 'Авторабота', short: 'Авто' }); }
-  else if (has('explore')) a.orders.push({ id: 'autoexplore', name: 'Авторазведка', short: 'Авто' });
+  if (d.work && has('auto')) a.orders.push({ id: 'autowork', name: 'Автоулучшение', short: 'Улучшать', quiet: !!d.settle });
+  if ((!d.work || d.settle) && has('explore')) a.orders.push({ id: 'autoexplore', name: 'Разведка', short: 'Разведка', quiet: !!d.settle });
   a.orders.push({ id: 'wait', name: 'Ждать' });
   if (has('fortify')) a.orders.push(item('fortify'));
   if (has('sentry')) a.orders.push(item('sentry'));
@@ -533,6 +538,12 @@ const orderOf = { autoexplore: 'explore', autowork: 'auto' };
 ['road', 'irrigate', 'mine', 'cultivate', 'plant', 'transform', 'fortress', 'cleanup', 'fortify', 'sentry', 'autoexplore', 'autowork', 'pillage', 'homecity', 'upgrade', 'home', 'skip', 'wait', 'wake', 'join'].forEach(id => {
   ORDER[id] = u => { send('order', u.id, orderOf[id] || id); if (id !== 'wake' && id !== 'homecity' && id !== 'upgrade') selectNext(u.id, id !== 'wait'); };
 });
+['cultivate', 'plant', 'transform'].forEach(id => {
+  const plain = ORDER[id];
+  ORDER[id] = u => { const c = (S.can.get(u.id) || []).find(x => x.id === id); if (c && c.toName) toast(`${terrWork(id, c).split(' → ')[0]}: клетка станет «${c.toName}».`); plain(u); };
+});
+const AUTO_SAYS = { autowork: 'сами строят дороги, орошение и шахты. Отменить: «Отменить приказ».', autoexplore: 'сами открывают карту. Отменить: «Отменить приказ».' };
+['autowork', 'autoexplore'].forEach(id => { const plain = ORDER[id]; ORDER[id] = u => { toast(`${UNITS[u.type].name} ${AUTO_SAYS[id]}`); plain(u); }; });
 ORDER.found = u => send('order', u.id, 'found');
 ORDER.aim = () => { toast('Проведи пальцем от юнита до клетки. Или коснись нужной клетки на карте.'); ui.open = false; renderHud(); };
 ORDER.actionlist = u => { send('focus', u.id); send('actionlist'); };
@@ -602,7 +613,7 @@ cityLook = ct => ({ band: ct.size >= 8 ? 3 : ct.size >= 4 ? 2 : 1, walls: !!ct.w
 const baseGoTo = goTo;
 goTo = name => { if ((name === 'city' || name === 'production') && ui.city) send('cityopts', 0, ui.city); if (name === 'saves') send('saves'); baseGoTo(name); };
 const baseOpenCity = openCity;
-openCity = id => { const c = G.cities.find(x => x.id === id); if (!c) { const o = G.others.find(x => x.id === id); if (o) { const p = S.players.get(o.owner); toast(`${o.name}${p ? ': ' + p.name : ''}, размер ${o.size}.`); } return; } baseOpenCity(id); };
+openCity = id => { const c = G.cities.find(x => x.id === id); if (!c) { const o = G.others.find(x => x.id === id); if (o) { const p = S.players.get(o.owner); toast(`${o.name}${p ? ': ' + p.name : ''}, размер ${o.size}. ${o.occ ? 'В городе стоит гарнизон.' : 'Гарнизона нет.'}`); } return; } baseOpenCity(id); };
 ACT.openCity = a => openCity(+a);
 ACT.buy = () => { const c = city(), it = c.queue[0] && catalogItem(c.queue[0]); if (!it) { toast('Сначала выбери, что строить.'); return; } if (c.bought) { toast('В этом городе сегодня уже покупали.'); return; } const p = buyPrice(c); if (!p) { toast('Сейчас купить нельзя.'); return; } if (p > G.gold) { toast(`Не хватает золота: нужно ${p}, есть ${G.gold}.`); return; } confirmBox(`Купить: ${it.name}?`, `Будет готово к следующему ходу. Цена ${p} золота.`, `Купить за ${p}`, () => send('buy', c.id)); };
 ACT.sellAsk = a => { const d = BUILDINGS[a] || WONDERS[a], c = city(); if (WONDERS[a]) { toast('Чудо света продать нельзя.'); return; } confirmBox(`Продать: ${d.name}?`, `Получишь ${d.cost} золота. Продавать можно одно здание в ход.`, 'Продать', () => send('sell', c.id, d.id), true); };
@@ -698,7 +709,7 @@ function startNewGame() {
   const n = NATIONS[ui.pick];
   // The ruleset goes first: choosing one resets the server settings to their defaults.
   // Classic keeps the first two Civilizations as the reference: Settlers cost 1 population, no Migrants.
-  const cmds = [`/rulesetdir classic`, `/set mapsize XYSIZE`, `/set xsize ${size}`, `/set ysize ${size}`, `/set topology ""`, `/set wrap ""`, `/set aifill ${[3, 5, 7][s.rivals] + 1}`, `/set landmass ${LAND[s.land]}`, `/set generator FRACTAL`, `/set startunits c`, `/set borders EXPAND`, LEVELS[s.hard]];
+  const cmds = [`/rulesetdir classic`, `/set mapsize XYSIZE`, `/set xsize ${size}`, `/set ysize ${size}`, `/set topology ""`, `/set wrap ""`, `/set aifill ${[3, 5, 7][s.rivals] + 1}`, `/set landmass ${LAND[s.land]}`, `/set generator FRACTAL`, `/set startunits c`, `/set borders EXPAND`, `/set citymindist 4`, LEVELS[s.hard]];
   tipsBegin(s.tips);
   G = null; S.game = {}; S.centered = false; ui.screen = 'loading'; ui.from = []; render();
   send('newgame', n ? n[7] : 0, cmds.join('|'));

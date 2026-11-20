@@ -82,7 +82,7 @@ public class FreecivActivity extends Activity {
         // Nation flags are read from the unpacked game data.
         settings.setAllowFileAccess(true);
         settings.setMediaPlaybackRequiresUserGesture(true);
-        web.setBackgroundColor(0xFFF2E8CE);
+        web.setBackgroundColor(0xFF16242E);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.addJavascriptInterface(new Bridge(), "FreecivBridge");
         web.setWebViewClient(new WebViewClient() {

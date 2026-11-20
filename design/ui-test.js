@@ -237,7 +237,7 @@ window.runUiTest = async function runUiTest() {
   });
   await test('Приказ: авторазведка двигает юнит сама', async () => {
     const e = unit('explorer'); e.moves = 3; e.status = ''; f.ui.sel = e.id; f.render();
-    const x = e.x, y = e.y; await tap('Авторазведка'); await wait(500);
+    const x = e.x, y = e.y; await tap('Разведка'); await wait(500);
     assert(e.status === 'auto', e.status); assert(e.x !== x || e.y !== y, 'стоит на месте');
     e.status = '';
   });
@@ -455,7 +455,7 @@ window.runUiTest = async function runUiTest() {
     const c = document.querySelector('#map').getContext('2d'), u = f.G.units[0], had = UNITS[u.type].hp, was = u.hp;
     // Health bars are the only thing on the map drawn as a plain rectangle of exactly this colour
     const realRect = c.fillRect; let bars = 0;
-    c.fillRect = function () { if (String(c.fillStyle).toUpperCase() === PAPER) bars++; return realRect.apply(this, arguments); };
+    c.fillRect = function () { if (String(c.fillStyle).toUpperCase() === HPTRACK) bars++; return realRect.apply(this, arguments); };
     UNITS[u.type].hp = 10; u.hp = 10; centerOn(u.x, u.y); invalidate(); f.draw();
     assert(bars === 0, `у здорового юнита нарисована шкала: ${bars}`);
     u.hp = 4; invalidate(); f.draw();

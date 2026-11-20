@@ -1,0 +1,12 @@
+/deps/
+/freeciv/
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+android/app/src/main/jniLibs/
+android/app/src/main/assets/
+android/app/src/main/java/org/libsdl/
+freeciv-android.apk
+# Screenshots taken while checking a build
+design/sketches/emulator/

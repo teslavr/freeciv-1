@@ -31,9 +31,9 @@ import java.util.zip.ZipInputStream;
 public class FreecivActivity extends Activity {
     private static final String TAG = "Freeciv";
     private static final int CLIENT_STACK = 16 * 1024 * 1024;
-    // Android recreates the activity on changes such as a new font size. The page and the
-    // client hold the running game and client_main can only run once per process, so both
-    // outlive the activity.
+    // Android can still recreate the activity, for a change the manifest does not list or
+    // after destroying it in the background. The page and the client hold the running game
+    // and client_main can only run once per process, so both outlive the activity.
     private static WebView web;
     private static boolean clientStarted;
 

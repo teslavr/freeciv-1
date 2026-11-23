@@ -50,6 +50,10 @@ h1, h2, p { margin: 0; }
 
 /* In-game HUD */
 #hud { position: absolute; inset: 0; pointer-events: none; display: flex; flex-direction: column; }
+/* Every block is a small layer of its own. Left in the full-screen layer of #hud, which a WebView
+   draws in tiles, the bottom bars can appear a second time in the top tile once the window was hidden
+   and shown again (seen with WebView 113 after a change of the system font size). */
+#hud > * { will-change: transform; }
 #hud > * { pointer-events: auto; }
 .top { display: flex; align-items: stretch; gap: 2px; margin: 8px 8px 0; min-height: 52px; border-radius: 14px; background: var(--glass); border: 1px solid var(--rim); }
 .top button { display: flex; align-items: center; gap: 6px; min-height: 52px; padding: 0 10px; font-weight: 600; font-size: 14px; white-space: nowrap; min-width: 48px; justify-content: center; }

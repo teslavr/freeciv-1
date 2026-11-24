@@ -12,6 +12,13 @@ mkdir -p "$ROOT/android/app/src/main/assets/ui/fonts"
 cp "$ROOT"/design/fonts/*.woff2 "$ROOT/android/app/src/main/assets/ui/fonts/"
 cp "$ROOT/design/fonts/fonts.css" "$ROOT/android/app/src/main/assets/ui/fonts.css"
 sed -i '' 's#<link rel="stylesheet" href="https://fonts.googleapis.com/[^"]*">#<link rel="stylesheet" href="fonts.css">#' "$ROOT/android/app/src/main/assets/ui/index.html"
+# The units and towns are pictures of the models in design/models.js; they are rendered again when a model changed
+if [ ! -f "$ROOT/design/sprites/index.js" ] || [ "$ROOT/design/models.js" -nt "$ROOT/design/sprites/index.js" ] || [ "$ROOT/scripts/build-sprites.js" -nt "$ROOT/design/sprites/index.js" ]; then
+  node "$ROOT/scripts/build-sprites.js"
+fi
+rm -rf "$ROOT/android/app/src/main/assets/ui/sprites"
+mkdir -p "$ROOT/android/app/src/main/assets/ui/sprites"
+cp "$ROOT"/design/sprites/*.png "$ROOT/design/sprites/index.js" "$ROOT/android/app/src/main/assets/ui/sprites/"
 echo "sdk.dir=$ANDROID_HOME" > "$ROOT/android/local.properties"
 
 cd "$ROOT/android"

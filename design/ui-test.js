@@ -450,6 +450,25 @@ window.runUiTest = async function runUiTest() {
     assert(idle === 0, `простой: ${idle} кадров`);
     assert(busy <= 14, `слишком часто: ${busy} кадров за 450 мс`);
   });
+  await test('Модели: юнит и город рисуются из готовых картинок', async () => {
+    assert(window.SPRITE_INDEX, 'нет картинок моделей: node scripts/build-sprites.js');
+    assert(modelOf('warriors') === 'Warriors' && modelOf('settlers') === 'Settlers' && modelOf('horsemen') === 'Horsemen', 'модель не найдена');
+    // Every kind of unit the old drawings knew has a model now
+    ['explorer', 'warriors', 'phalanx', 'archers', 'pikemen', 'legion', 'workers', 'diplomat', 'rifle', 'horsemen', 'chariot', 'elephants', 'settlers', 'siege', 'tank', 'sail', 'steam', 'plane', 'missile'].forEach(k => assert(modelOf(k), 'нет модели: ' + k));
+    const fl = window.SPRITE_INDEX.units.Fighter; assert(fl.n === 4 && fl.cols === 5, 'у самолёта не четыре кадра хода');
+    for (let i = 0; i < 60 && (solidSheet('warriors').left || solidSheet('towns').left); i++) await wait(100);
+    assert(!solidSheet('warriors').failed && !solidSheet('warriors').left, 'лист воинов не загрузился');
+    const cv = document.createElement('canvas'); cv.width = 124; cv.height = 112; const x = cv.getContext('2d'); let drawn = 0;
+    const orig = x.drawImage.bind(x); x.drawImage = (...a) => { drawn++; return orig(...a); }; x.translate(62, 80);
+    paintUnit(x, 'warriors', -1, '', false, false, undefined); assert(drawn === 1, 'юнит нарисован не из картинки');
+    paintUnit(x, 'warriors', 3, 'walk', false, false, undefined, false, -1); assert(drawn === 2, 'нет кадра шага влево');
+    paintCity(x, 3, true, true, undefined); assert(drawn === 3, 'город нарисован не из картинки');
+    for (let i = 0; i < 60 && solidSheet('fighter').left; i++) await wait(100);
+    paintUnit(x, 'plane', 7, 'walk', false, false, undefined, false, -1); assert(drawn === 4, 'нет кадра самолёта');
+    // Each owner gets a picture of his own colour, made once
+    const e = window.SPRITE_INDEX.units.Warriors, a = solidFrame(e, 0, '#D9403A'), b = solidFrame(e, 0, '#2F9E44');
+    assert(a && b && a !== b && solidFrame(e, 0, '#D9403A') === a, 'кадр не хранится по цвету владельца');
+  });
   await test('Бой: удары проигрываются, шкалы только у раненых, после боя карта снова в покое', async () => {
     screen('game'); f.ui.sel = null; fx = []; hopping = 0; lastTouch = -1e9;
     const c = document.querySelector('#map').getContext('2d'), u = f.G.units[0], had = UNITS[u.type].hp, was = u.hp;

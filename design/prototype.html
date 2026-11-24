@@ -216,6 +216,7 @@ input[type=text], input[type=search] { display: block; width: 100%; height: 52px
   <div id="toast" role="status" hidden></div>
 </div>
 
+<script src="sprites/index.js"></script>
 <script>
 'use strict';
 /* ---------- Rules data (a small subset of the classic ruleset, enough to exercise the UI) ---------- */
@@ -1112,6 +1113,71 @@ function galley(c, team, row) {
   limb(c, -12, -29, 12, -29, 1.4, M_WOOD);
   c.restore();
 }
+/* ---------- Units and towns as pictures of solid models ----------
+   The models are in design/models.js; scripts/build-sprites.js renders them into the sheets of
+   design/sprites/. A sheet holds a unit standing and at eight moments of its stride (four for wheels,
+   keels and wings), facing right and facing left. A second sheet holds what turns the owner's parts from black to white: added to the first
+   times a colour, it paints the unit for any player. Without the sheets everything is drawn the old way. */
+const SOLID = { sheets: new Map(), frames: new Map() };
+const solidIndex = () => window.SPRITE_INDEX || null;
+function solidSheet(name) {
+  let s = SOLID.sheets.get(name);
+  if (!s) {
+    s = { base: new Image(), own: new Image(), left: 2, failed: false }; SOLID.sheets.set(name, s);
+    const fresh = () => { sprites.clear(); invalidate(); paintIcons(); };
+    s.base.onload = s.own.onload = () => { if (!--s.left) fresh(); };
+    s.base.onerror = s.own.onerror = () => { s.failed = true; fresh(); };
+    s.base.src = `sprites/${name}.png`; s.own.src = `sprites/${name}-own.png`;
+  }
+  return s;
+}
+// A unit the rules name has its own model; any other gets the model of its kind
+const SOLID_KIND = { horsemen: 'Horsemen', settlers: 'Settlers', chariot: 'Chariot', elephants: 'Elephants', siege: 'Catapult', tank: 'Armor', sail: 'Caravel', steam: 'Destroyer', plane: 'Fighter', missile: 'Cruise Missile' };
+// The name of the model that stands for a unit, or null when it has none and is drawn the old way
+function modelOf(rule) {
+  const ix = solidIndex(); if (!ix) return null;
+  const art = artOf(rule), k = ix.units[rule] ? rule : rule === 'Longboat' ? 'Trireme' : SOLID_KIND[art] || MEN_ART[art];
+  return k && ix.units[k] && !solidSheet(ix.units[k].f).failed ? k : null;
+}
+// The pictures were lit and then pressed towards white; the owner's colour is pressed the same way before it is laid on
+const solidTint = hex => { const c = rgbOf(hex).map(v => Math.round(1.6 * v / (255 + 0.6 * v) * 255)); return `rgb(${c[0]},${c[1]},${c[2]})`; };
+// One frame of a sheet painted for one owner, or null while the sheet is on its way
+function solidFrame(e, n, team) {
+  const id = e.f + '|' + n + '|' + team; let cv = SOLID.frames.get(id);
+  if (cv) return cv;
+  const s = solidSheet(e.f); if (s.left || s.failed) return null;
+  if (SOLID.frames.size > 500) SOLID.frames.clear();
+  const sx = (n % e.cols) * e.cw, sy = Math.floor(n / e.cols) * e.ch;
+  cv = document.createElement('canvas'); cv.width = e.cw; cv.height = e.ch;
+  const x = cv.getContext('2d'), put = img => x.drawImage(img, sx, sy, e.cw, e.ch, 0, 0, e.cw, e.ch);
+  put(s.own); x.globalCompositeOperation = 'multiply'; x.fillStyle = solidTint(team); x.fillRect(0, 0, e.cw, e.ch);
+  x.globalCompositeOperation = 'destination-in'; put(s.own);
+  x.globalCompositeOperation = 'lighter'; put(s.base);
+  SOLID.frames.set(id, cv); return cv;
+}
+// Whose unit it is: a ring of the owner's colour on the ground around its feet
+function solidRing(c, r, team) {
+  const a = c.globalAlpha;
+  c.beginPath(); c.ellipse(0, 0, r, r * 0.5, 0, 0, Math.PI * 2); c.fillStyle = team; c.globalAlpha = a * 0.3; c.fill(); c.globalAlpha = a;
+  c.lineWidth = 4.4; c.strokeStyle = 'rgba(16,24,20,.55)'; c.stroke(); c.lineWidth = 2.8; c.strokeStyle = team; c.stroke();
+  c.lineWidth = 0.8; c.strokeStyle = 'rgba(255,255,255,.55)'; c.beginPath(); c.ellipse(0, -0.4, r, r * 0.5, 0, Math.PI * 0.95, Math.PI * 1.75); c.stroke();
+}
+// face: 1 looks to the right, -1 to the left; the two are separate pictures, so that light and shadow stay where the map has them
+function solidUnit(c, rule, frame, pose, team, bare, face) {
+  const k = modelOf(rule); if (!k) return false;
+  // A row of the sheet: the unit standing, then e.n moments of its stride; the game counts a stride in eight
+  const ix = solidIndex(), e = ix.units[k], n = (face < 0 ? e.n + 1 : 0) + (pose === 'walk' && frame >= 0 ? 1 + Math.floor((frame % 8) * e.n / 8) : 0), img = solidFrame(e, n, team);
+  if (!bare) solidRing(c, e.ring, team);
+  if (img) { c.imageSmoothingQuality = 'high'; c.drawImage(img, -e.ox / ix.px, -e.oy / ix.px, e.cw / ix.px, e.ch / ix.px); }
+  return true;
+}
+function solidTown(c, band, walls, capital, team) {
+  const ix = solidIndex(), e = ix && ix.towns; if (!e || solidSheet(e.f).failed) return false;
+  const n = e.order.indexOf(`${band}${capital ? 1 : 0}${walls ? 1 : 0}`); if (n < 0) return false;
+  const img = solidFrame(e, n, team);
+  if (img) { c.imageSmoothingQuality = 'high'; c.drawImage(img, -e.ox / ix.townPx, -e.oy / ix.townPx, e.cw / ix.townPx, e.ch / ix.townPx); }
+  return true;
+}
 // Whose unit it is: the figure stands on a base of the owner's colour, like a piece on a game board
 function paintBase(c, r, team) {
   const ry = r * 0.42, T = Math.PI * 2;
@@ -1121,8 +1187,9 @@ function paintBase(c, r, team) {
   c.fillStyle = 'rgba(255,255,255,.14)'; c.beginPath(); c.ellipse(-r * 0.2, 0.3, r * 0.6, ry * 0.5, 0, 0, T); c.fill();
 }
 // bare: without the base, for a figure that leans and falls in a fight while its base stays on the ground
-function paintUnit(c, rule, frame, pose, muted, fort, owner, bare) {
+function paintUnit(c, rule, frame, pose, muted, fort, owner, bare, face) {
   const type = artOf(rule), ph = frame < 0 ? 0 : frame / 8, p = palette(muted, owner), r = baseOf(rule);
+  if (!solidUnit(c, rule, frame, pose, p.team, bare, face)) {
   if (!bare) paintBase(c, r, p.team);
   const hit = pose === 'hit', walk = pose === 'walk' ? ph * Math.PI * 2 : null, m = manOf(rule), rd = !m && riderOf(rule);
   if (m) man(c, m, p.team, walk, hit ? frame / 7 : null, pose === 'work');
@@ -1130,6 +1197,7 @@ function paintUnit(c, rule, frame, pose, muted, fort, owner, bare) {
   else if (rule === 'Trireme') galley(c, p.team, walk);
   else if (hit) PAINT[type](c, p, 0, '', 0, rule);
   else PAINT[type](c, p, frame < 0 ? 0 : Math.sin(ph * Math.PI * 2) * 0.62, pose, ph, rule);
+  }
   if (fort) for (let i = 0; i < 7; i++) {
     const a = Math.PI * (0.06 + i * 0.147), x = Math.cos(a) * r * 1.02, y = Math.sin(a) * r * 0.5 + 1;
     oval(c, x, y, 4.6, 3.2, i % 2 ? STONE : shade(STONE, -0.14), 1.5);
@@ -1158,6 +1226,7 @@ function garrisonMark(c, X, Y, z) {
 }
 function paintCity(c, band, walls, capital, owner) {
   const n = nation(), own = playerColor(owner);
+  if (solidTown(c, band, walls, capital, own || n[3])) return;
   if (band >= 2) { house(c, -28, -8, 15, 12, '#A44D34'); house(c, 7, -9, 15, 13, '#B9583A'); }
   if (band >= 3) {
     ink(c, 'M-7 -17h14v-20h-14z', '#D7C9A9', 1.8); ink(c, 'M-9 -37q9 -15 18 0z', '#3E8A83', 1.8);
@@ -1201,8 +1270,8 @@ function stamp(c, img, X, Y, s, flip) {
   c.save(); c.translate(X, Y); c.scale(flip ? -s : s, s); c.drawImage(img, -SPRITE_X, -SPRITE_Y, SPRITE_W, SPRITE_H); c.restore();
 }
 function unitSprite(u, s, frame, pose) {
-  const muted = u.moves <= 0 && pose !== 'walk', fort = u.status === 'fortify';
-  return sprite(`${u.type}|${frame}|${pose}|${muted ? 1 : 0}|${fort ? 1 : 0}|${u.owner}${u.bare ? '|bare' : ''}`, s, x => paintUnit(x, u.type, frame, pose, muted, fort, u.owner, u.bare));
+  const muted = u.moves <= 0 && pose !== 'walk', fort = u.status === 'fortify', face = u.face === -1 && modelOf(u.type) ? -1 : 1;
+  return sprite(`${u.type}|${frame}|${pose}|${muted ? 1 : 0}|${fort ? 1 : 0}|${u.owner}${u.bare ? '|bare' : ''}${face < 0 ? '|left' : ''}`, s, x => paintUnit(x, u.type, frame, pose, muted, fort, u.owner, u.bare, face));
 }
 // Portraits in cards and lists use the same drawing as the map
 function paintIcons(root = document) {
@@ -1317,11 +1386,13 @@ function fighterSpot(f, sd, now, o) {
   return [X0 + ux * go, Y0 + uy * go, Y0];
 }
 function drawFighter(c, f, sd, now, ss, bars) {
-  const o = fighterPose(f, sd, now), [X, Y, Y0] = fighterSpot(f, sd, now, o), r = baseOf(sd.type);
-  c.fillStyle = `rgba(10,25,20,${0.3 * o.alpha})`; c.beginPath(); c.ellipse(X + 3 * ss, Y + 4 * ss, r * ss, r * 0.44 * ss, 0, 0, Math.PI * 2); c.fill();
-  const img = unitSprite({ type: sd.type, owner: sd.owner, moves: 1, status: '', bare: true }, ss, o.frame, o.frame < 0 ? '' : 'hit');
-  c.save(); c.globalAlpha = o.alpha; c.translate(X, Y); c.scale(ss, ss); paintBase(c, r, palette(false, sd.owner).team);
-  c.translate(0, -o.hop); c.scale(sd.face, 1); c.rotate(o.lean - o.fall * 1.45);
+  const o = fighterPose(f, sd, now), [X, Y, Y0] = fighterSpot(f, sd, now, o), r = baseOf(sd.type), solid = modelOf(sd.type), team = palette(false, sd.owner).team;
+  if (!solid) { c.fillStyle = `rgba(10,25,20,${0.3 * o.alpha})`; c.beginPath(); c.ellipse(X + 3 * ss, Y + 4 * ss, r * ss, r * 0.44 * ss, 0, 0, Math.PI * 2); c.fill(); }
+  const img = unitSprite({ type: sd.type, owner: sd.owner, moves: 1, status: '', bare: true, face: sd.face }, ss, o.frame, o.frame < 0 ? '' : 'hit');
+  c.save(); c.globalAlpha = o.alpha; c.translate(X, Y); c.scale(ss, ss);
+  if (solid) solidRing(c, solidIndex().units[solid].ring, team); else paintBase(c, r, team);
+  // A model already looks the right way; the old drawings are mirrored, and their lean with them
+  c.translate(0, -o.hop); c.scale(solid ? 1 : sd.face, 1); c.rotate((o.lean - o.fall * 1.45) * (solid ? sd.face : 1));
   c.drawImage(img, -SPRITE_X, -SPRITE_Y, SPRITE_W, SPRITE_H); c.restore();
   if (sd.max && (f.t0 || sd.hp0 < sd.max) && o.alpha > 0.02) bars.push([X, Y0 - topOf(sd.type) * ss, o.hp / sd.max, palette(false, sd.owner).team, o.alpha]);
 }
@@ -2115,16 +2186,18 @@ function draw() {
       c.fillStyle = `rgba(255,255,255,${0.1 + 0.08 * pulse})`; c.fill();
       c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 7; c.stroke(); c.strokeStyle = '#FFFFFF'; c.lineWidth = 2.4; c.stroke();
     }
-    c.fillStyle = 'rgba(10,25,20,.3)'; c.beginPath(); c.ellipse(X + 3 * ss, Y + 4 * ss, baseOf(u.type) * ss, baseOf(u.type) * 0.44 * ss, 0, 0, Math.PI * 2); c.fill();
+    // A model brings its own shadow and the rise and fall of its own stride, and it is never mirrored
+    const solid = !!modelOf(u.type);
+    if (!solid) { c.fillStyle = 'rgba(10,25,20,.3)'; c.beginPath(); c.ellipse(X + 3 * ss, Y + 4 * ss, baseOf(u.type) * ss, baseOf(u.type) * 0.44 * ss, 0, 0, Math.PI * 2); c.fill(); }
     let lift = 0;
     const h0 = hops.get(u);
     if (h0 !== undefined) { const a = (now - h0) / 320; if (a >= 1) hops.delete(u); else { busy = true; if (a > 0) lift = Math.sin(a * Math.PI) * 11; } }
-    if (p.walk) { busy = true; lift = Math.abs(Math.sin(now / STEP_MS * Math.PI)) * 3; }
+    if (p.walk) { busy = true; if (!solid) lift = Math.abs(Math.sin(now / STEP_MS * Math.PI)) * 3; }
     const art = artOf(u.type), cycle = art === 'horsemen' ? 380 : art === 'settlers' ? 620 : 480;
     const frameNo = p.walk ? Math.floor(now / cycle * 8) % 8 : -1, pose = p.walk ? 'walk' : u.status === 'work' ? 'work' : '';
     const breath = pulse * 0.022;
     const img = unitSprite(u, ss, frameNo, pose);
-    c.save(); c.translate(X, Y - lift * ss); c.scale((u.face === -1 ? -1 : 1) * ss, ss * (1 + breath)); c.drawImage(img, -SPRITE_X, -SPRITE_Y, SPRITE_W, SPRITE_H); c.restore();
+    c.save(); c.translate(X, Y - lift * ss); c.scale((u.face === -1 && !solid ? -1 : 1) * ss, ss * (1 + breath)); c.drawImage(img, -SPRITE_X, -SPRITE_Y, SPRITE_W, SPRITE_H); c.restore();
     if (u.status && !isSel) badge(c, X - 22 * ss, Y - 42 * ss - lift * ss, u.status);
     const stack = unitsAt(u.x, u.y).length;
     if (stack > 1 && !(aim && aim.uid === u.id) && !drawn.has(K(u.x, u.y))) { drawn.add(K(u.x, u.y)); const bx = X + 24 * ss, by = Y - 46 * ss - lift * ss; c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.arc(bx, by + 1.6, 10.6, 0, Math.PI * 2); c.fill(); c.beginPath(); c.arc(bx, by, 10, 0, Math.PI * 2); c.fillStyle = GLASS; c.fill(); c.lineWidth = 1.2; c.strokeStyle = 'rgba(255,255,255,.7)'; c.stroke(); c.fillStyle = LIGHT; c.font = `700 12px ${SANS}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(stack, bx, by + 0.5); }
@@ -2176,7 +2249,8 @@ function drawAim(c, aim, now) {
   if (!ok && !wait) { c.lineCap = 'round'; c.beginPath(); c.moveTo(EX - 12 * cam.z, EY - 6 * cam.z); c.lineTo(EX + 12 * cam.z, EY + 6 * cam.z); c.moveTo(EX + 12 * cam.z, EY - 6 * cam.z); c.lineTo(EX - 12 * cam.z, EY + 6 * cam.z); c.stroke(); c.lineCap = 'butt'; }
   if (ok) {
     const ss = unitScale(), dir = (aim.x - aim.y) - (u.x - u.y);
-    c.globalAlpha = 0.62; stamp(c, unitSprite({ ...u, moves: 1, status: '' }, ss, -1, ''), EX, EY, ss, dir ? dir < 0 : u.face === -1); c.globalAlpha = 1;
+    const left = dir ? dir < 0 : u.face === -1;
+    c.globalAlpha = 0.62; stamp(c, unitSprite({ ...u, moves: 1, status: '', face: left ? -1 : 1 }, ss, -1, ''), EX, EY, ss, left && !modelOf(u.type)); c.globalAlpha = 1;
   }
 }
 const miniBase = document.createElement('canvas');

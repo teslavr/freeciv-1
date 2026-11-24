@@ -17,7 +17,7 @@ Licensed under GPL v2 or later, like Freeciv itself. If you share the APK, share
 
 ## Build
 
-Needs Android Studio with NDK 27.1.12297006, plus `brew install meson ninja pkg-config cmake`.
+Needs Android Studio with NDK 27.1.12297006, plus `brew install meson ninja pkg-config cmake node`.
 
     git clone --depth 1 --branch R3_2_6 https://github.com/freeciv/freeciv.git freeciv
     scripts/build-deps.sh
@@ -25,6 +25,9 @@ Needs Android Studio with NDK 27.1.12297006, plus `brew install meson ninja pkg-
 
 `scripts/dev.sh` rebuilds, installs on the connected device or emulator and starts the game.
 `scripts/dev.sh ui` skips the native build when only the page changed.
+
+The units and towns are pictures of solid models. The build renders them with `scripts/build-sprites.js`
+into `design/sprites/` the first time and after a model changed, which takes a few minutes.
 
 ## Layout
 
@@ -34,6 +37,8 @@ Needs Android Studio with NDK 27.1.12297006, plus `brew install meson ninja pkg-
 - `scripts/po2mo.py`: compiles Freeciv's Russian translations without gettext tools
 - `android/`: Gradle project; `FreecivActivity` unpacks game data and hosts the WebView
 - `design/native.js`: connects the interface to the client, replacing the simulated game
+- `design/models.js`: the solid models of every unit and town, and the renderer that draws them
+- `scripts/build-sprites.js`: renders those models into the pictures the game ships
 
 ## Controls
 

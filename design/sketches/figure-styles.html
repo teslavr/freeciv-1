@@ -1,0 +1,209 @@
+<title>Варианты фигур</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: the game's own dark glass. Each set is one block: its figures large across the full width,
+   under them the same piece of the real map beside a short text. One switch changes the map view in
+   every block at once. A single dark look, by choice. */
+:root {
+  color-scheme: dark;
+  --ground: #101C22;
+  --panel: #182830;
+  --rim: rgba(255, 255, 255, .12);
+  --text: #ECF0F2;
+  --soft: #A9B8BF;
+  --gold: #F0C356;
+  --on-gold: #2A1E05;
+  --good: #8FD6A0;
+  --weak: #F2A48F;
+  --font: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--ground); color: var(--text); font: 16px/1.5 var(--font); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--ground); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 22px; }
+h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.1; font-weight: 700; margin: 0; text-wrap: balance; }
+h2 { font-size: 22px; line-height: 1.2; font-weight: 700; margin: 0; }
+p { margin: 0; }
+.lead { color: var(--soft); max-width: 65ch; }
+.lead b { color: var(--text); font-weight: 600; }
+
+.switch { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--ground); padding-block: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.switch .label { color: var(--soft); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.seg { display: flex; background: var(--panel); border: 1px solid var(--rim); border-radius: 13px; padding: 3px; gap: 3px; }
+.seg button { font: 600 15px/1 var(--font); color: var(--soft); background: none; border: 0; border-radius: 10px; min-height: 42px; padding: 0 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--gold); color: var(--on-gold); }
+.seg button:focus-visible { outline: 3px solid #6EC1FF; outline-offset: 1px; }
+
+.set { background: var(--panel); border: 1px solid var(--rim); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.sheet img, .map img { display: block; width: 100%; height: auto; }
+.sheet + .sheet, .walk + .sheet, .sheet + .walk { border-top: 1px solid var(--rim); }
+/* The strides: each walker is a strip of eight frames, played in step with the ground it covers */
+.walk { --u: 1.5; position: relative; overflow: hidden; height: calc(190px * var(--u)); background: linear-gradient(115deg, #86b452, #5f9a44 55%, #cfc283); }
+.walker { position: absolute; left: var(--rest); top: calc(var(--lane) * 1px * var(--u)); width: calc(110px * var(--u)); height: calc(104px * var(--u)); background: var(--strip) 0 0 / calc(880px * var(--u)) 100% no-repeat; }
+.walk.live .walker { left: 0; animation: stride var(--stride, .9s) steps(8) infinite, cross var(--cross, 8s) linear infinite; }
+@keyframes stride { to { background-position-x: calc(-880px * var(--u)); } }
+@keyframes cross { from { left: calc(-110px * var(--u)); } to { left: 100%; } }
+@media (prefers-reduced-motion: reduce) { .walk.live .walker { animation: none; left: var(--rest); } }
+.lower { display: flex; flex-direction: column; min-width: 0; }
+.map { background: #16242E; }
+.body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.name { display: flex; align-items: center; gap: 10px; }
+.letter { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: var(--on-gold); font-weight: 700; font-size: 18px; display: grid; place-items: center; }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; margin: 0; font-size: 15px; }
+.facts dt { font-weight: 600; white-space: nowrap; }
+.facts dd { margin: 0; color: var(--soft); }
+.facts .plus { color: var(--good); }
+.facts .minus { color: var(--weak); }
+@media (min-width: 760px) {
+  .lower { flex-direction: row; align-items: stretch; }
+  .map { flex: 0 0 46%; }
+  .body { justify-content: center; padding: 20px 24px; }
+}
+.note { color: var(--soft); max-width: 65ch; font-size: 15px; }
+.note b { color: var(--text); font-weight: 600; }
+</style>
+
+<div class="wrap">
+  <h1>Варианты фигур</h1>
+  <p class="lead">Отзыв тестировщика: карта выглядит как живопись, а юниты и домики на ней — геометрические и слегка теряются. Ниже четыре набора, нарисованные заново: люди, конь, повозка и города. <b>Первый — объёмные модели</b> с походкой, это другой подход. Остальные три — плоские фигурки на подставке в разной манере. В каждом блоке сверху фигуры крупно, под ними — тот же кусок настоящей карты игры.</p>
+
+  <div class="switch">
+    <span class="label" id="viewLabel">Карта</span>
+    <div class="seg" role="group" aria-labelledby="viewLabel">
+      <button type="button" id="view-near" data-view="near" aria-pressed="true">Вблизи</button>
+      <button type="button" id="view-far" data-view="far" aria-pressed="false">Издали</button>
+      <button type="button" id="view-red" data-view="red" aria-pressed="false">Красный игрок</button>
+    </div>
+  </div>
+
+  <article class="set">
+    <div class="sheet"><img src="figure-redraw/models-sheet.jpg" width="1500" height="820" alt="Набор Г крупно: объёмные модели воина с дубиной, фаланги в бронзовом шлеме, лучника в плаще, легионера с высоким щитом, всадника, разведчика, рабочего, повозки с волом и двух городов"></div>
+    <div class="walk" id="walk" role="img" aria-label="Походка: легионер, лучник, всадник и повозка с волом идут слева направо">
+      <div class="walker" style="--strip: url(figure-redraw/walk-settlers.png); --lane: 0; --rest: 6%" data-speed="24" data-cycle="0.7" data-lead="0.2"></div>
+      <div class="walker" style="--strip: url(figure-redraw/walk-horsemen.png); --lane: 0; --rest: 58%" data-speed="79" data-cycle="0.4" data-lead="0.75"></div>
+      <div class="walker" style="--strip: url(figure-redraw/walk-legion.png); --lane: 84; --rest: 30%" data-speed="60" data-cycle="0.9" data-lead="0.1"></div>
+      <div class="walker" style="--strip: url(figure-redraw/walk-archers.png); --lane: 84; --rest: 76%" data-speed="60" data-cycle="0.9" data-lead="0.55"></div>
+    </div>
+    <div class="sheet"><img src="figure-redraw/models-towns.jpg" width="1680" height="660" alt="Два города из набора Г крупно: фахверковые дома под черепицей и соломой, колодец, бочки, стог; в столице ратуша с крышей цвета игрока и каменная башня с зубцами" loading="lazy"></div>
+    <div class="sheet"><img src="figure-redraw/models-turns.jpg" width="1888" height="600" alt="Легионер и всадник из набора Г в восьми поворотах" loading="lazy"></div>
+    <div class="lower">
+      <div class="map">
+        <img data-view="near" src="figure-redraw/models-near.jpg" width="824" height="700" alt="Набор Г на карте, вблизи">
+        <img data-view="far" src="figure-redraw/models-far.jpg" width="560" height="480" alt="Набор Г на карте, издали" loading="lazy" hidden>
+        <img data-view="red" src="figure-redraw/models-red.jpg" width="524" height="600" alt="Набор Г на карте, красный игрок" loading="lazy" hidden>
+      </div>
+      <div class="body">
+        <div class="name"><span class="letter">Г</span><h2>Объёмные модели</h2></div>
+        <p>Фигуры и дома собраны как настоящие объёмные модели и сняты сверху под тем же углом, что и карта, как спрайты в старых стратегиях. Свет падает слева, на землю ложится тень. Подставки нет: цвет игрока в одежде, на щите и в кольце на земле.</p>
+        <p>Походка вверху не нарисована по кадрам: это та же модель в восьми положениях шага. Так же из неё получаются восемь поворотов.</p>
+        <dl class="facts">
+          <dt class="plus">Плюс</dt><dd>Юниты стоят на земле, дома повёрнуты по сетке карты. Шаг, удар и повороты делаются позой модели, а не новым рисунком.</dd>
+          <dt class="minus">Минус</dt><dd>Лица и руки пока простые. Один кадр рендерится несколько секунд, поэтому картинки нужно готовить заранее при сборке игры, а не на телефоне.</dd>
+        </dl>
+      </div>
+    </div>
+  </article>
+
+  <article class="set">
+    <div class="sheet"><img src="figure-redraw/gouache-sheet.jpg" width="1500" height="820" alt="Набор А крупно: воин, фаланга, лучник, легионер, всадник, разведчик, рабочий, повозка и два города, написанные без линий, со светом и тенью"></div>
+    <div class="lower">
+      <div class="map">
+        <img data-view="near" src="figure-redraw/gouache-near.jpg" width="824" height="700" alt="Набор А на карте, вблизи">
+        <img data-view="far" src="figure-redraw/gouache-far.jpg" width="560" height="480" alt="Набор А на карте, издали" loading="lazy" hidden>
+        <img data-view="red" src="figure-redraw/gouache-red.jpg" width="524" height="600" alt="Набор А на карте, красный игрок" loading="lazy" hidden>
+      </div>
+      <div class="body">
+        <div class="name"><span class="letter">А</span><h2>Гуашь</h2></div>
+        <p>Обычные человеческие пропорции и ни одной линии. Свет падает слева сверху, как на карте, справа ложится тень, поверх видны мазки. У домов мягкие скаты крыш.</p>
+        <dl class="facts">
+          <dt class="plus">Плюс</dt><dd>Ближе всех к живописной карте: фигуры выглядят частью той же картины.</dd>
+          <dt class="minus">Минус</dt><dd>Фигуры тонкие и без контура. Зелёный игрок в лесу заметен слабее, чем в двух других наборах.</dd>
+        </dl>
+      </div>
+    </div>
+  </article>
+
+  <article class="set">
+    <div class="sheet"><img src="figure-redraw/wood-sheet.jpg" width="1500" height="820" alt="Набор Б крупно: точёные деревянные фишки с круглыми головами на подставках-шайбах, игрушечный конь, повозка и города из кубиков"></div>
+    <div class="lower">
+      <div class="map">
+        <img data-view="near" src="figure-redraw/wood-near.jpg" width="824" height="700" alt="Набор Б на карте, вблизи">
+        <img data-view="far" src="figure-redraw/wood-far.jpg" width="560" height="480" alt="Набор Б на карте, издали" loading="lazy" hidden>
+        <img data-view="red" src="figure-redraw/wood-red.jpg" width="524" height="600" alt="Набор Б на карте, красный игрок" loading="lazy" hidden>
+      </div>
+      <div class="body">
+        <div class="name"><span class="letter">Б</span><h2>Деревянные фигурки</h2></div>
+        <p>Точёные расписные фишки, как в настольной игре: корпус-бочонок, круглая голова, подставка-шайба цвета игрока. Конь и вол игрушечные, дома собраны из кубиков.</p>
+        <dl class="facts">
+          <dt class="plus">Плюс</dt><dd>Крупные простые формы хорошо видны издали. Поддерживает идею карты как настольного макета.</dd>
+          <dt class="minus">Минус</dt><dd>Самый игрушечный вид. У фишек нет ног, поэтому шаг придётся показывать покачиванием или прыжком.</dd>
+        </dl>
+      </div>
+    </div>
+  </article>
+
+  <article class="set">
+    <div class="sheet"><img src="figure-redraw/ink-sheet.jpg" width="1500" height="820" alt="Набор В крупно: фигуры и дома, обведённые одной тёмно-коричневой линией и залитые акварелью, со штриховкой в тени"></div>
+    <div class="lower">
+      <div class="map">
+        <img data-view="near" src="figure-redraw/ink-near.jpg" width="824" height="700" alt="Набор В на карте, вблизи">
+        <img data-view="far" src="figure-redraw/ink-far.jpg" width="560" height="480" alt="Набор В на карте, издали" loading="lazy" hidden>
+        <img data-view="red" src="figure-redraw/ink-red.jpg" width="524" height="600" alt="Набор В на карте, красный игрок" loading="lazy" hidden>
+      </div>
+      <div class="body">
+        <div class="name"><span class="letter">В</span><h2>Перо и акварель</h2></div>
+        <p>Всё обведено одной тёмно-коричневой линией одной толщины: люди, кони, повозки, дома. Под линией акварельная заливка, в тени штриховка. Дома фахверковые, под соломой и черепицей.</p>
+        <dl class="facts">
+          <dt class="plus">Плюс</dt><dd>Снимает жалобу на разную обводку. Чёткий силуэт на любой земле и в любом цвете игрока.</dd>
+          <dt class="minus">Минус</dt><dd>На карте линий нет, поэтому рисунок пером выглядит на ней отдельным слоем.</dd>
+        </dl>
+      </div>
+    </div>
+  </article>
+
+  <article class="set">
+    <div class="sheet"><img src="figure-redraw/now-sheet.jpg" width="1500" height="820" alt="Как сейчас, крупно: фигуры из коротких палочек и кругов, дома из коробок с треугольными крышами"></div>
+    <div class="lower">
+      <div class="map">
+        <img data-view="near" src="figure-redraw/now-near.jpg" width="824" height="700" alt="Как сейчас, на карте вблизи">
+        <img data-view="far" src="figure-redraw/now-far.jpg" width="560" height="480" alt="Как сейчас, на карте издали" loading="lazy" hidden>
+        <img data-view="red" src="figure-redraw/now-red.jpg" width="524" height="600" alt="Как сейчас, красный игрок" loading="lazy" hidden>
+      </div>
+      <div class="body">
+        <h2>Для сравнения: сейчас, сборка android13</h2>
+        <p>Фигуры сложены из палочек и кругов, сбоку видна одна нога. Обводка тоньше пикселя, подставка залита цветом игрока без тёмного края.</p>
+      </div>
+    </div>
+  </article>
+
+  <p class="note"><b>Это эскизы, а не готовые наборы.</b> В каждом 8 фигур из примерно 40, и они стоят на месте. Для выбранного набора нужно сделать остальные (колесницы, слонов, осадные машины, корабли, технику), городские стены, шаг и удар. Работа у всех большая. Наборы можно смешивать: например, дома из одного, фигуры из другого.</p>
+</div>
+
+<script>
+(() => {
+  const buttons = [...document.querySelectorAll('.seg button')];
+  function show(view) {
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+    document.querySelectorAll('.map img').forEach(img => { img.hidden = img.dataset.view !== view; });
+    try { localStorage.setItem('figure-view', view); } catch (e) {}
+  }
+  buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
+  let saved = null;
+  try { saved = localStorage.getItem('figure-view'); } catch (e) {}
+  if (saved && buttons.some(b => b.dataset.view === saved)) show(saved);
+  // A walker crosses the stage in a whole number of strides, at the pace its legs make, so the feet do not slide
+  const stage = document.getElementById('walk');
+  function pace() {
+    const W = stage.clientWidth, u = W < 560 ? 1 : 1.5;
+    stage.style.setProperty('--u', u);
+    stage.querySelectorAll('.walker').forEach(el => {
+      const cycle = +el.dataset.cycle, strides = Math.max(1, Math.round((W + 110 * u) / (+el.dataset.speed * u) / cycle));
+      el.style.setProperty('--stride', cycle + 's'); el.style.setProperty('--cross', strides * cycle + 's');
+      el.style.animationDelay = '0s, ' + (-el.dataset.lead * strides * cycle) + 's';
+    });
+    stage.classList.add('live');
+  }
+  pace(); addEventListener('resize', pace);
+})();
+</script>

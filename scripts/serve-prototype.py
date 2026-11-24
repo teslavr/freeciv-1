@@ -9,10 +9,13 @@ PAGE = pathlib.Path(__file__).resolve().parent.parent / "design" / "prototype.ht
 class Handler(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         extra = (PAGE.parent / self.path.lstrip("/")).resolve()
-        if self.path.endswith(".js") and PAGE.parent in extra.parents and extra.is_file():
-            # ui-test.js and the helper scripts next to the sketches
+        if self.path.endswith((".js", ".png")) and PAGE.parent in extra.parents:
+            # ui-test.js, the helper scripts next to the sketches, and the sheets of sprites/
+            if not extra.is_file():
+                self.send_error(404)
+                return
             body = extra.read_bytes()
-            kind = "text/javascript; charset=utf-8"
+            kind = "image/png" if self.path.endswith(".png") else "text/javascript; charset=utf-8"
         else:
             body = PAGE.read_bytes()
             kind = "text/html; charset=utf-8"

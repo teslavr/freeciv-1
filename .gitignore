@@ -10,3 +10,5 @@ android/app/src/main/java/org/libsdl/
 freeciv-android.apk
 # Screenshots taken while checking a build
 design/sketches/emulator/
+# Rendered from design/models.js by scripts/build-sprites.js
+/design/sprites/

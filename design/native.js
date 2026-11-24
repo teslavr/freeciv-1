@@ -73,6 +73,7 @@ function freshGame(w, h) {
 }
 function applyTiles(d) {
   if (!G) return;
+  if (!S.centered) homeSoon();
   const ok = performance.now() - S.started > 1500 && !calm();
   // A whole map at once repaints everything; a few tiles repaint only the pieces of the map that show them
   const few = d.length <= 400; if (!few) AT.reset();
@@ -111,7 +112,19 @@ function applyUnits(d) {
     Object.assign(u, { type, x: n.x, y: n.y, moves, status, owner: n.o, mine: n.o === me, hp: n.hp, vet: n.vet, inside: n.in });
   });
   if (!S.centered) tryCenter();
+  if (!S.centered) homeSoon();
   ping();
+}
+// A saved game can hold towns and not a single unit. Then the view goes to a town, once the first
+// rush of news is over and it is certain that no unit is coming.
+let homeTimer = 0;
+function homeSoon() {
+  clearTimeout(homeTimer);
+  homeTimer = setTimeout(() => {
+    if (!G || S.centered || G.units.some(u => u.mine)) return;
+    const c = G.cities.find(c => c.cap) || G.cities[0];
+    if (c) { S.centered = true; centerOn(c.x, c.y, false); }
+  }, 500);
 }
 function tryCenter() {
   const u = G.units.find(x => x.id === S.focus) || G.units.find(x => x.mine);
@@ -119,6 +132,7 @@ function tryCenter() {
 }
 function applyCities(d) {
   if (!G) return;
+  if (!S.centered) homeSoon();
   const me = S.game.me;
   d.forEach(n => {
     const list = n.o === me ? G.cities : G.others, other = n.o === me ? G.others : G.cities;
@@ -523,7 +537,7 @@ unitActions = u => {
   // without being told, «Разведка» walks into the unknown. Workers get the first, soldiers the second,
   // Settlers both, and for Settlers neither goes to the quick row, where founding a city belongs
   const d = UNITS[u.type];
-  if (d.work && has('auto')) a.orders.push({ id: 'autowork', name: 'Автоулучшение', short: 'Улучшать', quiet: !!d.settle });
+  if (d.work && has('auto')) a.orders.push({ id: 'autowork', name: 'Авто\u00ADулучшение', short: 'Улучшать', quiet: !!d.settle });
   if ((!d.work || d.settle) && has('explore')) a.orders.push({ id: 'autoexplore', name: 'Разведка', short: 'Разведка', quiet: !!d.settle });
   a.orders.push({ id: 'wait', name: 'Ждать' });
   if (has('fortify')) a.orders.push(item('fortify'));

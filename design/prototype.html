@@ -434,7 +434,7 @@ function unitActions(u) {
     a.work.push({ id: 'irrigate', name: 'Орошение', off: imp.includes('irrigate') ? 'Клетка уже орошена.' : t === TERRAIN.m ? 'На горах орошение невозможно.' : null });
     a.work.push({ id: 'mine', name: 'Шахта', off: t === TERRAIN.h || t === TERRAIN.m ? (imp.includes('mine') ? 'Шахта здесь уже есть.' : null) : 'Шахта строится только на холмах и горах.' });
   }
-  if (u.type === 'workers') a.orders.push({ id: 'autowork', name: 'Автоулучшение', short: 'Улучшать' });
+  if (u.type === 'workers') a.orders.push({ id: 'autowork', name: 'Авто\u00ADулучшение', short: 'Улучшать' });
   a.move.push({ id: 'aim', name: 'Идти' }, { id: 'home', name: 'В город', off: G.cities.length ? (here ? 'Юнит уже в городе.' : null) : 'Пока нет ни одного города.' });
   a.orders.push({ id: 'wait', name: 'Ждать' });
   if (d.mil) a.orders.push({ id: 'fortify', name: 'Укрепиться' });

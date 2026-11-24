@@ -35,6 +35,9 @@ print("2 new game over a running one:", js("ui.screen = 'menu'; ui.from = []; re
 print("  ", wait_game(), js(STATE))
 print("3 load over a running one:", js("ui.screen = 'menu'; ui.from = []; render(); const f = S.saves.find(r => /T0002/.test(r.name)) || S.saves[0]; ACT.loadName(f.name); ACT._confirmRun(); return f.name;"))
 print("  ", wait_game(), js(STATE))
+# The save holds a town and no unit: the view must still come to the player's land
+time.sleep(1)
+print("   view on the town:", js("const c = G.cities[0], [x, y] = tileAt(W / 2, centerY()); return c ? Math.max(Math.abs(x - c.x), Math.abs(y - c.y)) <= 1 : 'no town';"))
 pid = subprocess.run([ADB, "shell", "ps -A | grep libfreeciv-server | awk '{print $2}'"], capture_output=True, text=True).stdout.split()
 print("4 server killed:", pid)
 for p in pid:

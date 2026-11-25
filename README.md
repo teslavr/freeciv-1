@@ -53,6 +53,7 @@ On a device or emulator, with the game running:
 
 - `scripts/wv.py 'return G.turn'` runs JavaScript in the page
 - `scripts/play.py` plays a scripted opening, `scripts/autoplay.py 40` plays forty turns against the AI
+- `scripts/aitrial.py hard novice,novice,cheating,cheating` plays games of AI players alone on a server built for this computer by `scripts/build-host-server.sh` and prints how each level did: 200 turns take seconds
 - `scripts/pathcheck.py` compares the turn numbers on paths with real movement
 - `scripts/startcheck.py` tries every way into a game: from the menu, over a running game, loading
 - `scripts/explorecheck.py [turns] [size]` plays turns with all units exploring and prints routes, straight runs and a map of what is open

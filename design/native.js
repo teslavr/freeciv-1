@@ -716,14 +716,20 @@ SCREENS.menu = () => {
 ACT.newGameOpen = () => { if (!R.ready) { toast('Сервер ещё запускается.'); return; } goTo('newgame'); };
 const baseResume = ACT.resume;
 ACT.resume = () => { baseResume(); if (selected()) send('focus', selected().id); };
-const SIZES = [40, 64, 100, 160], LAND = [20, 30, 45], LEVELS = ['/easy', '/normal', '/hard'];
+// The map grows with the number of players, so that everybody has room for about as many towns: a
+// fixed 40 by 40 left each of six players land for three. Tiles of map for one player, by world size:
+const ROOM = [670, 1150, 1800, 2700], LAND = [20, 30, 45];
+const mapSide = (size, players) => Math.min(160, Math.round(Math.sqrt(ROOM[size] * players)));
+// Freeciv's Easy, Normal and Hard play alike. The app takes Novice, Hard and Cheating, and the rules
+// (default/ai_effects.ruleset, changed by scripts/apply-patches.py) set those three apart.
+const LEVELS = ['/novice', '/hard', '/cheating'];
 const isLive = () => !!G && S.game.state === 3;
 function startNewGame() {
-  const s = ui.setup, size = SIZES[s.size];
+  const s = ui.setup, players = [3, 5, 7][s.rivals] + 1, size = mapSide(s.size, players);
   const n = NATIONS[ui.pick];
   // The ruleset goes first: choosing one resets the server settings to their defaults.
   // Classic keeps the first two Civilizations as the reference: Settlers cost 1 population, no Migrants.
-  const cmds = [`/rulesetdir classic`, `/set mapsize XYSIZE`, `/set xsize ${size}`, `/set ysize ${size}`, `/set topology ""`, `/set wrap ""`, `/set aifill ${[3, 5, 7][s.rivals] + 1}`, `/set landmass ${LAND[s.land]}`, `/set generator FRACTAL`, `/set startunits c`, `/set borders EXPAND`, `/set citymindist 4`, LEVELS[s.hard]];
+  const cmds = [`/rulesetdir classic`, `/set mapsize XYSIZE`, `/set xsize ${size}`, `/set ysize ${size}`, `/set topology ""`, `/set wrap ""`, `/set aifill ${players}`, `/set landmass ${LAND[s.land]}`, `/set generator FRACTAL`, `/set startunits c`, `/set borders EXPAND`, `/set citymindist 4`, LEVELS[s.hard]];
   tipsBegin(s.tips);
   G = null; S.game = {}; S.centered = false; ui.screen = 'loading'; ui.from = []; render();
   send('newgame', n ? n[7] : 0, cmds.join('|'));

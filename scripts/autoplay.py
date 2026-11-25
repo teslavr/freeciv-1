@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plays many turns against the AI through the interface and reports trouble. Usage: autoplay.py [turns]"""
+"""Plays many turns against the AI through the interface and reports trouble. Usage: autoplay.py [turns] [size] [level]"""
 import json
 import os
 import subprocess
@@ -9,6 +9,7 @@ import time
 WV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wv.py")
 TURNS = int(sys.argv[1]) if len(sys.argv) > 1 else 30
 SIZE = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+LEVEL = int(sys.argv[3]) if len(sys.argv) > 3 else 1  # 0 easy, 1 normal, 2 hard
 TIMEOUT = 120
 
 
@@ -43,7 +44,7 @@ for (let i = 0; i < 200 && G.turn === t; i++) await sleep(150);
 return JSON.stringify({ turn: G.turn, ms: Math.round(performance.now() - t0), gold: G.gold, cities: G.cities.length, units: G.units.filter(x => x.mine).length, foreign: G.units.length - G.units.filter(x => x.mine).length, others: G.others.length, met: met.length, tech: G.techs.length, year: G.year, journal: G.journal.length, notes });
 """
 
-print(js("ui.setup = { hard: 1, size: %d, rivals: 1, land: 1 }; ui.pick = NATIONS.findIndex(n => S.pickable.has(n[7])); ACT.startGame(); if (document.querySelector('#okBtn')) ACT._confirmRun(); return 'start';" % SIZE))
+print(js("ui.setup = { hard: %d, size: %d, rivals: 1, land: 1 }; ui.pick = NATIONS.findIndex(n => S.pickable.has(n[7])); ACT.startGame(); if (document.querySelector('#okBtn')) ACT._confirmRun(); return 'start';" % (LEVEL, SIZE)))
 t0 = time.time()
 while time.time() - t0 < 40 and js("return ui.screen === 'game' && !!G && G.units.length > 0;") != "true":
     time.sleep(0.5)

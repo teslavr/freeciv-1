@@ -1959,7 +1959,7 @@ const AT = (() => {
         if (ex.includes('Ruins')) { builds.push(['ruin', X, Y]); spots.push([X, Y]); }
         if (ex.includes('Fortress') || ex.includes('Fort')) { builds.push(['fort', X, Y, G.owners ? G.owners.get(tk) : undefined]); spots.push([X, Y]); }
         if (ex.includes('Pollution') || ex.includes('Fallout')) fields.push([X, Y, 0, tk + 1]);
-        const res = ex.find(r => RES[r]); if (res) { medals.push([X + 16, Y - 6, res]); spots.push([X + 16, Y - 6]); }
+        const res = ex.find(r => RES[r]), mx = X + (ex.includes('Hut') ? 32 : 16), my = Y - (ex.includes('Hut') ? 2 : 6); if (res) { medals.push([mx, my, res]); spots.push([mx, my]); }
       }
     }
     const blocked = (t, x, y) => avoid.some(p => Math.abs(p[0] - x) < p[2] && Math.abs(p[1] - y) < p[3]) || spots.some(p => Math.abs(p[0] - x) < 17 && Math.abs(p[1] - y) < 12) || pads.some(p => Math.abs(p[0] - x) < 54 && Math.abs(p[1] - y - 2) < 30);

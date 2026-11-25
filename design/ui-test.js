@@ -357,12 +357,18 @@ window.runUiTest = async function runUiTest() {
     await tap('Война'); await tap('Объявить войну'); assert(f.G.rivals[0].state === 'Война', f.G.rivals[0].state);
     await tap('Мир'); assert(f.G.rivals[0].state === 'Мир', 'мир');
   });
-  await test('Казна: ползунки всегда дают 100% и не выше лимита', async () => {
+  await test('Казна: ползунки дают 100%, наука меняется с налогами, роскошь только руками', async () => {
     f.ui.screen = 'game'; f.ui.from = []; f.goTo('economy'); audit('Казна');
     const set = async (k, v) => { const s = document.querySelector('#rate-' + k); s.value = v; s.dispatchEvent(new Event('input', { bubbles: true })); await frame(); };
     await set('lux', 30); let r = f.G.rates; assert(r.tax + r.lux + r.sci === 100, JSON.stringify(r));
     await set('sci', 60); r = f.G.rates; assert(r.tax + r.lux + r.sci === 100 && r.sci === 60, JSON.stringify(r));
     await set('tax', 60); r = f.G.rates; assert(r.tax + r.lux + r.sci === 100 && Math.max(r.tax, r.lux, r.sci) <= 60, JSON.stringify(r));
+    // science and taxes trade with each other, luxury stays where the player put it
+    await set('sci', 30); r = f.G.rates; assert(r.lux === 30 && r.sci === 30 && r.tax === 40, JSON.stringify(r));
+    await set('tax', 20); r = f.G.rates; assert(r.lux === 30 && r.sci === 50 && r.tax === 20, JSON.stringify(r));
+    await set('sci', 10); r = f.G.rates; assert(r.lux === 30 && r.tax === 60 && r.sci === 10, 'наука отдаёт налогам: ' + JSON.stringify(r));
+    await set('lux', 0); r = f.G.rates; assert(r.lux === 0 && r.tax === 60 && r.sci === 40, JSON.stringify(r));
+    await set('sci', 0); r = f.G.rates; assert(r.lux === 0 && r.tax === 60 && r.sci === 40, 'налоги на лимите, наука не ниже: ' + JSON.stringify(r));
     const s = document.querySelector('#rate-tax').getBoundingClientRect(); assert(s.height >= 44, 'ползунок низкий');
     await tap('Сменить'); audit('Правительство'); await tap('Монархия'); assert(/изучи/.test(toastText()), toastText()); await tap('Закрыть');
   });

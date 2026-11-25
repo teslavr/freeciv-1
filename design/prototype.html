@@ -1766,15 +1766,24 @@ const AT = (() => {
     pts.forEach(p => { c.fillStyle = '#c8c2b4'; c.fillRect(p[0] - 2.8, p[1] - 6.5, 3, 7.5); c.fillStyle = '#8f8a80'; c.fillRect(p[0] + 0.2, p[1] - 6.5, 2.6, 7.5); c.fillStyle = '#c8c2b4'; c.fillRect(p[0] - 2.8, p[1] - 8, 1.6, 1.6); c.fillRect(p[0] + 1.2, p[1] - 8, 1.6, 1.6); });
     c.strokeStyle = '#4a3524'; c.lineWidth = 1; ln(c, x, y - 1, x, y - 12); c.fillStyle = col; c.beginPath(); c.moveTo(x, y - 12); c.lineTo(x + 7, y - 9.8); c.lineTo(x, y - 7.6); c.closePath(); c.fill();
   }
+  // A village has to be found on a busy map: a trodden clearing, three huts with a dark outline and a red pennant
   function village(c, x0, y0) {
-    c.globalAlpha = 1; shade(c, x0 + 3, y0 + 2.5, 13, 3.6, 0.22);
-    [[-6, 0, 1], [6, 3, 0.85]].forEach(([ox, oy, k]) => {
-      const x = x0 + ox, y = y0 + oy;
+    c.globalAlpha = 1; shade(c, x0 + 2, y0 + 3, 26, 9.5, 0.2);
+    c.fillStyle = 'rgba(214,186,128,.85)'; c.beginPath(); c.ellipse(x0, y0 + 1, 23, 8.5, 0, 0, TAU); c.fill();
+    c.strokeStyle = 'rgba(120,92,52,.55)'; c.lineWidth = 1; c.stroke();
+    const hut = (x, y, k) => {
+      const out = () => { c.lineJoin = 'round'; c.strokeStyle = '#24180F'; c.lineWidth = 1.6; c.stroke(); };
+      c.beginPath(); c.rect(x - 4 * k, y - 4 * k, 8 * k, 5 * k); out();
       c.fillStyle = '#c9a66b'; c.fillRect(x - 4 * k, y - 4 * k, 4 * k, 5 * k); c.fillStyle = '#9c7c4a'; c.fillRect(x, y - 4 * k, 4 * k, 5 * k);
-      c.fillStyle = '#e3c878'; c.beginPath(); c.moveTo(x - 6 * k, y - 4 * k); c.lineTo(x, y - 11 * k); c.lineTo(x, y - 4 * k); c.closePath(); c.fill();
-      c.fillStyle = '#b3964e'; c.beginPath(); c.moveTo(x, y - 4 * k); c.lineTo(x, y - 11 * k); c.lineTo(x + 6 * k, y - 4 * k); c.closePath(); c.fill();
-      c.fillStyle = '#33261f'; c.fillRect(x - 1 * k, y - 2.6 * k, 2 * k, 3.6 * k);
-    });
+      c.beginPath(); c.moveTo(x - 6.5 * k, y - 3.6 * k); c.lineTo(x, y - 12 * k); c.lineTo(x + 6.5 * k, y - 3.6 * k); c.closePath(); out();
+      c.fillStyle = '#ecd27e'; c.beginPath(); c.moveTo(x - 6.5 * k, y - 3.6 * k); c.lineTo(x, y - 12 * k); c.lineTo(x, y - 3.6 * k); c.closePath(); c.fill();
+      c.fillStyle = '#b3964e'; c.beginPath(); c.moveTo(x, y - 3.6 * k); c.lineTo(x, y - 12 * k); c.lineTo(x + 6.5 * k, y - 3.6 * k); c.closePath(); c.fill();
+      c.fillStyle = '#33261f'; c.fillRect(x - 1 * k, y - 2.4 * k, 2 * k, 3.4 * k);
+    };
+    hut(x0 - 11, y0 + 1, 1.55); hut(x0 + 12, y0 + 3, 1.35);
+    c.strokeStyle = '#24180F'; c.lineWidth = 1.6; ln(c, x0 + 1, y0 - 3, x0 + 1, y0 - 27);
+    c.fillStyle = '#d23a2a'; c.beginPath(); c.moveTo(x0 + 1.5, y0 - 27); c.lineTo(x0 + 13, y0 - 23.5); c.lineTo(x0 + 1.5, y0 - 20); c.closePath(); c.fill(); c.lineWidth = 1; c.stroke();
+    hut(x0 + 1, y0 + 7, 1.7);
   }
   function ruin(c, x, y) {
     c.globalAlpha = 1; shade(c, x + 2, y + 1.5, 13, 3.2, 0.2);
@@ -1946,7 +1955,7 @@ const AT = (() => {
       if (imp.includes('irrigate')) fields.push([X, Y, ex && ex.includes('Farmland')]);
       if (imp.includes('mine')) { builds.push(['mine', X, Y]); spots.push([X, Y]); }
       if (ex) {
-        if (ex.includes('Hut')) { builds.push(['hut', X, Y]); spots.push([X, Y]); }
+        if (ex.includes('Hut')) { builds.push(['hut', X, Y]); spots.push([X, Y], [X - 14, Y + 2], [X + 14, Y + 2], [X, Y - 14]); }
         if (ex.includes('Ruins')) { builds.push(['ruin', X, Y]); spots.push([X, Y]); }
         if (ex.includes('Fortress') || ex.includes('Fort')) { builds.push(['fort', X, Y, G.owners ? G.owners.get(tk) : undefined]); spots.push([X, Y]); }
         if (ex.includes('Pollution') || ex.includes('Fallout')) fields.push([X, Y, 0, tk + 1]);
@@ -2971,12 +2980,16 @@ function renderDeal() {
   const d = ui.deal, n = NATIONS[d.n], stepper = (k, name, val) => `<div class="label">${name}</div><div class="row" style="grid-template-columns:64px 1fr 64px;align-items:center"><button class="btn" aria-label="Меньше: ${name}" data-act="dealStep" data-arg="${k}:-10">−10</button><b class="num" style="text-align:center;font-size:18px">${val} золота</b><button class="btn" aria-label="Больше: ${name}" data-act="dealStep" data-arg="${k}:10">+10</button></div>`;
   modal(`<h2>Сделка: ${n[0]}</h2>${stepper('give', 'Ты даёшь', d.give)}${stepper('get', 'Ты получаешь', d.get)}<div class="row c3"><button class="btn tall" data-act="closeModal">Отмена</button><button class="btn tall main span2" data-act="dealSend">Предложить</button></div>`);
 }
+// Science and taxes trade with each other; luxury moves only when the player moves it, and it takes from taxes
 function normalize(changed) {
-  const r = G.rates, others = Object.keys(r).filter(k => k !== changed);
+  const r = G.rates, max = GOVS[G.gov].max, room = k => max - r[k];
   let over = r.tax + r.lux + r.sci - 100;
-  const order = ['lux', 'tax', 'sci'].filter(k => others.includes(k)), max = GOVS[G.gov].max;
-  order.forEach(k => { if (over > 0) { const c = Math.min(r[k], over); r[k] -= c; over -= c; } });
-  order.slice().reverse().forEach(k => { if (over < 0) { const c = Math.min(max - r[k], -over); r[k] += c; over += c; } });
+  const give = k => { if (over > 0) { const c = Math.min(r[k], over); r[k] -= c; over -= c; } else if (over < 0) { const c = Math.min(room(k), -over); r[k] += c; over += c; } };
+  if (changed === 'tax') give('sci');
+  else if (changed === 'sci') give('tax');
+  else if (changed === 'lux') { give('tax'); if (over < 0) give('sci'); }
+  else { ['tax', 'sci', 'lux'].forEach(k => { r[k] = Math.min(r[k], max); }); over = r.tax + r.lux + r.sci - 100; give('tax'); give('sci'); give('lux'); }
+  if (changed && over) r[changed] -= over;   // the partner is at its limit: the moved slider stops there
 }
 
 /* ---------- Event wiring ---------- */

@@ -90,10 +90,15 @@ find flags -name "*-large.png" -delete
 find flags -name "*-shield*" -delete
 find amplio2 misc buildings wonders nation -name "*.png" -delete 2>/dev/null || true
 cd "$ROOT"
-LOCALE="$STAGE/freeciv/locale/ru/LC_MESSAGES"
-mkdir -p "$LOCALE"
-python3 "$ROOT/scripts/po2mo.py" "$ROOT/freeciv/translations/core/ru.po" "$LOCALE/freeciv-core.mo"
-python3 "$ROOT/scripts/po2mo.py" "$ROOT/freeciv/translations/nations/ru.po" "$LOCALE/freeciv-nations.mo"
+# Freeciv's own translations for every interface language (English is Freeciv's source and needs none)
+for LNG in ru de fr es pt_BR it pl uk tr id ja ko zh_CN; do
+  LOCALE="$STAGE/freeciv/locale/$LNG/LC_MESSAGES"
+  mkdir -p "$LOCALE"
+  # android/translations/<lang>.po adds what the player sees and Freeciv has not translated (nation names) and fixes wrong entries
+  EXTRA=(); for F in "$ROOT/android/translations/$LNG.po" "$ROOT/android/translations/$LNG"-*.po; do [ -f "$F" ] && EXTRA+=("$F"); done
+  python3 "$ROOT/scripts/po2mo.py" "$ROOT/freeciv/translations/core/$LNG.po" "$LOCALE/freeciv-core.mo" ${EXTRA[@]+"${EXTRA[@]}"}
+  python3 "$ROOT/scripts/po2mo.py" "$ROOT/freeciv/translations/nations/$LNG.po" "$LOCALE/freeciv-nations.mo" ${EXTRA[@]+"${EXTRA[@]}"}
+done
 rm -f "$ASSETS/fcdata.zip"
 (cd "$STAGE" && zip -q -r -9 "$ASSETS/fcdata.zip" freeciv)
 du -sh "$STAGE/freeciv" "$ASSETS/fcdata.zip" "$JNILIBS"/*

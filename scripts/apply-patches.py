@@ -7,6 +7,41 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "freeciv"
 
 PATCHES = [
+    # The nation picker offers every nation, ancient and modern, not only the 50 of the Core set
+    ('data/default/nationlist.ruleset',
+     '[nset_core]\nname      = _("?nationset:Core")\nrule_name = "core"\n; /* TRANS: Description of \'Core\' nation set in default rulesets.\n; If you have translated all of the nations in the extended set, not\n; just these core nations, feel free to discard the words about\n; localization, rather than translating literally. */\ndescription = _("\\\nA small set of playable nations that should be fully localized into \\\nlanguages other than English.\\\n")\n[nset_extended]\nname      = _("?nationset:Extended")\nrule_name = "all"\n; /* TRANS: Description of the \'Extended\' nation set in default rulesets,\n; which contains all nations that come with Freeciv.\n; If you have only translated the Core nations, replace this\n; description to say so rather than making it a literal translation.\n; Conversely, if you have translated everything, you can get rid of the\n; caveat about localization. */\ndescription = _("\\\nThe complete set of playable nations; this allows for larger games or more \\\nvariety, but not all of these may have been localized into languages other \\\nthan English.\\\n")\n',
+     '; Freeciv for Android: every nation can be chosen, so the complete set comes first (the first set is the default)\n[nset_extended]\nname      = _("?nationset:Extended")\nrule_name = "all"\n; /* TRANS: Description of the \'Extended\' nation set in default rulesets,\n; which contains all nations that come with Freeciv.\n; If you have only translated the Core nations, replace this\n; description to say so rather than making it a literal translation.\n; Conversely, if you have translated everything, you can get rid of the\n; caveat about localization. */\ndescription = _("\\\nThe complete set of playable nations; this allows for larger games or more \\\nvariety, but not all of these may have been localized into languages other \\\nthan English.\\\n")\n[nset_core]\nname      = _("?nationset:Core")\nrule_name = "core"\n; /* TRANS: Description of \'Core\' nation set in default rulesets.\n; If you have translated all of the nations in the extended set, not\n; just these core nations, feel free to discard the words about\n; localization, rather than translating literally. */\ndescription = _("\\\nA small set of playable nations that should be fully localized into \\\nlanguages other than English.\\\n")\n'),
+    # Modern countries whose Freeciv city lists were short get more of their real towns
+    ('data/nation/rwandan.ruleset',
+     ' "Gikongoro",\n "Umutara"\n',
+     ' "Gikongoro",\n "Umutara",\n "Nyagatare",\n "Kayonza",\n "Ngoma",\n "Kirehe",\n "Bugesera",\n "Nyamagabe",\n "Nyaruguru",\n "Karongi",\n "Rutsiro",\n "Nyamasheke",\n "Gicumbi",\n "Gatsibo",\n "Rulindo",\n "Gakenke",\n "Kamonyi"\n'),
+    ('data/nation/tunisian.ruleset',
+     '  "Al Munastir",\n  "Al Mahdiyah"\n',
+     '  "Al Munastir",\n  "Al Mahdiyah",\n "Ariana",\n "Ben Arous",\n "Hammamet",\n "Jendouba",\n "Siliana",\n "Zaghouan",\n "Kebili",\n "Sidi Bouzid",\n "Djerba",\n "Tabarka",\n "Carthage (ocean)"\n'),
+    ('data/nation/peruvian.ruleset',
+     ' "Puno",\n "Tumbes"\n',
+     ' "Puno",\n "Tumbes",\n "Chincha Alta",\n "Huaraz",\n "Moquegua",\n "Puerto Maldonado",\n "Tarapoto",\n "Moyobamba",\n "Chachapoyas",\n "Abancay",\n "Huancavelica",\n "Cerro de Pasco",\n "Jaén",\n "Huacho",\n "Paita (ocean)",\n "Ilo (ocean)",\n "Pisco (ocean)"\n'),
+    ('data/nation/thai.ruleset',
+     ' "Thammarat",\n "Phuket"\n',
+     ' "Thammarat",\n "Phuket",\n "Nonthaburi",\n "Nakhon Si Thammarat",\n "Ubon Ratchathani",\n "Nakhon Sawan",\n "Ayutthaya (river)",\n "Sukhothai",\n "Krabi (ocean)",\n "Rayong (ocean)",\n "Trang",\n "Yala",\n "Nakhon Pathom",\n "Ratchaburi",\n "Mae Hong Son (mountains)",\n "Nan",\n "Loei"\n'),
+    ('data/nation/algerian.ruleset',
+     ' "El Oued",\n "Bordj Omar Driss"\n',
+     ' "El Oued",\n "Bordj Omar Driss",\n "Blida",\n "Batna",\n "Djelfa",\n "Skikda (ocean)",\n "Tébessa",\n "Tiaret",\n "Mostaganem (ocean)",\n "Tizi Ouzou",\n "Médéa",\n "Ouargla",\n "Laghouat",\n "Jijel (ocean)",\n "Mascara",\n "Saïda",\n "Khenchela"\n'),
+    ('data/nation/botswanan.ruleset',
+     ' "Etsha",\n "Gumare"\n',
+     ' "Etsha",\n "Gumare",\n "Lobatse",\n "Selebi-Phikwe",\n "Jwaneng",\n "Orapa",\n "Letlhakane",\n "Kasane (river)",\n "Mahalapye",\n "Ramotswa",\n "Tonota",\n "Bobonong",\n "Shakawe (river)",\n "Moshupa",\n "Tlokweng"\n'),
+    ('data/nation/dominican.ruleset',
+     ' "Rosalie",\n "Pont Cassé"\n',
+     ' "Rosalie",\n "Pont Cassé",\n "Scotts Head (ocean)",\n "Delices",\n "Grand Fond",\n "Petite Savanne",\n "Bioche",\n "Penville",\n "Vieille Case",\n "Thibaud",\n "Laudat (mountains)",\n "Trafalgar",\n "Giraudel",\n "Morne Prosper"\n'),
+    ('data/nation/korean.ruleset',
+     ' "Kaesong",\n "Kanggye"\n',
+     ' "Kaesong",\n "Kanggye",\n "Seoul (river)",\n "Busan (ocean)",\n "Incheon (ocean)",\n "Daejeon",\n "Ulsan (ocean)",\n "Suwon",\n "Changwon",\n "Pohang (ocean)",\n "Gangneung",\n "Mokpo (ocean)",\n "Yeosu (ocean)",\n "Gyeongju",\n "Andong",\n "Chuncheon",\n "Jeju (ocean)"\n'),
+    ('data/nation/malaysian.ruleset',
+     ' "Sibu",\n "Sandakan"\n',
+     ' "Sibu",\n "Sandakan",\n "Shah Alam",\n "Subang Jaya",\n "Seri Kembangan",\n "Kajang",\n "Bintulu",\n "Tawau",\n "Lahad Datu",\n "Kuala Kangsar",\n "Teluk Intan",\n "Batu Pahat",\n "Kluang",\n "Temerloh",\n "Langkawi (ocean)",\n "Cyberjaya"\n'),
+    ('data/nation/southsudanese.ruleset',
+     ' "Busilia",\n "Ujugo"\n',
+     ' "Busilia",\n "Ujugo",\n "Bentiu",\n "Renk",\n "Nasir",\n "Akobo",\n "Pibor",\n "Mundri",\n "Maridi",\n "Tonj",\n "Gogrial",\n "Yirol",\n "Leer",\n "Fangak",\n "Ayod",\n "Pochalla"\n'),
     # A player's city does not pick its next build by itself: with nothing ordered it stays on
     # Coinage and the interface marks it. A worklist of only Coinage means the player chose it, and
     # it stays. AI players keep the stock behaviour.

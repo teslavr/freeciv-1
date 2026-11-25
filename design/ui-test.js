@@ -1,5 +1,5 @@
 // Drives design/prototype.html with touch-type pointer events and checks every screen.
-// Run in the page: const r = await fetch('/ui-test.js').then(r => r.text()); eval(r); await runUiTest()
+// Open the page as /?lang=ru, then run in it: const r = await fetch('/ui-test.js').then(r => r.text()); eval(r); await runUiTest()
 window.runUiTest = async function runUiTest() {
   const f = window.__fc, results = [], sizeIssues = [];
   const realCapture = Element.prototype.setPointerCapture;
@@ -16,7 +16,9 @@ window.runUiTest = async function runUiTest() {
   const label = el => (el.getAttribute('aria-label') || el.textContent || el.id || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 40);
   const btn = text => {
     const list = controls().filter(el => el.tagName !== 'INPUT');
-    return list.find(el => label(el) === text) || list.find(el => label(el).startsWith(text)) || list.find(el => label(el).includes(text));
+    // In another language the button carries the translation of the Russian label
+    for (const t of [text, L(text)]) { const el = list.find(el => label(el) === t) || list.find(el => label(el).startsWith(t)) || list.find(el => label(el).includes(t)); if (el) return el; }
+    return null;
   };
   // A tap only counts if the element is really on top at its centre, like a finger would find it.
   async function tap(text) {

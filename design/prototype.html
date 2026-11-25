@@ -207,7 +207,7 @@ input[type=text], input[type=search] { display: block; width: 100%; height: 52px
 </style>
 
 <div id="app">
-  <canvas id="map" aria-label="Карта мира"></canvas>
+  <canvas id="map"></canvas>
   <div id="hud"></div>
   <div id="chip" hidden></div>
   <div id="screen" hidden></div>
@@ -216,6 +216,7 @@ input[type=text], input[type=search] { display: block; width: 100%; height: 52px
   <div id="toast" role="status" hidden></div>
 </div>
 
+<script src="i18n.js"></script>
 <script src="sprites/index.js"></script>
 <script>
 'use strict';
@@ -282,7 +283,7 @@ const NATIONS = [
 
 /* ---------- State ---------- */
 let G = null;                       // the saved game
-const ui = { screen: 'menu', from: [], sel: null, aim: null, open: false, city: null, cityTab: 'main', prodTab: 'units', sort: 'size', filter: 'all', nationQ: '', region: 'Все', pick: null,
+const ui = { screen: 'menu', from: [], sel: null, aim: null, open: false, city: null, cityTab: 'main', prodTab: 'units', sort: 'size', filter: 'all', nationQ: '', region: N_('Все'), pick: null,
   setup: { hard: 1, size: 0, rivals: 1, land: 1, tips: 1 } };
 const settings = { grid: false, warn: true, autosave: true, follow: true, askBuild: true };
 let memorySaves = [];
@@ -290,10 +291,9 @@ const cam = { x: 0, y: 0, z: 1 };
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return (m === 1 && h !== 11) ? a : (m >= 2 && m <= 4 && (h < 12 || h > 14)) ? b : c; };
 const turnsWord = n => `${n} ${plural(n, 'ход', 'хода', 'ходов')}`;
 const tilesWord = n => `${n} ${plural(n, 'клетка', 'клетки', 'клеток')}`;
-let yearText = y => y < 0 ? `${-y} до н. э.` : `${y} н. э.`;
+let yearText = y => y < 0 ? L`${-y} до н. э.` : L`${y} н. э.`;
 
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
@@ -336,10 +336,10 @@ function newGame(opts) {
   const rivalPool = NATIONS.map((_, i) => i).filter(i => i !== opts.nation).slice(0, [3, 5, 7][opts.rivals]);
   G = { n, map, seen: new Array(n * n).fill(0), units: [], cities: [], imp: {}, turn: 1, year: -4000, gold: 50, rates: { tax: 40, lux: 0, sci: 60 }, gov: 'despotism', techs: [],
     research: { cur: 'pottery', goal: 'monarchy', bulbs: 0 }, journal: [], nation: opts.nation, nextId: 1, nextCity: 0, offer: null,
-    rivals: rivalPool.map(i => ({ n: i, met: false, state: 'Нет контакта', techs: ['horse', 'masonry', 'alphabet', 'bronze'].sort(() => 0.5 - rngPick()), gold: 80, embassy: false })) };
+    rivals: rivalPool.map(i => ({ n: i, met: false, state: N_('Нет контакта'), techs: ['horse', 'masonry', 'alphabet', 'bronze'].sort(() => 0.5 - rngPick()), gold: 80, embassy: false })) };
   ['explorer', 'settlers', 'settlers', 'workers', 'warriors'].forEach(t => addUnit(t, sx, sy));
   reveal(sx, sy, 3);
-  log('main', `Племя ${nation()[0]} начинает путь.`, null);
+  log('main', L`Племя ${nation()[0]} начинает путь.`, null);
   ui.sel = G.units[0].id; ui.aim = null; ui.open = false; ui.city = null;
   centerOn(sx, sy, false);
 }
@@ -383,7 +383,7 @@ function pathInfo(u, path) {
   });
   return { tiles: path.length, turns: turn, stops };
 }
-const pathText = (u, path) => { const i = pathInfo(u, path); return `${tilesWord(i.tiles)} · ${i.turns === 1 ? 'в этот ход' : 'дойдёт за ' + turnsWord(i.turns)}`; };
+const pathText = (u, path) => { const i = pathInfo(u, path); return `${tilesWord(i.tiles)} · ${i.turns === 1 ? L('в этот ход') : L`дойдёт за ${turnsWord(i.turns)}`}`; };
 // Numbers on the map: where each turn ends, and the total at the target when it takes more than one
 function pathMarks(u, path) {
   const i = pathInfo(u, path), end = path[path.length - 1];
@@ -428,45 +428,45 @@ function unitActions(u) {
   const d = UNITS[u.type], t = T(u.x, u.y), imp = G.imp[K(u.x, u.y)] || '', here = cityAt(u.x, u.y);
   const a = { main: [], move: [], work: [], orders: [] };
   const tooClose = G.cities.some(c => Math.max(Math.abs(c.x - u.x), Math.abs(c.y - u.y)) < 3);
-  if (u.type === 'settlers') a.main.push({ id: 'found', name: 'Основать город', short: 'Основать', primary: true, off: tooClose ? 'Слишком близко к другому городу. Нужно минимум 3 клетки.' : null });
-  if (u.type === 'explorer') a.orders.push({ id: 'autoexplore', name: 'Разведка', short: 'Разведка' });
+  if (u.type === 'settlers') a.main.push({ id: 'found', name: L('Основать город'), short: L('Основать'), primary: true, off: tooClose ? L('Слишком близко к другому городу. Нужно минимум 3 клетки.') : null });
+  if (u.type === 'explorer') a.orders.push({ id: 'autoexplore', name: L('Разведка'), short: L('Разведка') });
   if (u.type === 'workers' || u.type === 'settlers') {
-    a.work.push({ id: 'road', name: 'Дорога', off: imp.includes('road') ? 'Дорога здесь уже есть.' : null });
-    a.work.push({ id: 'irrigate', name: 'Орошение', off: imp.includes('irrigate') ? 'Клетка уже орошена.' : t === TERRAIN.m ? 'На горах орошение невозможно.' : null });
-    a.work.push({ id: 'mine', name: 'Шахта', off: t === TERRAIN.h || t === TERRAIN.m ? (imp.includes('mine') ? 'Шахта здесь уже есть.' : null) : 'Шахта строится только на холмах и горах.' });
+    a.work.push({ id: 'road', name: L('Дорога'), off: imp.includes('road') ? L('Дорога здесь уже есть.') : null });
+    a.work.push({ id: 'irrigate', name: L('Орошение'), off: imp.includes('irrigate') ? L('Клетка уже орошена.') : t === TERRAIN.m ? L('На горах орошение невозможно.') : null });
+    a.work.push({ id: 'mine', name: L('Шахта'), off: t === TERRAIN.h || t === TERRAIN.m ? (imp.includes('mine') ? L('Шахта здесь уже есть.') : null) : L('Шахта строится только на холмах и горах.') });
   }
-  if (u.type === 'workers') a.orders.push({ id: 'autowork', name: 'Авто\u00ADулучшение', short: 'Улучшать' });
-  a.move.push({ id: 'aim', name: 'Идти' }, { id: 'home', name: 'В город', off: G.cities.length ? (here ? 'Юнит уже в городе.' : null) : 'Пока нет ни одного города.' });
-  a.orders.push({ id: 'wait', name: 'Ждать' });
-  if (d.mil) a.orders.push({ id: 'fortify', name: 'Укрепиться' });
-  else a.orders.push({ id: 'sentry', name: 'Часовой' });
-  a.orders.push({ id: 'skip', name: 'Пропустить' });
+  if (u.type === 'workers') a.orders.push({ id: 'autowork', name: L('Авто\u00ADулучшение'), short: L('Улучшать') });
+  a.move.push({ id: 'aim', name: L('Идти') }, { id: 'home', name: L('В город'), off: G.cities.length ? (here ? L('Юнит уже в городе.') : null) : L('Пока нет ни одного города.') });
+  a.orders.push({ id: 'wait', name: L('Ждать') });
+  if (d.mil) a.orders.push({ id: 'fortify', name: L('Укрепиться') });
+  else a.orders.push({ id: 'sentry', name: L('Часовой') });
+  a.orders.push({ id: 'skip', name: L('Пропустить') });
   return a;
 }
-const statusText = { goto: 'В пути', auto: 'Автоматически', fortify: 'Укреплён', sentry: 'Часовой', work: 'Работает', skip: 'Пропускает ход' };
+const statusText = { goto: L('В пути'), auto: L('Автоматически'), fortify: L('Укреплён'), sentry: L('Часовой'), work: L('Работает'), skip: L('Пропускает ход') };
 const ORDER = {
-  aim(u) { toast('Проведи пальцем от юнита до клетки. Или коснись нужной клетки на карте.'); ui.open = false; renderHud(); },
+  aim(u) { toast(L('Проведи пальцем от юнита до клетки. Или коснись нужной клетки на карте.')); ui.open = false; renderHud(); },
   wait(u) { u.waited = true; selectNext(u.id); },
   skip(u) { u.status = 'skip'; selectNext(u.id); },
-  fortify(u) { u.status = 'fortify'; toast(`${UNITS[u.type].name}: укрепление.`); selectNext(u.id); },
-  sentry(u) { u.status = 'sentry'; toast(`${UNITS[u.type].name}: на посту.`); selectNext(u.id); },
-  autoexplore(u) { u.status = 'auto'; autoExplore(u); toast('Разведчик исследует карту сам.'); selectNext(u.id); },
-  autowork(u) { u.status = 'auto'; toast('Рабочие улучшают клетки сами.'); selectNext(u.id); },
-  road(u) { startWork(u, 'road', 'Дорога'); }, irrigate(u) { startWork(u, 'irrigate', 'Орошение'); }, mine(u) { startWork(u, 'mine', 'Шахта'); },
+  fortify(u) { u.status = 'fortify'; toast(L`${UNITS[u.type].name}: укрепление.`); selectNext(u.id); },
+  sentry(u) { u.status = 'sentry'; toast(L`${UNITS[u.type].name}: на посту.`); selectNext(u.id); },
+  autoexplore(u) { u.status = 'auto'; autoExplore(u); toast(L('Разведчик исследует карту сам.')); selectNext(u.id); },
+  autowork(u) { u.status = 'auto'; toast(L('Рабочие улучшают клетки сами.')); selectNext(u.id); },
+  road(u) { startWork(u, 'road', L('Дорога')); }, irrigate(u) { startWork(u, 'irrigate', L('Орошение')); }, mine(u) { startWork(u, 'mine', L('Шахта')); },
   home(u) {
     let best = null, bp = null;
     G.cities.forEach(c => { const p = findPath(u, c.x, c.y); if (p && (!bp || p.length < bp.length)) { best = c; bp = p; } });
-    if (!best) { toast('До городов нет пути по суше.'); return; }
+    if (!best) { toast(L('До городов нет пути по суше.')); return; }
     ui.open = false; sendUnit(u, bp);
   },
   found(u) {
     const list = nation()[6];
-    modal(`<h2>Новый город</h2><label class="label" for="cityname">Название</label>
+    modal(`<h2>${L('Новый город')}</h2><label class="label" for="cityname">${L('Название')}</label>
       <input id="cityname" type="text" value="${esc(list[G.nextCity % list.length])}" maxlength="24" autocomplete="off">
-      <div class="row c3"><button class="btn" data-act="closeModal">Отмена</button><button class="btn main span2" id="doFound" data-act="foundCity">Основать</button></div>`);
+      <div class="row c3"><button class="btn" data-act="closeModal">${L('Отмена')}</button><button class="btn main span2" id="doFound" data-act="foundCity">${L('Основать')}</button></div>`);
   }
 };
-function startWork(u, what, name) { u.status = 'work'; u.work = what; toast(`${name}: будет готово к следующему ходу.`); selectNext(u.id); }
+function startWork(u, what, name) { u.status = 'work'; u.work = what; toast(L`${name}: будет готово к следующему ходу.`); selectNext(u.id); }
 function autoExplore(u) {
   let best = null, bd = 1e9;
   for (let y = 0; y < G.n; y++) for (let x = 0; x < G.n; x++) {
@@ -485,7 +485,7 @@ function makeCity(u, name) {
   G.units = G.units.filter(x => x.id !== u.id);
   G.imp[K(c.x, c.y)] = 'road'; AT.touch(c.x, c.y, true);
   reveal(c.x, c.y, 2); assignWorkers(c);
-  log('city', `Основан город ${c.name}.`, { city: c.id });
+  log('city', L`Основан город ${c.name}.`, { city: c.id });
   selectNext(); return c;
 }
 
@@ -500,7 +500,7 @@ function cityTiles(c) {
   return out;
 }
 let tileYield = (x, y) => { const t = T(x, y), imp = G.imp[K(x, y)] || '', v = t.y.slice(); if (imp.includes('irrigate')) v[0]++; if (imp.includes('mine')) v[1]++; if (imp.includes('road') && t.cost !== Infinity) v[2]++; return v; };
-const GOALS = { food: { name: 'Рост', note: 'больше еды', w: [3, 1, 1] }, shields: { name: 'Производство', note: 'больше щитов', w: [1, 3, 1] }, sci: { name: 'Наука', note: 'больше торговли', w: [1, 1, 3] }, gold: { name: 'Золото', note: 'больше торговли', w: [1, 1, 3] } };
+const GOALS = { food: { name: L('Рост'), note: L('больше еды'), w: [3, 1, 1] }, shields: { name: L('Производство'), note: L('больше щитов'), w: [1, 3, 1] }, sci: { name: L('Наука'), note: L('больше торговли'), w: [1, 1, 3] }, gold: { name: L('Золото'), note: L('больше торговли'), w: [1, 1, 3] } };
 function assignWorkers(c) {
   if (!c.gov.on) return;
   const w = GOALS[c.gov.goal].w, tiles = cityTiles(c).filter(p => !G.cities.some(o => o !== c && o.worked.includes(K(p[0], p[1]))));
@@ -524,8 +524,8 @@ function builtAnywhere(k) { return G.cities.some(c => c.buildings.includes(k)); 
 function endTurn() {
   if (settings.warn && idleUnits().some(u => !u.waited) && !ui.forceEnd) {
     const n = idleUnits().length;
-    modal(`<h2>Завершить ход?</h2><p class="sub">У ${n} ${plural(n, 'юнита', 'юнитов', 'юнитов')} ещё есть ходы.</p>
-      <div class="row c2"><button class="btn tall" data-act="closeNext">К юниту</button><button class="btn tall main" id="endAnyway" data-act="endAnyway">Завершить</button></div>`);
+    modal(`<h2>${L('Завершить ход?')}</h2><p class="sub">${L`У ${n} ${plural(n, 'юнита', 'юнитов', 'юнитов')} ещё есть ходы.`}</p>
+      <div class="row c2"><button class="btn tall" data-act="closeNext">${L('К юниту')}</button><button class="btn tall main" id="endAnyway" data-act="endAnyway">${L('Завершить')}</button></div>`);
     return;
   }
   ui.forceEnd = false;
@@ -535,15 +535,15 @@ function endTurn() {
     const y = cityYield(c);
     gold += y.gold; bulbs += y.sci;
     c.food += y.surplus;
-    if (c.food >= (c.size + 1) * 10) { c.size++; c.food = 0; assignWorkers(c); log('city', `${c.name} вырос до размера ${c.size}.`, { city: c.id }); }
-    else if (c.food < 0) { c.food = 0; if (c.size > 1) { c.size--; assignWorkers(c); log('war', `В городе ${c.name} голод, население уменьшилось.`, { city: c.id }); } }
+    if (c.food >= (c.size + 1) * 10) { c.size++; c.food = 0; assignWorkers(c); log('city', L`${c.name} вырос до размера ${c.size}.`, { city: c.id }); }
+    else if (c.food < 0) { c.food = 0; if (c.size > 1) { c.size--; assignWorkers(c); log('war', L`В городе ${c.name} голод, население уменьшилось.`, { city: c.id }); } }
     c.shields += y.shields;
     const q = c.queue[0], it = q && catalogItem(q);
     if (it && c.shields >= it.cost) {
       c.shields -= it.cost; c.queue.shift();
-      if (UNITS[q.k]) { const nu = addUnit(q.k, c.x, c.y); log('city', `${c.name}: готово — ${it.name}.`, { unit: nu.id }); }
-      else { c.buildings.push(q.k); log('city', `${c.name}: построено — ${it.name}.`, { city: c.id }); }
-      if (!c.queue.length) { log('city', `${c.name}: очередь пуста, выбери, что строить.`, { city: c.id }); }
+      if (UNITS[q.k]) { const nu = addUnit(q.k, c.x, c.y); log('city', L`${c.name}: готово — ${it.name}.`, { unit: nu.id }); }
+      else { c.buildings.push(q.k); log('city', L`${c.name}: построено — ${it.name}.`, { city: c.id }); }
+      if (!c.queue.length) { log('city', L`${c.name}: очередь пуста, выбери, что строить.`, { city: c.id }); }
     }
   });
   G.gold += gold;
@@ -552,7 +552,7 @@ function endTurn() {
   if (G.research.cur && G.research.bulbs >= techCost()) learn(G.research.cur);
   G.units.forEach(u => {
     u.moves = UNITS[u.type].moves; u.waited = false;
-    if (u.status === 'work') { const k = K(u.x, u.y); G.imp[k] = (G.imp[k] || '') + ' ' + u.work; AT.touch(u.x, u.y, true); u.status = ''; log('city', `Рабочие закончили работу на клетке.`, { unit: u.id }); }
+    if (u.status === 'work') { const k = K(u.x, u.y); G.imp[k] = (G.imp[k] || '') + ' ' + u.work; AT.touch(u.x, u.y, true); u.status = ''; log('city', L('Рабочие закончили работу на клетке.'), { unit: u.id }); }
     if (u.status === 'skip') u.status = '';
   });
   G.units.filter(u => u.status === 'auto' && u.type === 'workers').forEach(u => {
@@ -569,18 +569,18 @@ function endTurn() {
   const first = idleUnits()[0];
   if (first) { ui.sel = first.id; centerOn(first.x, first.y, true); } else ui.sel = null;
   touched(); idleUnits().forEach((u, i) => hop(u, i * 50));
-  toast(`${yearText(G.year)}. Новый ход.`);
+  toast(L`${yearText(G.year)}. Новый ход.`);
   render(); invalidate();
 }
 function rivalsAct() {
   G.rivals.forEach((r, i) => {
-    if (!r.met && G.turn >= 2 + i * 2) { r.met = true; r.state = 'Мир'; log('dipl', `Встреча с народом: ${NATIONS[r.n][0]}.`, { screen: 'diplomacy' }); }
+    if (!r.met && G.turn >= 2 + i * 2) { r.met = true; r.state = N_('Мир'); log('dipl', L`Встреча с народом: ${NATIONS[r.n][0]}.`, { screen: 'diplomacy' }); }
   });
-  const r = G.rivals.find(r => r.met && r.state === 'Мир');
+  const r = G.rivals.find(r => r.met && r.state === N_('Мир'));
   if (r && !G.offer && G.turn % 3 === 0) {
     const give = Object.keys(TECHS).find(t => G.techs.includes(t) && !r.techs.includes(t)), get = r.techs.find(t => !G.techs.includes(t));
     G.offer = { rival: r.n, give: give || null, giveGold: give ? 0 : 20, get: get || null, getGold: get ? 0 : 30 };
-    log('dipl', `${NATIONS[r.n][0]} предлагает сделку.`, { screen: 'diplomacy' });
+    log('dipl', L`${NATIONS[r.n][0]} предлагает сделку.`, { screen: 'diplomacy' });
   }
 }
 let techCost = () => 30 + G.techs.length * 15;
@@ -592,12 +592,12 @@ function goalSteps(goal) {
 }
 function learn(t) {
   G.techs.push(t); G.research.bulbs = 0;
-  log('sci', `Открыто: ${TECHS[t].name}. ${TECHS[t].gives}.`, { screen: 'research' });
+  log('sci', L`Открыто: ${TECHS[t].name}. ${TECHS[t].gives}.`, { screen: 'research' });
   const steps = goalSteps(G.research.goal);
   G.research.cur = steps[0] || null;
   if (!steps.length) G.research.goal = null;
-  if (!G.research.cur) log('sci', 'Выбери, что изучать дальше.', { screen: 'research' });
-  if (t === 'monarchy') log('main', 'Доступно новое правительство: Монархия.', { screen: 'economy' });
+  if (!G.research.cur) log('sci', L('Выбери, что изучать дальше.'), { screen: 'research' });
+  if (t === 'monarchy') log('main', L('Доступно новое правительство: Монархия.'), { screen: 'economy' });
 }
 let income = () => G.cities.reduce((s, c) => s + cityYield(c).gold, 0);
 let researchTurns = () => { const s = Math.max(1, G.cities.reduce((a, c) => a + cityYield(c).sci, 0)); return Math.max(1, Math.ceil((techCost() - G.research.bulbs) / s)); };
@@ -606,7 +606,7 @@ let researchTurns = () => { const s = Math.max(1, G.cities.reduce((a, c) => a + 
 function allSaves() { try { const s = JSON.parse(localStorage.getItem('fc-saves') || 'null'); if (s) return s; } catch (e) {} return memorySaves; }
 function putSaves(s) { memorySaves = s; try { localStorage.setItem('fc-saves', JSON.stringify(s)); } catch (e) {} }
 function saveGame(auto, name) {
-  const s = allSaves().slice(), rec = { auto, name: name || `${nation()[0]}, ${yearText(G.year)}`, info: `Ход ${G.turn}`, at: Date.now(), game: JSON.parse(JSON.stringify(G)) };
+  const s = allSaves().slice(), rec = { auto, name: name || `${nation()[0]}, ${yearText(G.year)}`, info: L`Ход ${G.turn}`, at: Date.now(), game: JSON.parse(JSON.stringify(G)) };
   s.unshift(rec);
   let autos = 0;
   putSaves(s.filter(r => !r.auto || ++autos <= 3));
@@ -614,6 +614,7 @@ function saveGame(auto, name) {
 
 /* ---------- Map drawing: only redrawn when something changed, so an idle game does no work ---------- */
 const canvas = $('#map'), ctx = canvas.getContext('2d');
+canvas.setAttribute('aria-label', L('Карта мира'));
 let W = 390, H = 844, D = 1, dirty = true, frame = 0, labels = [];
 const MAX_MAP_PIXELS = 2.6e6;
 function resize() {
@@ -644,7 +645,7 @@ function centerOn(x, y, animate) {
 // A city of the player with nothing ordered
 const cityIdle = c => !c.queue.length && !c.gov.on && G.cities.includes(c);
 let allCities = () => G.cities, artOf = type => type, playerColor = o => null, cityLook = ct => ({ band: ct.size >= 6 ? 3 : ct.size >= 3 ? 2 : 1, walls: ct.buildings.includes('walls'), cap: ct.buildings.includes('palace') });
-let queueChanged = c => {}, ratesChanged = () => {}, popText = c => `${c.size * 10} 000 жителей`, cityWorkerTap = null;
+let queueChanged = c => {}, ratesChanged = () => {}, popText = c => L`${c.size * 10} 000 жителей`, cityWorkerTap = null;
 let prodItems = (c, tab) => { const cat = tab === 'units' ? UNITS : tab === 'build' ? BUILDINGS : WONDERS; return Object.keys(cat).filter(k => { const d = cat[k]; if (!available(d)) return false; if (tab !== 'units' && c.buildings.includes(k)) return false; if (tab === 'wonders' && builtAnywhere(k)) return false; return !(tab !== 'units' && c.queue.some(q => q.k === k)); }).map(k => ({ k, cost: cat[k].cost })); };
 const baseCityTiles = cityTiles;
 /* ---------- Art: every figure is painted once into a sprite, after that it is only copied ---------- */
@@ -2330,7 +2331,7 @@ function setAimFromFinger(X, Y) {
 function refreshChip(u, aim) {
   const chip = $('#chip'), { same, path, x, y } = aim;
   chip.className = same ? 'quiet' : path ? '' : 'bad';
-  chip.textContent = same ? 'Отпусти для отмены' : path && path.pending ? 'Считаем путь…' : path ? pathText(u, path) : inMap(x, y) && G.seen[K(x, y)] ? 'Туда не дойти' : 'Неизвестная земля';
+  chip.textContent = same ? L('Отпусти для отмены') : path && path.pending ? L('Считаем путь…') : path ? pathText(u, path) : inMap(x, y) && G.seen[K(x, y)] ? L('Туда не дойти') : L('Неизвестная земля');
 }
 function placeChip(X, Y) {
   const chip = $('#chip'), w = chip.offsetWidth;
@@ -2392,7 +2393,7 @@ function pointerEnd(e) {
     cancelSend();
     if (e.type === 'pointerup' && aim && !aim.same) {
       if (aim.path && (aim.path.length || aim.path.pending)) sendUnit(u, aim.path, aim);
-      else toast('Туда не дойти: нет пути по суше.');
+      else toast(L('Туда не дойти: нет пути по суше.'));
     }
   } else if (mode === 'pending' && e.type === 'pointerup') tapMap(g.x0, g.y0);
 }
@@ -2425,18 +2426,18 @@ function tapMap(X, Y) {
   if (sel) {
     if (!inMap(tx, ty)) return;
     const path = findPath(sel, tx, ty);
-    if (!path || (!path.length && !path.pending)) { ui.aim = null; toast(G.seen[K(tx, ty)] ? 'Туда не дойти: нет пути по суше.' : 'Неизвестная земля: туда пока нет пути.'); renderHud(); invalidate(); return; }
+    if (!path || (!path.length && !path.pending)) { ui.aim = null; toast(G.seen[K(tx, ty)] ? L('Туда не дойти: нет пути по суше.') : L('Неизвестная земля: туда пока нет пути.')); renderHud(); invalidate(); return; }
     ui.aim = { uid: sel.id, x: tx, y: ty, path }; ui.open = false; renderHud(); invalidate(); return;
   }
 }
 function tileInfo(X, Y) {
   const [x, y] = tileAt(X, Y);
-  if (!inMap(x, y) || !G.seen[K(x, y)]) { toast('Эта земля ещё не открыта.'); return; }
+  if (!inMap(x, y) || !G.seen[K(x, y)]) { toast(L('Эта земля ещё не открыта.')); return; }
   const t = T(x, y), v = tileYield(x, y), imp = (G.imp[K(x, y)] || '').trim(), list = unitsAt(x, y), ct = cityAt(x, y);
-  modal(`<h2>${t.name}</h2><p class="sub">Еда ${v[0]} · Щиты ${v[1]} · Торговля ${v[2]}${t.cost === Infinity ? '' : ' · Стоимость хода ' + t.cost}</p>
-    ${imp ? `<p>Улучшения: ${imp.replace('road', 'дорога').replace('irrigate', 'орошение').replace('mine', 'шахта')}</p>` : ''}
-    ${ct ? `<p>Город: ${esc(ct.name)}</p>` : ''}${list.length ? `<p>Юниты: ${list.map(u => UNITS[u.type].name).join(', ')}</p>` : ''}
-    <button class="btn tall" data-act="closeModal">Закрыть</button>`);
+  modal(`<h2>${t.name}</h2><p class="sub">${L`Еда ${v[0]} · Щиты ${v[1]} · Торговля ${v[2]}`}${t.cost === Infinity ? '' : ' · ' + L`Стоимость хода ${t.cost}`}</p>
+    ${imp ? `<p>${L`Улучшения: ${imp.replace('road', L('дорога')).replace('irrigate', L('орошение')).replace('mine', L('шахта'))}`}</p>` : ''}
+    ${ct ? `<p>${L`Город: ${esc(ct.name)}`}</p>` : ''}${list.length ? `<p>${L`Юниты: ${list.map(u => UNITS[u.type].name).join(', ')}`}</p>` : ''}
+    <button class="btn tall" data-act="closeModal">${L('Закрыть')}</button>`);
 }
 
 /* ---------- Bottom-card gesture: swipe up for all actions, swipe down to fold ---------- */
@@ -2535,20 +2536,20 @@ function cityMapTap(e) {
   let best = null, bd = 44;
   cityHit.forEach(t => { const d = Math.hypot(t.X - X, (t.Y - Y) * 1.2); if (d < bd) { bd = d; best = t; } });
   if (!best) return;
-  if (!best.seen) { toast('Эта клетка ещё не открыта.'); return; }
+  if (!best.seen) { toast(L('Эта клетка ещё не открыта.')); return; }
   if (T(best.p[0], best.p[1]) === undefined) return;
   if (cityWorkerTap) { cityWorkerTap(c, best.p[0], best.p[1]); return; }
   const k = K(best.p[0], best.p[1]), i = c.worked.indexOf(k);
-  if (G.cities.some(o => o !== c && o.worked.includes(k))) { toast('Клетку обрабатывает другой город.'); return; }
-  if (c.gov.on) { c.gov.on = false; toast('Управляющий выключен: теперь жителей расставляешь ты.'); }
+  if (G.cities.some(o => o !== c && o.worked.includes(k))) { toast(L('Клетку обрабатывает другой город.')); return; }
+  if (c.gov.on) { c.gov.on = false; toast(L('Управляющий выключен: теперь жителей расставляешь ты.')); }
   if (i >= 0) c.worked.splice(i, 1);
   else if (c.worked.length < c.size) c.worked.push(k);
-  else toast(`Свободных жителей нет: сначала сними одного с другой клетки.`);
+  else toast(L('Свободных жителей нет: сначала сними одного с другой клетки.'));
   render();
 }
 
 /* ---------- Screens ---------- */
-const backBtn = `<button class="icon" aria-label="Назад" data-act="back">‹</button>`;
+const backBtn = `<button class="icon" aria-label="${L('Назад')}" data-act="back">‹</button>`;
 const bar = (title, sub) => `<div class="bar">${backBtn}<div class="t"><h1>${title}</h1>${sub ? `<div class="sub">${sub}</div>` : ''}</div></div>`;
 const city = () => G.cities.find(c => c.id === ui.city);
 // A walking unit redraws the panel every step. Swapping a button under a finger would lose the tap,
@@ -2572,45 +2573,45 @@ function renderHud() {
   const aim = ui.aim, aimU = aim && G.units.find(x => x.id === aim.uid);
   let card = '';
   if (aimU) {
-    card = `<div class="card" style="padding:14px"><b style="font-size:17px">${UNITS[aimU.type].name}: путь</b><div class="sub" style="margin-top:2px" id="aimText">${aim.path.pending ? 'Считаем путь…' : pathText(aimU, aim.path)}</div><div class="sub" style="margin:2px 0 12px">Коснись точки ещё раз, чтобы идти</div>
-      <div class="row c3"><button class="btn tall" data-act="aimCancel">Отмена</button><button class="btn tall main span2" id="aimGo" data-act="aimGo">Идти</button></div></div>`;
+    card = `<div class="card" style="padding:14px"><b style="font-size:17px">${L`${UNITS[aimU.type].name}: путь`}</b><div class="sub" style="margin-top:2px" id="aimText">${aim.path.pending ? L('Считаем путь…') : pathText(aimU, aim.path)}</div><div class="sub" style="margin:2px 0 12px">${L('Коснись точки ещё раз, чтобы идти')}</div>
+      <div class="row c3"><button class="btn tall" data-act="aimCancel">${L('Отмена')}</button><button class="btn tall main span2" id="aimGo" data-act="aimGo">${L('Идти')}</button></div></div>`;
   } else if (u) {
     const a = unitActions(u), d = UNITS[u.type], st = unitsAt(u.x, u.y), flat = [...a.main, ...a.move, ...a.work, ...a.orders];
     const quick = [...a.main.filter(x => x.primary), a.move[0], ...a.orders.filter(x => x.id.startsWith('auto') && !x.quiet), ...a.work.slice(0, 1), a.orders.find(x => x.id === 'wait')].filter(Boolean).slice(0, 3);
     const btn = (x, extra = '', short = false) => `<button class="btn ${x.off ? 'off' : extra}" ${short && x.short ? `aria-label="${x.name}"` : ''} data-act="order" data-arg="${x.id}">${short && x.short ? x.short : x.name}</button>`;
     const group = (title, list) => list.length ? `<div class="label">${title}</div><div class="row c3">${list.map(x => btn(x)).join('')}</div>` : '';
-    card = `<div class="card"><button class="grip" aria-label="${ui.open ? 'Свернуть действия' : 'Показать все действия'}" aria-expanded="${ui.open}" data-grip="1"><i></i></button>
-      <div class="head" data-grip-head="1">${unitIcon(u.type)}<div class="t"><b>${d.name}</b><div class="sub num">${u.status ? statusText[u.status] + ' · ' : ''}Ходов ${Math.floor(u.moves * 10) / 10} из ${d.moves} · ${T(u.x, u.y).name}</div>${unitStrength(u)}</div>
-        <button class="icon fill" aria-label="Справка: ${d.name}" data-act="pediaUnit">?</button><button class="icon fill" aria-label="Снять выделение" data-act="deselect">✕</button></div>
-      <div class="acts row c4">${quick.map(x => btn(x, x.primary ? 'main' : '', true)).join('')}<button class="btn" data-act="toggleSheet" id="moreBtn">${ui.open ? 'Скрыть' : 'Ещё'}</button></div>
+    card = `<div class="card"><button class="grip" aria-label="${ui.open ? L('Свернуть действия') : L('Показать все действия')}" aria-expanded="${ui.open}" data-grip="1"><i></i></button>
+      <div class="head" data-grip-head="1">${unitIcon(u.type)}<div class="t"><b>${d.name}</b><div class="sub num">${u.status ? statusText[u.status] + ' · ' : ''}${L`Ходов ${Math.floor(u.moves * 10) / 10} из ${d.moves}`} · ${T(u.x, u.y).name}</div>${unitStrength(u)}</div>
+        <button class="icon fill" aria-label="${L`Справка: ${d.name}`}" data-act="pediaUnit">?</button><button class="icon fill" aria-label="${L('Снять выделение')}" data-act="deselect">✕</button></div>
+      <div class="acts row c4">${quick.map(x => btn(x, x.primary ? 'main' : '', true)).join('')}<button class="btn" data-act="toggleSheet" id="moreBtn">${ui.open ? L('Скрыть') : L('Ещё')}</button></div>
       <div class="more ${ui.open ? 'open' : ''}">
-        ${st.length > 1 ? `<div class="label" style="margin-top:0">На клетке: ${tilesUnits(st.length)}</div><div class="row c3">${st.map(s => `<button class="btn ${s.id === u.id ? 'main' : ''}" data-act="pickUnit" data-arg="${s.id}">${UNITS[s.type].name}</button>`).join('')}</div>` : ''}
-        ${group('Передвижение', a.move)}${group('Работа на клетке', a.work)}
-        <div class="label">Приказы</div><div class="row c3">${a.orders.map(x => btn(x)).join('')}<button class="btn" data-act="pediaUnit">Справка</button><button class="btn danger" data-act="disband">Распустить</button></div>
+        ${st.length > 1 ? `<div class="label" style="margin-top:0">${L`На клетке: ${tilesUnits(st.length)}`}</div><div class="row c3">${st.map(s => `<button class="btn ${s.id === u.id ? 'main' : ''}" data-act="pickUnit" data-arg="${s.id}">${UNITS[s.type].name}</button>`).join('')}</div>` : ''}
+        ${group(L('Передвижение'), a.move)}${group(L('Работа на клетке'), a.work)}
+        <div class="label">${L('Приказы')}</div><div class="row c3">${a.orders.map(x => btn(x)).join('')}<button class="btn" data-act="pediaUnit">${L('Справка')}</button><button class="btn danger" data-act="disband">${L('Распустить')}</button></div>
         <div style="height:12px"></div>
       </div></div>`;
   }
   hud.innerHTML = `<div class="top">
-      <button aria-label="Меню" data-act="pause"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
-      <button data-act="go" data-arg="economy" aria-label="Золото ${G.gold}, казна"><span class="dot" style="background:var(--gold)"></span><span class="num">${G.gold}</span></button>
-      <button class="tech" data-act="go" data-arg="research"><span class="dot" style="background:var(--blue)"></span><span>${res ? TECHS[res].name : 'Выбрать науку'}</span></button>
+      <button aria-label="${L('Меню')}" data-act="pause"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+      <button data-act="go" data-arg="economy" aria-label="${L`Золото ${G.gold}, казна`}"><span class="dot" style="background:var(--gold)"></span><span class="num">${G.gold}</span></button>
+      <button class="tech" data-act="go" data-arg="research"><span class="dot" style="background:var(--blue)"></span><span>${res ? TECHS[res].name : L('Выбрать науку')}</span></button>
       <button data-act="go" data-arg="journal" class="num">${yearText(G.year)}</button>
     </div>
-    <div class="side"><canvas id="mini" role="button" tabindex="0" aria-label="Мини-карта: коснись, чтобы перейти"></canvas>
-      <div class="zoom"><button aria-label="Отдалить" data-act="zoom" data-arg="-1">−</button><button aria-label="Приблизить" data-act="zoom" data-arg="1">+</button></div></div>
+    <div class="side"><canvas id="mini" role="button" tabindex="0" aria-label="${L('Мини-карта: коснись, чтобы перейти')}"></canvas>
+      <div class="zoom"><button aria-label="${L('Отдалить')}" data-act="zoom" data-arg="-1">−</button><button aria-label="${L('Приблизить')}" data-act="zoom" data-arg="1">+</button></div></div>
     <div class="spacer"></div>
     <div class="bottom">${card}
       <div class="end ${waiting ? 'two' : ''}">
-        ${waiting ? `<button class="btn tall" id="toUnit" data-act="nextUnit">К юниту: ${waiting}</button>` : ''}
-        <button class="btn tall main" id="endTurn" data-act="endTurn">Завершить ход</button>
+        ${waiting ? `<button class="btn tall" id="toUnit" data-act="nextUnit">${L`К юниту: ${waiting}`}</button>` : ''}
+        <button class="btn tall main" id="endTurn" data-act="endTurn">${L('Завершить ход')}</button>
       </div>
     </div>
-    <nav aria-label="Разделы империи">
-      ${navBtn('cities', 'Города', '<path d="M3 21h18M5 21V9l5-4 5 4v12M15 21v-8h4v8"></path>', G.cities.filter(cityIdle).length)}
-      ${navBtn('research', 'Наука', '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"></path>', res ? 0 : 1)}
-      ${navBtn('diplomacy', 'Страны', '<circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>', G.offer ? 1 : 0)}
-      ${navBtn('economy', 'Казна', '<circle cx="12" cy="12" r="9"></circle><path d="M15 9a3 3 0 0 0-3-1.5c-2 0-3 1-3 2.2 0 3 6 1.6 6 4.6 0 1.2-1 2.2-3 2.2a3 3 0 0 1-3-1.5M12 5.5v13"></path>', 0)}
-      ${navBtn('journal', 'Журнал', '<path d="M5 4h14v16H5zM9 9h6M9 13h6"></path>', unread)}
+    <nav aria-label="${L('Разделы империи')}">
+      ${navBtn('cities', L('Города'), '<path d="M3 21h18M5 21V9l5-4 5 4v12M15 21v-8h4v8"></path>', G.cities.filter(cityIdle).length)}
+      ${navBtn('research', L('Наука'), '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"></path>', res ? 0 : 1)}
+      ${navBtn('diplomacy', L('Страны'), '<circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>', G.offer ? 1 : 0)}
+      ${navBtn('economy', L('Казна'), '<circle cx="12" cy="12" r="9"></circle><path d="M15 9a3 3 0 0 0-3-1.5c-2 0-3 1-3 2.2 0 3 6 1.6 6 4.6 0 1.2-1 2.2-3 2.2a3 3 0 0 1-3-1.5M12 5.5v13"></path>', 0)}
+      ${navBtn('journal', L('Журнал'), '<path d="M5 4h14v16H5zM9 9h6M9 13h6"></path>', unread)}
     </nav>`;
   paintIcons(hud);
   invalidate();
@@ -2622,66 +2623,66 @@ const SCREENS = {
   menu() {
     const has = !!G && G.turn > 0;
     return `<div style="padding:0 20px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px">
-      <h1 style="font-size:40px;font-weight:700">Freeciv</h1><div class="sub" style="font-size:15px;margin-bottom:12px">Прототип интерфейса для телефона</div>
-      ${has ? `<button class="btn main wide" style="min-height:72px;flex-direction:column;align-items:flex-start;padding:10px 16px;text-align:left" id="continue" data-act="resume"><span style="font-size:18px">Продолжить</span><span style="font-weight:500;font-size:14px">${nation()[0]} · ${yearText(G.year)} · ход ${G.turn}</span></button>` : ''}
-      <button class="btn tall wide" data-act="go" data-arg="newgame">Новая игра</button>
-      <button class="btn tall wide" data-act="go" data-arg="saves">Сохранения</button>
-      <button class="btn tall wide" data-act="go" data-arg="settings">Настройки</button></div>`;
+      <h1 style="font-size:40px;font-weight:700">Freeciv</h1><div class="sub" style="font-size:15px;margin-bottom:12px">${L('Прототип интерфейса для телефона')}</div>
+      ${has ? `<button class="btn main wide" style="min-height:72px;flex-direction:column;align-items:flex-start;padding:10px 16px;text-align:left" id="continue" data-act="resume"><span style="font-size:18px">${L('Продолжить')}</span><span style="font-weight:500;font-size:14px">${nation()[0]} · ${yearText(G.year)} · ${L`ход ${G.turn}`}</span></button>` : ''}
+      <button class="btn tall wide" data-act="go" data-arg="newgame">${L('Новая игра')}</button>
+      <button class="btn tall wide" data-act="go" data-arg="saves">${L('Сохранения')}</button>
+      <button class="btn tall wide" data-act="go" data-arg="settings">${L('Настройки')}</button></div>`;
   },
   newgame() {
     const s = ui.setup, n = NATIONS[ui.pick];
     const grp = (title, key, opts) => `<div class="label" style="margin-top:8px">${title}</div><div class="row ${opts.length === 4 ? 'c2' : 'c3'}">${opts.map((o, i) => `<button class="opt ${s[key] === i ? 'on' : ''}" aria-pressed="${s[key] === i}" data-act="setup" data-arg="${key}:${i}">${o}</button>`).join('')}</div>`;
-    return `${bar('Новая игра')}<div class="scroll">
-      <button class="item" data-act="go" data-arg="nations">${n ? flag(n) : ''}<span class="t"><span class="sub">Нация</span><b>${n ? n[0] : 'Не выбрана'}</b></span><span class="v" style="color:var(--gold)">Выбрать</span></button>
-      ${grp('Сложность', 'hard', ['Лёгкая', 'Обычная', 'Сложная'])}${grp('Размер мира', 'size', ['Малый', 'Средний', 'Большой', 'Огромный'])}
-      ${grp('Соперники', 'rivals', ['3', '5', '7'])}${grp('Суша', 'land', ['Острова', 'Смешанная', 'Континенты'])}
-      <div class="label" style="margin-top:8px">Обучение</div>
-      <button class="item" id="tipsSwitch" style="flex:none" role="switch" aria-checked="${!!s.tips}" data-act="setup" data-arg="tips:${s.tips ? 0 : 1}"><span class="t"><b>Подсказки для новичка</b><span class="sub">Советы о первых шагах. Можно закрыть или отключить</span></span><span class="switch ${s.tips ? 'on' : ''}"><i></i></span></button>
-      </div><div class="foot"><button class="btn tall main" id="start" data-act="startGame">Начать</button></div>`;
+    return `${bar(L('Новая игра'))}<div class="scroll">
+      <button class="item" data-act="go" data-arg="nations">${n ? flag(n) : ''}<span class="t"><span class="sub">${L('Нация')}</span><b>${n ? n[0] : L('Не выбрана')}</b></span><span class="v" style="color:var(--gold)">${L('Выбрать')}</span></button>
+      ${grp(L('Сложность'), 'hard', [L('Лёгкая'), L('Обычная'), L('Сложная')])}${grp(L('Размер мира'), 'size', [L('Малый'), L('Средний'), L('Большой'), L('Огромный')])}
+      ${grp(L('Соперники'), 'rivals', ['3', '5', '7'])}${grp(L('Суша'), 'land', [L('Острова'), L('Смешанная'), L('Континенты')])}
+      <div class="label" style="margin-top:8px">${L('Обучение')}</div>
+      <button class="item" id="tipsSwitch" style="flex:none" role="switch" aria-checked="${!!s.tips}" data-act="setup" data-arg="tips:${s.tips ? 0 : 1}"><span class="t"><b>${L('Подсказки для новичка')}</b><span class="sub">${L('Советы о первых шагах. Можно закрыть или отключить')}</span></span><span class="switch ${s.tips ? 'on' : ''}"><i></i></span></button>
+      </div><div class="foot"><button class="btn tall main" id="start" data-act="startGame">${L('Начать')}</button></div>`;
   },
   nations() {
-    const regions = ['Все', 'Африка', 'Азия', 'Европа'];
-    return `${bar('Нация')}<div style="flex:none;padding:0 16px 10px;display:flex;flex-direction:column;gap:10px">
-      <label class="label" for="nationq">Поиск</label><input id="nationq" type="search" placeholder="Название страны" value="${esc(ui.nationQ)}" autocomplete="off" style="margin-top:-6px">
-      <div class="chips">${regions.map(r => `<button class="chip ${ui.region === r ? 'on' : ''}" data-act="region" data-arg="${r}">${r}</button>`).join('')}</div></div>
+    const regions = [N_('Все'), N_('Африка'), N_('Азия'), N_('Европа')];
+    return `${bar(L('Нация'))}<div style="flex:none;padding:0 16px 10px;display:flex;flex-direction:column;gap:10px">
+      <label class="label" for="nationq">${L('Поиск')}</label><input id="nationq" type="search" placeholder="${L('Название страны')}" value="${esc(ui.nationQ)}" autocomplete="off" style="margin-top:-6px">
+      <div class="chips">${regions.map(r => `<button class="chip ${ui.region === r ? 'on' : ''}" data-act="region" data-arg="${r}">${L(r)}</button>`).join('')}</div></div>
       <div class="scroll" id="nationList">${nationList()}</div>
-      <div class="foot" style="grid-template-columns:1fr 2fr"><button class="btn tall" data-act="randomNation">Случайно</button>${pickDone()}</div>`;
+      <div class="foot" style="grid-template-columns:1fr 2fr"><button class="btn tall" data-act="randomNation">${L('Случайно')}</button>${pickDone()}</div>`;
   },
   saves() {
     const s = allSaves();
-    return `${bar('Сохранения', 'Автосохранение каждый ход')}<div class="scroll">
-      ${s.length ? s.map((r, i) => `<div style="display:flex;gap:8px"><button class="item" style="flex:1;min-width:0" data-act="load" data-arg="${i}"><span class="t"><b>${esc(r.name)}</b><span class="sub">${r.info} · ${new Date(r.at).toLocaleString('ru-RU', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span></span><span class="sub">${r.auto ? 'Авто' : 'Моё'}</span></button><button class="btn danger" style="flex:none;width:56px" aria-label="Удалить сохранение ${esc(r.name)}" data-act="delSave" data-arg="${i}">✕</button></div>`).join('')
-      : `<div class="box"><b>Пока пусто</b><div class="sub">Сохрани игру кнопкой ниже или заверши ход, и здесь появится запись.</div></div>`}
-      </div><div class="foot">${G ? `<button class="btn tall main" id="saveNow" data-act="saveNow">Сохранить сейчас</button>` : ''}</div>`;
+    return `${bar(L('Сохранения'), L('Автосохранение каждый ход'))}<div class="scroll">
+      ${s.length ? s.map((r, i) => `<div style="display:flex;gap:8px"><button class="item" style="flex:1;min-width:0" data-act="load" data-arg="${i}"><span class="t"><b>${esc(r.name)}</b><span class="sub">${r.info} · ${new Date(r.at).toLocaleString(LOCALE, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</span></span><span class="sub">${r.auto ? L('Авто') : L('Моё')}</span></button><button class="btn danger" style="flex:none;width:56px" aria-label="${L`Удалить сохранение ${esc(r.name)}`}" data-act="delSave" data-arg="${i}">✕</button></div>`).join('')
+      : `<div class="box"><b>${L('Пока пусто')}</b><div class="sub">${L('Сохрани игру кнопкой ниже или заверши ход, и здесь появится запись.')}</div></div>`}
+      </div><div class="foot">${G ? `<button class="btn tall main" id="saveNow" data-act="saveNow">${L('Сохранить сейчас')}</button>` : ''}</div>`;
   },
   settings() {
     const row = (key, name, note) => `<button class="item" role="switch" aria-checked="${settings[key]}" data-act="toggleSetting" data-arg="${key}"><span class="t"><b>${name}</b><span class="sub">${note}</span></span><span class="switch ${settings[key] ? 'on' : ''}"><i></i></span></button>`;
-    return `${bar('Настройки')}<div class="scroll">
-      ${row('grid', 'Сетка на карте', 'Видно границы клеток')}
-      ${row('warn', 'Спрашивать перед концом хода', 'Если у юнитов остались ходы')}
-      ${row('autosave', 'Автосохранение', 'Сохранять каждый ход')}${tipsRow()}</div>`;
+    return `${bar(L('Настройки'))}<div class="scroll">
+      ${row('grid', L('Сетка на карте'), L('Видно границы клеток'))}
+      ${row('warn', L('Спрашивать перед концом хода'), L('Если у юнитов остались ходы'))}
+      ${row('autosave', L('Автосохранение'), L('Сохранять каждый ход'))}${tipsRow()}${langRow()}</div>`;
   },
   city() {
     const c = city(), y = cityYield(c), q = c.queue[0], it = q && catalogItem(q), left = it ? Math.max(0, it.cost - c.shields) : 0, price = q ? buyPrice(c) : 0, grow = growTurns(c);
-    const tabs = [['main', 'Обзор'], ['build', 'Здания'], ['units', 'Юниты'], ['people', 'Жители']];
+    const tabs = [['main', L('Обзор')], ['build', L('Здания')], ['units', L('Юниты')], ['people', L('Жители')]];
     const here = unitsAt(c.x, c.y);
     let body = '';
-    if (ui.cityTab === 'main') body = `<canvas id="citymap" data-citymap="1" aria-label="Клетки вокруг города. Коснись клетки, чтобы назначить или снять жителя"></canvas>
+    if (ui.cityTab === 'main') body = `<canvas id="citymap" data-citymap="1" aria-label="${L('Клетки вокруг города. Коснись клетки, чтобы назначить или снять жителя')}"></canvas>
       <div class="yields" data-swipe="1">
-        <div><span class="label">Еда</span><b class="num" style="color:var(--green)">${y.surplus >= 0 ? '+' : ''}${y.surplus}</b><span class="sub">${grow ? 'рост за ' + grow + ' х.' : 'роста нет'}</span></div>
-        <div><span class="label">Щиты</span><b class="num" style="color:var(--blue)">+${y.shields}</b><span class="sub">за ход</span></div>
-        <div><span class="label">Торговля</span><b class="num" style="color:var(--gold)">+${y.trade}</b><span class="sub">золото ${y.gold}, наука ${y.sci}</span></div></div>
-      <div class="box" ${cityIdle(c) ? 'style="box-shadow:inset 0 0 0 2px var(--gold)"' : ''}><div style="display:flex;justify-content:space-between;gap:10px"><div><div class="label">Строится</div><b style="font-size:17px">${it ? it.name : 'Ничего'}</b>${it ? '' : `<div class="sub">${c.gov.on ? 'Управляющему пока нечего строить, щиты идут в казну.' : 'Пока ничего не выбрано, щиты идут в казну.'}</div>`}</div><div class="sub num" style="text-align:right">${it ? `${c.shields} из ${it.cost}<br>${turnsWord(Math.max(1, Math.ceil(left / Math.max(1, y.shields))))}` : ''}</div></div>
+        <div><span class="label">${L('Еда')}</span><b class="num" style="color:var(--green)">${y.surplus >= 0 ? '+' : ''}${y.surplus}</b><span class="sub">${grow ? L`рост за ${grow} х.` : L('роста нет')}</span></div>
+        <div><span class="label">${L('Щиты')}</span><b class="num" style="color:var(--blue)">+${y.shields}</b><span class="sub">${L('за ход')}</span></div>
+        <div><span class="label">${L('Торговля')}</span><b class="num" style="color:var(--gold)">+${y.trade}</b><span class="sub">${L`золото ${y.gold}, наука ${y.sci}`}</span></div></div>
+      <div class="box" ${cityIdle(c) ? 'style="box-shadow:inset 0 0 0 2px var(--gold)"' : ''}><div style="display:flex;justify-content:space-between;gap:10px"><div><div class="label">${L('Строится')}</div><b style="font-size:17px">${it ? it.name : L('Ничего')}</b>${it ? '' : `<div class="sub">${c.gov.on ? L('Управляющему пока нечего строить, щиты идут в казну.') : L('Пока ничего не выбрано, щиты идут в казну.')}</div>`}</div><div class="sub num" style="text-align:right">${it ? `${L`${c.shields} из ${it.cost}`}<br>${turnsWord(Math.max(1, Math.ceil(left / Math.max(1, y.shields))))}` : ''}</div></div>
         <div class="bar-p"><i style="width:${it ? Math.min(100, c.shields / it.cost * 100) : 0}%"></i></div>
-        <div class="row c2" style="margin-top:12px"><button class="btn main" id="changeProd" data-act="go" data-arg="production">${it ? 'Изменить' : 'Выбрать'}</button><button class="btn ${!it || price > G.gold ? 'off' : ''}" id="buy" data-act="buy">${it ? `Купить за ${price}` : 'Купить'}</button></div></div>
-      <button class="item" style="min-height:56px" id="openGov" data-act="go" data-arg="governor"><span class="t"><b style="font-size:15px">Управляющий</b></span><span class="v" style="color:${c.gov.on ? 'var(--green)' : 'var(--muted)'}">${c.gov.on ? GOALS[c.gov.goal].name + ' · включён' : 'Выключен'}</span></button>`;
-    if (ui.cityTab === 'build') body = c.buildings.filter(b => b !== 'palace').length ? c.buildings.filter(b => b !== 'palace').map(b => { const d = BUILDINGS[b] || WONDERS[b]; return `<button class="item" data-act="sellAsk" data-arg="${b}"><span class="t"><b>${d.name}</b><span class="sub">${d.note}</span></span><span class="sub">Продать</span></button>`; }).join('') : `<div class="box"><b>Зданий пока нет</b><div class="sub">Выбери здание на вкладке «Обзор» → «Изменить».</div></div>`;
-    if (ui.cityTab === 'units') body = here.length ? here.map(u => `<button class="item" data-act="unitFromCity" data-arg="${u.id}">${unitIcon(u.type)}<span class="t"><b>${UNITS[u.type].name}</b><span class="sub">Ходов ${u.moves} из ${UNITS[u.type].moves}</span>${unitStrength(u)}</span><span class="v" style="color:var(--gold)">На карту</span></button>`).join('') : `<div class="box"><b>В городе нет юнитов</b><div class="sub">Город без защиты легко захватить.</div></div>`;
-    if (ui.cityTab === 'people') body = `<div class="box"><b class="num" style="font-size:20px">${popText(c)}</b><div class="sub num">Работают ${cityTiles(c).filter(p => c.worked.includes(K(p[0], p[1]))).length} из ${c.size}. Рост: ${c.food} из ${(c.size + 1) * 10} еды.</div></div>`
-      + cityTiles(c).filter(p => c.worked.includes(K(p[0], p[1]))).map(p => { const v = tileYield(p[0], p[1]); return `<div class="item"><span class="t"><b>${T(p[0], p[1]).name}</b><span class="sub num">Еда ${v[0]} · Щиты ${v[1]} · Торговля ${v[2]}</span></span></div>`; }).join('');
-    return `<div class="bar center" data-swipe="1"><button class="icon" aria-label="Предыдущий город" data-act="cityStep" data-arg="-1">‹</button>
-        <div class="t"><h1>${esc(c.name)}</h1><div class="sub num">${c.buildings.includes('palace') ? 'Столица · ' : ''}${popText(c)}</div></div>
-        <button class="icon" aria-label="Следующий город" data-act="cityStep" data-arg="1">›</button><button class="icon fill" aria-label="Закрыть город" data-act="back">✕</button></div>
+        <div class="row c2" style="margin-top:12px"><button class="btn main" id="changeProd" data-act="go" data-arg="production">${it ? L('Изменить') : L('Выбрать')}</button><button class="btn ${!it || price > G.gold ? 'off' : ''}" id="buy" data-act="buy">${it ? L`Купить за ${price}` : L('Купить')}</button></div></div>
+      <button class="item" style="min-height:56px" id="openGov" data-act="go" data-arg="governor"><span class="t"><b style="font-size:15px">${L('Управляющий')}</b></span><span class="v" style="color:${c.gov.on ? 'var(--green)' : 'var(--muted)'}">${c.gov.on ? L`${GOALS[c.gov.goal].name} · включён` : L('Выключен')}</span></button>`;
+    if (ui.cityTab === 'build') body = c.buildings.filter(b => b !== 'palace').length ? c.buildings.filter(b => b !== 'palace').map(b => { const d = BUILDINGS[b] || WONDERS[b]; return `<button class="item" data-act="sellAsk" data-arg="${b}"><span class="t"><b>${d.name}</b><span class="sub">${d.note}</span></span><span class="sub">${L('Продать')}</span></button>`; }).join('') : `<div class="box"><b>${L('Зданий пока нет')}</b><div class="sub">${L('Выбери здание на вкладке «Обзор» → «Изменить».')}</div></div>`;
+    if (ui.cityTab === 'units') body = here.length ? here.map(u => `<button class="item" data-act="unitFromCity" data-arg="${u.id}">${unitIcon(u.type)}<span class="t"><b>${UNITS[u.type].name}</b><span class="sub">${L`Ходов ${u.moves} из ${UNITS[u.type].moves}`}</span>${unitStrength(u)}</span><span class="v" style="color:var(--gold)">${L('На карту')}</span></button>`).join('') : `<div class="box"><b>${L('В городе нет юнитов')}</b><div class="sub">${L('Город без защиты легко захватить.')}</div></div>`;
+    if (ui.cityTab === 'people') body = `<div class="box"><b class="num" style="font-size:20px">${popText(c)}</b><div class="sub num">${L`Работают ${cityTiles(c).filter(p => c.worked.includes(K(p[0], p[1]))).length} из ${c.size}. Рост: ${c.food} из ${(c.size + 1) * 10} еды.`}</div></div>`
+      + cityTiles(c).filter(p => c.worked.includes(K(p[0], p[1]))).map(p => { const v = tileYield(p[0], p[1]); return `<div class="item"><span class="t"><b>${T(p[0], p[1]).name}</b><span class="sub num">${L`Еда ${v[0]} · Щиты ${v[1]} · Торговля ${v[2]}`}</span></span></div>`; }).join('');
+    return `<div class="bar center" data-swipe="1"><button class="icon" aria-label="${L('Предыдущий город')}" data-act="cityStep" data-arg="-1">‹</button>
+        <div class="t"><h1>${esc(c.name)}</h1><div class="sub num">${c.buildings.includes('palace') ? L('Столица') + ' · ' : ''}${popText(c)}</div></div>
+        <button class="icon" aria-label="${L('Следующий город')}" data-act="cityStep" data-arg="1">›</button><button class="icon fill" aria-label="${L('Закрыть город')}" data-act="back">✕</button></div>
       <div class="scroll ${ui.cityTab === 'main' ? 'citymain' : ''}">${body}</div>
       <div class="tabs">${tabs.map(t => `<button class="${ui.cityTab === t[0] ? 'on' : ''}" data-act="cityTab" data-arg="${t[0]}">${t[1]}</button>`).join('')}</div>`;
   },
@@ -2689,86 +2690,86 @@ const SCREENS = {
     const c = city(), y = cityYield(c), per = Math.max(1, y.shields);
     const cat = ui.prodTab === 'units' ? UNITS : ui.prodTab === 'build' ? BUILDINGS : WONDERS;
     const items = prodItems(c, ui.prodTab);
-    return `${bar('Что строить', `${esc(c.name)} · щитов в ход: ${y.shields}`)}
-      <div class="scroll"><div class="box"><div class="label">Очередь. Перетащи за ≡, чтобы поменять порядок</div>
-        <div class="row" id="queue" style="margin-top:8px">${c.queue.length ? c.queue.map((q, i) => `<div class="q" data-i="${i}"><button class="qh" aria-label="Перетащить: ${catalogItem(q).name}" data-qh="1">≡</button><span class="t">${catalogItem(q).name}</span><span class="sub num">${catalogItem(q).cost} щ.</span><button class="icon" aria-label="Убрать из очереди: ${catalogItem(q).name}" data-act="unqueue" data-arg="${i}">✕</button></div>`).join('') : `<div class="sub">Пусто. Коснись строки ниже, чтобы добавить.</div>`}</div></div>
-        <div class="row c3">${[['units', 'Юниты'], ['build', 'Здания'], ['wonders', 'Чудеса']].map(t => `<button class="chip ${ui.prodTab === t[0] ? 'on' : ''}" style="padding:0 4px" data-act="prodTab" data-arg="${t[0]}">${t[1]}</button>`).join('')}</div>
-        ${items.length ? items.map(({ k, cost, turns }) => `<button class="item" data-act="enqueue" data-arg="${k}">${UNITS[k] ? unitIcon(k) : ''}<span class="t"><b>${cat[k].name}</b><span class="sub">${cat[k].note} · ${cost} щитов</span></span><span class="v num">${turns || Math.ceil(cost / per)} х.</span></button>`).join('') : `<div class="box"><b>Здесь пока пусто</b><div class="sub">Новые варианты открывает наука.</div></div>`}
-      </div><div class="foot"><button class="btn tall main" data-act="back">Готово</button></div>`;
+    return `${bar(L('Что строить'), `${esc(c.name)} · ${L`щитов в ход: ${y.shields}`}`)}
+      <div class="scroll"><div class="box"><div class="label">${L('Очередь. Перетащи за ≡, чтобы поменять порядок')}</div>
+        <div class="row" id="queue" style="margin-top:8px">${c.queue.length ? c.queue.map((q, i) => `<div class="q" data-i="${i}"><button class="qh" aria-label="${L`Перетащить: ${catalogItem(q).name}`}" data-qh="1">≡</button><span class="t">${catalogItem(q).name}</span><span class="sub num">${L`${catalogItem(q).cost} щ.`}</span><button class="icon" aria-label="${L`Убрать из очереди: ${catalogItem(q).name}`}" data-act="unqueue" data-arg="${i}">✕</button></div>`).join('') : `<div class="sub">${L('Пусто. Коснись строки ниже, чтобы добавить.')}</div>`}</div></div>
+        <div class="row c3">${[['units', L('Юниты')], ['build', L('Здания')], ['wonders', L('Чудеса')]].map(t => `<button class="chip ${ui.prodTab === t[0] ? 'on' : ''}" style="padding:0 4px" data-act="prodTab" data-arg="${t[0]}">${t[1]}</button>`).join('')}</div>
+        ${items.length ? items.map(({ k, cost, turns }) => `<button class="item" data-act="enqueue" data-arg="${k}">${UNITS[k] ? unitIcon(k) : ''}<span class="t"><b>${cat[k].name}</b><span class="sub">${cat[k].note} · ${L`${cost} щитов`}</span></span><span class="v num">${L`${turns || Math.ceil(cost / per)} х.`}</span></button>`).join('') : `<div class="box"><b>${L('Здесь пока пусто')}</b><div class="sub">${L('Новые варианты открывает наука.')}</div></div>`}
+      </div><div class="foot"><button class="btn tall main" data-act="back">${L('Готово')}</button></div>`;
   },
   governor() {
     const c = city(), y = cityYield(c);
-    return `${bar('Управляющий', `${esc(c.name)}: сам расставляет жителей и выбирает, что строить`)}<div class="scroll">
-      <button class="item" role="switch" aria-checked="${c.gov.on}" id="govSwitch" data-act="govToggle"><span class="t"><b>Включён в этом городе</b></span><span class="switch ${c.gov.on ? 'on' : ''}"><i></i></span></button>
-      <div class="label" style="margin-top:8px">Цель</div>
+    return `${bar(L('Управляющий'), L`${esc(c.name)}: сам расставляет жителей и выбирает, что строить`)}<div class="scroll">
+      <button class="item" role="switch" aria-checked="${c.gov.on}" id="govSwitch" data-act="govToggle"><span class="t"><b>${L('Включён в этом городе')}</b></span><span class="switch ${c.gov.on ? 'on' : ''}"><i></i></span></button>
+      <div class="label" style="margin-top:8px">${L('Цель')}</div>
       <div class="row c2">${Object.keys(GOALS).map(k => `<button class="item ${c.gov.goal === k ? 'on' : ''}" style="flex-direction:column;align-items:flex-start;gap:2px;justify-content:center" aria-pressed="${c.gov.goal === k}" data-act="govGoal" data-arg="${k}"><b style="font-size:15px">${GOALS[k].name}</b><span class="sub">${GOALS[k].note}</span></button>`).join('')}</div>
-      <p class="sub" style="margin-top:8px">Строит то, что лучше всего для цели, когда очередь пуста. Твоя очередь идёт первой, чудеса выбираешь только ты.</p>
-      <div class="label" style="margin-top:8px">Результат сейчас</div>
-      <div class="yields"><div><span class="label">Еда</span><b class="num" style="color:var(--green)">${y.surplus >= 0 ? '+' : ''}${y.surplus}</b></div><div><span class="label">Щиты</span><b class="num" style="color:var(--blue)">+${y.shields}</b></div><div><span class="label">Торговля</span><b class="num" style="color:var(--gold)">+${y.trade}</b></div></div>
-      </div><div class="foot"><button class="btn" data-act="govAll">Применить ко всем городам</button><button class="btn tall main" data-act="back">Готово</button></div>`;
+      <p class="sub" style="margin-top:8px">${L('Строит то, что лучше всего для цели, когда очередь пуста. Твоя очередь идёт первой, чудеса выбираешь только ты.')}</p>
+      <div class="label" style="margin-top:8px">${L('Результат сейчас')}</div>
+      <div class="yields"><div><span class="label">${L('Еда')}</span><b class="num" style="color:var(--green)">${y.surplus >= 0 ? '+' : ''}${y.surplus}</b></div><div><span class="label">${L('Щиты')}</span><b class="num" style="color:var(--blue)">+${y.shields}</b></div><div><span class="label">${L('Торговля')}</span><b class="num" style="color:var(--gold)">+${y.trade}</b></div></div>
+      </div><div class="foot"><button class="btn" data-act="govAll">${L('Применить ко всем городам')}</button><button class="btn tall main" data-act="back">${L('Готово')}</button></div>`;
   },
   research() {
     const r = G.research, cur = r.cur, cost = techCost(), steps = goalSteps(r.goal);
     const list = Object.keys(TECHS).filter(canLearn);
-    return `${bar('Наука', `Изучено: ${G.techs.length} из ${Object.keys(TECHS).length}`)}<div class="scroll">
-      <div class="box"><div class="label">Сейчас изучаем</div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b style="font-size:19px">${cur ? TECHS[cur].name : 'Ничего'}</b><span class="sub num">${cur ? turnsWord(researchTurns()) : ''}</span></div>
-        <div class="bar-p"><i style="width:${cur ? r.bulbs / cost * 100 : 0}%"></i></div><div class="sub" style="margin-top:6px">${cur ? 'Открывает: ' + TECHS[cur].gives : 'Выбери технологию ниже.'}</div></div>
-      <button class="item" style="min-height:64px" data-act="go" data-arg="tree"><span class="t"><span class="sub">Дальняя цель</span><b>${r.goal ? TECHS[r.goal].name : 'Не выбрана'}</b><span class="sub">${r.goal ? `Осталось ${steps.length} ${plural(steps.length, 'технология', 'технологии', 'технологий')}` : 'Порядок изучения выберется сам'}</span></span><span class="v" style="color:var(--gold)">Изменить</span></button>
-      <div class="label" style="margin-top:8px">Можно изучить сейчас</div>
+    return `${bar(L('Наука'), L`Изучено: ${G.techs.length} из ${Object.keys(TECHS).length}`)}<div class="scroll">
+      <div class="box"><div class="label">${L('Сейчас изучаем')}</div><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b style="font-size:19px">${cur ? TECHS[cur].name : L('Ничего')}</b><span class="sub num">${cur ? turnsWord(researchTurns()) : ''}</span></div>
+        <div class="bar-p"><i style="width:${cur ? r.bulbs / cost * 100 : 0}%"></i></div><div class="sub" style="margin-top:6px">${cur ? L`Открывает: ${TECHS[cur].gives}` : L('Выбери технологию ниже.')}</div></div>
+      <button class="item" style="min-height:64px" data-act="go" data-arg="tree"><span class="t"><span class="sub">${L('Дальняя цель')}</span><b>${r.goal ? TECHS[r.goal].name : L('Не выбрана')}</b><span class="sub">${r.goal ? L`Осталось ${steps.length} ${plural(steps.length, 'технология', 'технологии', 'технологий')}` : L('Порядок изучения выберется сам')}</span></span><span class="v" style="color:var(--gold)">${L('Изменить')}</span></button>
+      <div class="label" style="margin-top:8px">${L('Можно изучить сейчас')}</div>
       ${list.map(t => `<button class="item ${t === cur ? 'on' : ''}" aria-pressed="${t === cur}" data-act="setTech" data-arg="${t}"><span class="t"><b>${TECHS[t].name}</b><span class="sub">${TECHS[t].gives}</span></span></button>`).join('')}
       </div>`;
   },
   tree() {
     const memo = new Map(), depth = t => { if (!memo.has(t)) memo.set(t, TECHS[t].req.length ? 1 + Math.max(...TECHS[t].req.map(depth)) : 0); return memo.get(t); }, tiers = [];
     Object.keys(TECHS).forEach(t => { const d = depth(t); (tiers[d] = tiers[d] || []).push(t); });
-    return `${bar('Дерево технологий', 'Листай вбок. Коснись технологии, чтобы сделать её целью')}
-      <div class="tree">${tiers.map(col => `<div>${col.map(t => { const known = G.techs.includes(t), steps = goalSteps(t).length; return `<button class="item ${known ? 'known' : canLearn(t) ? '' : 'locked'} ${G.research.goal === t ? 'on' : ''}" data-act="setGoal" data-arg="${t}"><span class="t"><b>${TECHS[t].name}</b><span class="sub">${known ? 'Изучено' : steps + ' ' + plural(steps, 'шаг', 'шага', 'шагов')}</span></span></button>`; }).join('')}</div>`).join('')}</div>`;
+    return `${bar(L('Дерево технологий'), L('Листай вбок. Коснись технологии, чтобы сделать её целью'))}
+      <div class="tree">${tiers.map(col => `<div>${col.map(t => { const known = G.techs.includes(t), steps = goalSteps(t).length; return `<button class="item ${known ? 'known' : canLearn(t) ? '' : 'locked'} ${G.research.goal === t ? 'on' : ''}" data-act="setGoal" data-arg="${t}"><span class="t"><b>${TECHS[t].name}</b><span class="sub">${known ? L('Изучено') : steps + ' ' + plural(steps, 'шаг', 'шага', 'шагов')}</span></span></button>`; }).join('')}</div>`).join('')}</div>`;
   },
   cities() {
     const sorters = { size: (a, b) => b.size - a.size, grow: (a, b) => cityYield(b).surplus - cityYield(a).surplus, shield: (a, b) => cityYield(b).shields - cityYield(a).shields, trade: (a, b) => cityYield(b).trade - cityYield(a).trade };
     const list = G.cities.slice().sort((a, b) => cityIdle(b) - cityIdle(a) || sorters[ui.sort](a, b));
-    return `${bar('Города', `${G.cities.length} ${plural(G.cities.length, 'город', 'города', 'городов')} · ${G.cities.reduce((s, c) => s + c.size * 10, 0)} 000 жителей`)}
-      <div style="flex:none;padding:0 16px 10px"><div class="chips">${[['size', 'Размер'], ['grow', 'Рост'], ['shield', 'Щиты'], ['trade', 'Торговля']].map(s => `<button class="chip ${ui.sort === s[0] ? 'on' : ''}" data-act="sort" data-arg="${s[0]}">${s[1]}</button>`).join('')}</div></div>
-      <div class="scroll">${list.length ? list.map(c => { const y = cityYield(c), q = c.queue[0]; return `<button class="item" style="display:block${cityIdle(c) ? ';box-shadow:inset 0 0 0 2px var(--gold)' : ''}" data-act="openCity" data-arg="${c.id}"><span style="display:flex;justify-content:space-between"><b>${esc(c.name)} <span style="color:var(--muted);font-weight:500">· ${c.size}</span></b><span class="sub">${c.gov.on ? 'Управляющий' : 'Вручную'}</span></span>
-        <span style="display:flex;gap:14px;margin-top:4px;font-weight:600;font-size:14px" class="num"><span style="color:var(--green)">Еда ${y.surplus >= 0 ? '+' : ''}${y.surplus}</span><span style="color:var(--blue)">Щиты +${y.shields}</span><span style="color:var(--gold)">Торг. +${y.trade}</span></span>
-        <span class="sub" style="display:block;margin-top:4px${cityIdle(c) ? ';color:var(--gold);font-weight:600' : ''}">${q ? 'Строит: ' + catalogItem(q).name : cityIdle(c) ? 'Производство закончилось, выбери, что строить' : 'Управляющему пока нечего строить'}</span></button>`; }).join('') : `<div class="box"><b>Городов пока нет</b><div class="sub">Выбери поселенцев на карте и нажми «Основать город».</div></div>`}</div>`;
+    return `${bar(L('Города'), `${G.cities.length} ${plural(G.cities.length, 'город', 'города', 'городов')} · ${L`${G.cities.reduce((s, c) => s + c.size * 10, 0)} 000 жителей`}`)}
+      <div style="flex:none;padding:0 16px 10px"><div class="chips">${[['size', L('Размер')], ['grow', L('Рост')], ['shield', L('Щиты')], ['trade', L('Торговля')]].map(s => `<button class="chip ${ui.sort === s[0] ? 'on' : ''}" data-act="sort" data-arg="${s[0]}">${s[1]}</button>`).join('')}</div></div>
+      <div class="scroll">${list.length ? list.map(c => { const y = cityYield(c), q = c.queue[0]; return `<button class="item" style="display:block${cityIdle(c) ? ';box-shadow:inset 0 0 0 2px var(--gold)' : ''}" data-act="openCity" data-arg="${c.id}"><span style="display:flex;justify-content:space-between"><b>${esc(c.name)} <span style="color:var(--muted);font-weight:500">· ${c.size}</span></b><span class="sub">${c.gov.on ? L('Управляющий') : L('Вручную')}</span></span>
+        <span style="display:flex;gap:14px;margin-top:4px;font-weight:600;font-size:14px" class="num"><span style="color:var(--green)">${L`Еда ${(y.surplus >= 0 ? '+' : '') + y.surplus}`}</span><span style="color:var(--blue)">${L`Щиты +${y.shields}`}</span><span style="color:var(--gold)">${L`Торг. +${y.trade}`}</span></span>
+        <span class="sub" style="display:block;margin-top:4px${cityIdle(c) ? ';color:var(--gold);font-weight:600' : ''}">${q ? L`Строит: ${catalogItem(q).name}` : cityIdle(c) ? L('Производство закончилось, выбери, что строить') : L('Управляющему пока нечего строить')}</span></button>`; }).join('') : `<div class="box"><b>${L('Городов пока нет')}</b><div class="sub">${L('Выбери поселенцев на карте и нажми «Основать город».')}</div></div>`}</div>`;
   },
   diplomacy() {
     const met = G.rivals.filter(r => r.met), o = G.offer;
-    const color = { 'Мир': 'var(--green)', 'Война': 'var(--red)' };
-    return `${bar('Страны', `Встречено ${met.length} из ${G.rivals.length}`)}<div class="scroll">
-      ${o ? `<div class="box" style="box-shadow:inset 0 0 0 1px var(--gold)"><div class="label">Предложение: ${NATIONS[o.rival][0]}</div><p style="margin-top:4px">Ты даёшь: ${o.give ? TECHS[o.give].name : o.giveGold + ' золота'}<br>Ты получаешь: ${o.get ? TECHS[o.get].name : o.getGold + ' золота'}</p>
-        <div class="row c2" style="margin-top:10px"><button class="btn" data-act="offer" data-arg="0">Отказать</button><button class="btn main" id="acceptOffer" data-act="offer" data-arg="1">Принять</button></div></div>` : ''}
-      ${met.length ? met.map(r => `<div class="box"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:17px">${NATIONS[r.n][0]}</b><b style="font-size:13px;color:${color[r.state]}">${r.state}</b></div>
-        <div class="sub">Лидер: ${NATIONS[r.n][1]}${r.embassy ? ' · Посольство есть' : ''}</div>
-        <div class="row c3" style="margin-top:10px"><button class="btn" data-act="talk" data-arg="${r.n}">Сделка</button><button class="btn" data-act="intel" data-arg="${r.n}">Данные</button>
-        ${r.state === 'Мир' ? `<button class="btn danger" data-act="warAsk" data-arg="${r.n}">Война</button>` : `<button class="btn" data-act="peace" data-arg="${r.n}">Мир</button>`}</div></div>`).join('') : `<div class="box"><b>Пока никого не встретили</b><div class="sub">Отправь разведчика исследовать карту. Первый контакт случится на ходу 2.</div></div>`}
+    const color = { [N_('Мир')]: 'var(--green)', [N_('Война')]: 'var(--red)' };
+    return `${bar(L('Страны'), L`Встречено ${met.length} из ${G.rivals.length}`)}<div class="scroll">
+      ${o ? `<div class="box" style="box-shadow:inset 0 0 0 1px var(--gold)"><div class="label">${L`Предложение: ${NATIONS[o.rival][0]}`}</div><p style="margin-top:4px">${L`Ты даёшь: ${o.give ? TECHS[o.give].name : L`${o.giveGold} золота`}`}<br>${L`Ты получаешь: ${o.get ? TECHS[o.get].name : L`${o.getGold} золота`}`}</p>
+        <div class="row c2" style="margin-top:10px"><button class="btn" data-act="offer" data-arg="0">${L('Отказать')}</button><button class="btn main" id="acceptOffer" data-act="offer" data-arg="1">${L('Принять')}</button></div></div>` : ''}
+      ${met.length ? met.map(r => `<div class="box"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:17px">${NATIONS[r.n][0]}</b><b style="font-size:13px;color:${color[r.state]}">${L(r.state)}</b></div>
+        <div class="sub">${L`Лидер: ${NATIONS[r.n][1]}`}${r.embassy ? ' · ' + L('Посольство есть') : ''}</div>
+        <div class="row c3" style="margin-top:10px"><button class="btn" data-act="talk" data-arg="${r.n}">${L('Сделка')}</button><button class="btn" data-act="intel" data-arg="${r.n}">${L('Данные')}</button>
+        ${r.state === N_('Мир') ? `<button class="btn danger" data-act="warAsk" data-arg="${r.n}">${L('Война')}</button>` : `<button class="btn" data-act="peace" data-arg="${r.n}">${L('Мир')}</button>`}</div></div>`).join('') : `<div class="box"><b>${L('Пока никого не встретили')}</b><div class="sub">${L('Отправь разведчика исследовать карту. Первый контакт случится на ходу 2.')}</div></div>`}
       </div>`;
   },
   economy() {
     const gov = GOVS[G.gov], r = G.rates, inc = income();
     const slider = (k, name) => `<div class="rate"><div><label for="rate-${k}">${name}</label><span class="num" id="lab-${k}">${r[k]}%</span></div><input id="rate-${k}" type="range" min="0" max="${gov.max}" step="10" value="${r[k]}" data-rate="${k}"></div>`;
-    return `${bar('Казна')}<div class="scroll">
-      <div class="row c2"><div class="box"><div class="label">Золото</div><b class="num" style="font-size:24px;color:var(--gold)">${G.gold}</b></div><div class="box"><div class="label">За ход</div><b class="num" id="incomeVal" style="font-size:24px;color:var(--green)">+${inc}</b></div></div>
-      <div class="box"><div style="display:flex;justify-content:space-between;gap:8px;font-weight:700"><span>Торговля</span><span class="sub">${gov.name}, макс. ${gov.max}%</span></div><div style="margin-top:10px">${slider('tax', 'Налоги')}${slider('lux', 'Роскошь')}${slider('sci', 'Наука')}</div></div>
-      <button class="item" id="govBtn" data-act="govPick"><span class="t"><span class="sub">Правительство</span><b>${gov.name}</b></span><span class="v" style="color:var(--gold)">Сменить</span></button>
+    return `${bar(L('Казна'))}<div class="scroll">
+      <div class="row c2"><div class="box"><div class="label">${L('Золото')}</div><b class="num" style="font-size:24px;color:var(--gold)">${G.gold}</b></div><div class="box"><div class="label">${L('За ход')}</div><b class="num" id="incomeVal" style="font-size:24px;color:var(--green)">+${inc}</b></div></div>
+      <div class="box"><div style="display:flex;justify-content:space-between;gap:8px;font-weight:700"><span>${L('Торговля')}</span><span class="sub">${L`${gov.name}, макс. ${gov.max}%`}</span></div><div style="margin-top:10px">${slider('tax', L('Налоги'))}${slider('lux', L('Роскошь'))}${slider('sci', L('Наука'))}</div></div>
+      <button class="item" id="govBtn" data-act="govPick"><span class="t"><span class="sub">${L('Правительство')}</span><b>${gov.name}</b></span><span class="v" style="color:var(--gold)">${L('Сменить')}</span></button>
       </div>`;
   },
   journal() {
-    const filters = [['all', 'Все'], ['city', 'Города'], ['war', 'Война'], ['sci', 'Наука'], ['dipl', 'Страны']];
+    const filters = [['all', L('Все')], ['city', L('Города')], ['war', L('Война')], ['sci', L('Наука')], ['dipl', L('Страны')]];
     const list = G.journal.filter(j => ui.filter === 'all' || j.kind === ui.filter), dot = { main: 'var(--gold)', city: 'var(--green)', war: 'var(--red)', sci: 'var(--blue)', dipl: 'var(--gold)' };
     let last = null;
-    return `${bar('Журнал')}<div style="flex:none;padding:0 16px 10px"><div class="chips">${filters.map(f => `<button class="chip ${ui.filter === f[0] ? 'on' : ''}" data-act="filter" data-arg="${f[0]}">${f[1]}</button>`).join('')}</div></div>
-      <div class="scroll">${list.length ? list.map(j => { const head = j.turn !== last ? `<div class="label" style="margin-top:6px">Ход ${j.turn}</div>` : ''; last = j.turn; const i = G.journal.indexOf(j); return `${head}<button class="item" style="min-height:56px" data-act="jump" data-arg="${i}"><span class="dot" style="background:${dot[j.kind]}"></span><span class="t" style="font-size:14px">${esc(j.text)}</span>${j.go ? `<span class="v" style="color:var(--gold);font-size:13px">Открыть</span>` : ''}</button>`; }).join('') : `<div class="box"><b>Здесь пока пусто</b><div class="sub">Сообщения этого типа появятся, когда что-то произойдёт.</div></div>`}</div>`;
+    return `${bar(L('Журнал'))}<div style="flex:none;padding:0 16px 10px"><div class="chips">${filters.map(f => `<button class="chip ${ui.filter === f[0] ? 'on' : ''}" data-act="filter" data-arg="${f[0]}">${f[1]}</button>`).join('')}</div></div>
+      <div class="scroll">${list.length ? list.map(j => { const head = j.turn !== last ? `<div class="label" style="margin-top:6px">${L`Ход ${j.turn}`}</div>` : ''; last = j.turn; const i = G.journal.indexOf(j); return `${head}<button class="item" style="min-height:56px" data-act="jump" data-arg="${i}"><span class="dot" style="background:${dot[j.kind]}"></span><span class="t" style="font-size:14px">${esc(j.text)}</span>${j.go ? `<span class="v" style="color:var(--gold);font-size:13px">${L('Открыть')}</span>` : ''}</button>`; }).join('') : `<div class="box"><b>${L('Здесь пока пусто')}</b><div class="sub">${L('Сообщения этого типа появятся, когда что-то произойдёт.')}</div></div>`}</div>`;
   }
 };
 let flag = n => `<span class="flag" aria-hidden="true"><i style="background:${n[3]}"></i><i style="background:${n[4]}"></i><i style="background:${n[5]}"></i></span>`;
 // Nobody gets a nation chosen for them: the player's own choice, or a random one on request
-const pickDone = () => ui.pick === null ? `<button class="btn tall off" data-act="nationDone">Выбери страну</button>` : `<button class="btn tall main" data-act="nationDone">Выбрать: ${esc(NATIONS[ui.pick][0])}</button>`;
+const pickDone = () => ui.pick === null ? `<button class="btn tall off" data-act="nationDone">${L('Выбери страну')}</button>` : `<button class="btn tall main" data-act="nationDone">${L`Выбрать: ${esc(NATIONS[ui.pick][0])}`}</button>`;
 function nationList() {
   const q = ui.nationQ.trim().toLowerCase();
-  const list = NATIONS.map((n, i) => [n, i]).filter(([n]) => (ui.region === 'Все' || n[2] === ui.region) && (!q || n[0].toLowerCase().includes(q) || n[1].toLowerCase().includes(q)));
-  return list.length ? list.map(([n, i]) => `<button class="item ${ui.pick === i ? 'on' : ''}" aria-pressed="${ui.pick === i}" data-act="pickNation" data-arg="${i}">${flag(n)}<span class="t"><b>${n[0]}</b><span class="sub">Лидер: ${n[1]}</span></span></button>`).join('') : `<div class="box"><b>Ничего не найдено</b><div class="sub">Попробуй другое название или выбери «Все».</div></div>`;
+  const list = NATIONS.map((n, i) => [n, i]).filter(([n]) => (ui.region === N_('Все') || n[2] === ui.region) && (!q || n[0].toLowerCase().includes(q) || n[1].toLowerCase().includes(q)));
+  return list.length ? list.map(([n, i]) => `<button class="item ${ui.pick === i ? 'on' : ''}" aria-pressed="${ui.pick === i}" data-act="pickNation" data-arg="${i}">${flag(n)}<span class="t"><b>${n[0]}</b><span class="sub">${L`Лидер: ${n[1]}`}</span></span></button>`).join('') : `<div class="box"><b>${L('Ничего не найдено')}</b><div class="sub">${L('Попробуй другое название или выбери «Все».')}</div></div>`;
 }
 function render() {
   const sc = $('#screen'), prev = sc.querySelector('.scroll'), top = prev ? prev.scrollTop : 0, name = sc.dataset.name;
@@ -2786,19 +2787,19 @@ function back() { ui.screen = ui.from.pop() || 'game'; render(); }
 function openCity(id) { ui.city = id; ui.cityTab = 'main'; goTo('city'); }
 let toastTimer = 0;
 function toast(text) { const t = $('#toast'); t.textContent = text; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2600); }
-function modal(inner) { const m = $('#modal'); m.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><button class="grip" aria-label="Закрыть" data-modal-grip="1"><i></i></button><div class="body">${inner}</div></div>`; m.hidden = false; paintIcons(m); }
+function modal(inner) { const m = $('#modal'); m.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><button class="grip" aria-label="${L('Закрыть')}" data-modal-grip="1"><i></i></button><div class="body">${inner}</div></div>`; m.hidden = false; paintIcons(m); }
 // Attack, defense, health and rank under the unit's name: health and rank decide battles, so they
 // must be visible without the Civilopedia. Rank names come from the ruleset (native.js fills them in).
-function vetName(u) { return u.vet ? ['', 'Ветеран', 'Закалённый', 'Элитный'][u.vet] || '' : ''; }
+function vetName(u) { return u.vet ? ['', L('Ветеран'), L('Закалённый'), L('Элитный')][u.vet] || '' : ''; }
 function unitStrength(u) {
   const d = UNITS[u.type]; if (!d || d.att === undefined) return '';
   const hurt = d.hp && u.hp !== undefined && u.hp < d.hp, rank = vetName(u);
-  return `<div class="sub num">Атака ${d.att} · Защита ${d.def}${d.hp && u.hp !== undefined ? ` · <span style="color:${hurt ? (u.hp * 2 < d.hp ? 'var(--red)' : 'var(--gold)') : 'inherit'}">Здоровье ${u.hp} из ${d.hp}</span>` : ''}${rank ? ` · ${rank}` : ''}</div>`;
+  return `<div class="sub num">${L`Атака ${d.att} · Защита ${d.def}`}${d.hp && u.hp !== undefined ? ` · <span style="color:${hurt ? (u.hp * 2 < d.hp ? 'var(--red)' : 'var(--gold)') : 'inherit'}">${L`Здоровье ${u.hp} из ${d.hp}`}</span>` : ''}${rank ? ` · ${rank}` : ''}</div>`;
 }
 function closeModal() { const m = $('#modal'); m.hidden = true; m.innerHTML = ''; }
 function confirmBox(title, text, okName, fn, danger) {
   ACT._confirm = fn;
-  modal(`<h2>${title}</h2><p class="sub" style="font-size:14px">${text}</p><div class="row c2"><button class="btn tall" data-act="closeModal">Отмена</button><button class="btn tall ${danger ? 'danger-main' : 'main'}" id="okBtn" data-act="_confirmRun">${okName}</button></div>`);
+  modal(`<h2>${title}</h2><p class="sub" style="font-size:14px">${text}</p><div class="row c2"><button class="btn tall" data-act="closeModal">${L('Отмена')}</button><button class="btn tall ${danger ? 'danger-main' : 'main'}" id="okBtn" data-act="_confirmRun">${okName}</button></div>`);
 }
 
 /* ---------- Actions ---------- */
@@ -2807,20 +2808,20 @@ const ACT = {
   resume() { ui.screen = 'game'; ui.from = []; const u = selected() || idleUnits()[0]; if (u) { ui.sel = u.id; centerOn(u.x, u.y, false); } render(); },
   go(a) { goTo(a); },
   pause() { goTo('menu'); },
-  nationDone() { if (ui.pick === null) { toast('Выбери страну из списка или нажми «Случайно».'); return; } back(); },
-  startGame() { if (ui.pick === null) { toast('Сначала выбери страну.'); goTo('nations'); return; } tipsBegin(ui.setup.tips); newGame({ ...ui.setup, nation: ui.pick }); ui.screen = 'game'; ui.from = []; render(); },
+  nationDone() { if (ui.pick === null) { toast(L('Выбери страну из списка или нажми «Случайно».')); return; } back(); },
+  startGame() { if (ui.pick === null) { toast(L('Сначала выбери страну.')); goTo('nations'); return; } tipsBegin(ui.setup.tips); newGame({ ...ui.setup, nation: ui.pick }); ui.screen = 'game'; ui.from = []; render(); },
   setup(a) { const [k, v] = a.split(':'); ui.setup[k] = +v; render(); },
   region(a) { ui.region = a; render(); },
   pickNation(a) { ui.pick = +a; render(); },
   randomNation() { ui.pick = Math.random() * NATIONS.length | 0; render(); },
-  load(a) { const r = allSaves()[+a]; if (!r) return; G = JSON.parse(JSON.stringify(r.game)); ui.sel = null; ui.screen = 'game'; ui.from = []; const u = idleUnits()[0] || G.units[0]; if (u) { ui.sel = u.id; centerOn(u.x, u.y, false); } toast(`Загружено: ${r.name}.`); render(); },
-  delSave(a) { const r = allSaves()[+a]; confirmBox('Удалить сохранение?', esc(r.name) + '. Вернуть его будет нельзя.', 'Удалить', () => { const s = allSaves().slice(); s.splice(+a, 1); putSaves(s); render(); }, true); },
-  saveNow() { saveGame(false); toast('Игра сохранена.'); render(); },
+  load(a) { const r = allSaves()[+a]; if (!r) return; G = JSON.parse(JSON.stringify(r.game)); ui.sel = null; ui.screen = 'game'; ui.from = []; const u = idleUnits()[0] || G.units[0]; if (u) { ui.sel = u.id; centerOn(u.x, u.y, false); } toast(L`Загружено: ${r.name}.`); render(); },
+  delSave(a) { const r = allSaves()[+a]; confirmBox(L('Удалить сохранение?'), L`${esc(r.name)}. Вернуть его будет нельзя.`, L('Удалить'), () => { const s = allSaves().slice(); s.splice(+a, 1); putSaves(s); render(); }, true); },
+  saveNow() { saveGame(false); toast(L('Игра сохранена.')); render(); },
   toggleSetting(a) { settings[a] = !settings[a]; render(); },
   zoom(a) { cam.z = clamp(cam.z * (a === '1' ? 1.2 : 1 / 1.2), 0.4, 1.9); invalidate(); },
   endTurn, endAnyway() { closeModal(); ui.forceEnd = true; endTurn(); },
   closeNext() { closeModal(); selectNext(); },
-  nextUnit() { if (!idleUnits().length) { toast('Все юниты уже получили приказы.'); return; } selectNext(ui.sel); },
+  nextUnit() { if (!idleUnits().length) { toast(L('Все юниты уже получили приказы.')); return; } selectNext(ui.sel); },
   deselect() { select(null); },
   toggleSheet() { ui.open = !ui.open; renderHud(); },
   pickUnit(a) { select(G.units.find(u => u.id === +a)); },
@@ -2831,25 +2832,25 @@ const ACT = {
     if (a !== 'aim') ui.open = false;
     ORDER[a](u);
   },
-  foundCity() { const name = $('#cityname').value.trim(), u = selected(); closeModal(); if (u) { const c = makeCity(u, name); toast(`Основан город ${c.name}.`); } render(); },
-  disband() { const u = selected(); confirmBox(`Распустить: ${UNITS[u.type].name}?`, 'Юнит исчезнет насовсем.', 'Распустить', () => { G.units = G.units.filter(x => x.id !== u.id); selectNext(); }, true); },
+  foundCity() { const name = $('#cityname').value.trim(), u = selected(); closeModal(); if (u) { const c = makeCity(u, name); toast(L`Основан город ${c.name}.`); } render(); },
+  disband() { const u = selected(); confirmBox(L`Распустить: ${UNITS[u.type].name}?`, L('Юнит исчезнет насовсем.'), L('Распустить'), () => { G.units = G.units.filter(x => x.id !== u.id); selectNext(); }, true); },
   _confirmRun() { const f = ACT._confirm; closeModal(); if (f) f(); },
   aimGo() { const a = ui.aim, u = a && G.units.find(x => x.id === a.uid); if (u) sendUnit(u, a.path, a); renderHud(); },
   aimCancel() { ui.aim = null; renderHud(); invalidate(); },
   openCity(a) { openCity(+a); },
-  cityStep(a) { const i = G.cities.findIndex(c => c.id === ui.city), n = G.cities.length; ui.city = G.cities[(i + (+a) + n) % n].id; if (n === 1) toast('Других городов пока нет.'); render(); },
+  cityStep(a) { const i = G.cities.findIndex(c => c.id === ui.city), n = G.cities.length; ui.city = G.cities[(i + (+a) + n) % n].id; if (n === 1) toast(L('Других городов пока нет.')); render(); },
   cityTab(a) { ui.cityTab = a; render(); },
-  buy() { const c = city(), it = c.queue[0] && catalogItem(c.queue[0]); if (!it) { toast('Сначала выбери, что строить.'); return; } const p = buyPrice(c); if (p > G.gold) { toast(`Не хватает золота: нужно ${p}, есть ${G.gold}.`); return; } confirmBox(`Купить: ${it.name}?`, `Будет готово к следующему ходу. Цена ${p} золота.`, `Купить за ${p}`, () => { G.gold -= p; c.shields = it.cost; toast(`${it.name}: куплено.`); render(); }); },
+  buy() { const c = city(), it = c.queue[0] && catalogItem(c.queue[0]); if (!it) { toast(L('Сначала выбери, что строить.')); return; } const p = buyPrice(c); if (p > G.gold) { toast(L`Не хватает золота: нужно ${p}, есть ${G.gold}.`); return; } confirmBox(L`Купить: ${it.name}?`, L`Будет готово к следующему ходу. Цена ${p} золота.`, L`Купить за ${p}`, () => { G.gold -= p; c.shields = it.cost; toast(L`${it.name}: куплено.`); render(); }); },
   unitFromCity(a) { const u = G.units.find(x => x.id === +a); ui.screen = 'game'; ui.from = []; ui.sel = u.id; centerOn(u.x, u.y, true); render(); },
-  sellAsk(a) { const d = BUILDINGS[a] || WONDERS[a], c = city(); if (WONDERS[a]) { toast('Чудо света продать нельзя.'); return; } confirmBox(`Продать: ${d.name}?`, `Получишь ${d.cost} золота.`, 'Продать', () => { c.buildings = c.buildings.filter(b => b !== a); G.gold += d.cost; render(); }, true); },
+  sellAsk(a) { const d = BUILDINGS[a] || WONDERS[a], c = city(); if (WONDERS[a]) { toast(L('Чудо света продать нельзя.')); return; } confirmBox(L`Продать: ${d.name}?`, L`Получишь ${d.cost} золота.`, L('Продать'), () => { c.buildings = c.buildings.filter(b => b !== a); G.gold += d.cost; render(); }, true); },
   prodTab(a) { ui.prodTab = a; render(); },
-  enqueue(a) { const c = city(); if (c.queue.length >= 8) { toast('В очереди максимум 8 пунктов.'); return; } c.queue.push({ k: a }); render(); },
+  enqueue(a) { const c = city(); if (c.queue.length >= 8) { toast(L('В очереди максимум 8 пунктов.')); return; } c.queue.push({ k: a }); render(); },
   unqueue(a) { city().queue.splice(+a, 1); render(); },
   govToggle() { const c = city(); c.gov.on = !c.gov.on; assignWorkers(c); render(); },
   govGoal(a) { const c = city(); c.gov.goal = a; c.gov.on = true; assignWorkers(c); render(); },
-  govAll() { const c = city(); G.cities.forEach(o => { o.gov = { on: c.gov.on, goal: c.gov.goal }; assignWorkers(o); }); toast('Применено ко всем городам.'); render(); },
+  govAll() { const c = city(); G.cities.forEach(o => { o.gov = { on: c.gov.on, goal: c.gov.goal }; assignWorkers(o); }); toast(L('Применено ко всем городам.')); render(); },
   setTech(a) { G.research.cur = a; render(); },
-  setGoal(a) { if (G.techs.includes(a)) { toast('Эта технология уже изучена.'); return; } G.research.goal = a; const s = goalSteps(a); if (s[0]) G.research.cur = s[0]; back(); },
+  setGoal(a) { if (G.techs.includes(a)) { toast(L('Эта технология уже изучена.')); return; } G.research.goal = a; const s = goalSteps(a); if (s[0]) G.research.cur = s[0]; back(); },
   sort(a) { ui.sort = a; render(); },
   filter(a) { ui.filter = a; render(); },
   jump(a) {
@@ -2862,7 +2863,7 @@ const ACT = {
   },
   offer(a) {
     const o = G.offer; G.offer = null;
-    if (a === '1') { if (o.get && !G.techs.includes(o.get)) { G.techs.push(o.get); if (G.research.cur === o.get) G.research.cur = goalSteps(G.research.goal)[0] || null; } G.gold += o.getGold; G.gold -= o.giveGold; toast('Сделка заключена.'); const r = G.rivals.find(x => x.n === o.rival); if (o.give && r) r.techs.push(o.give); } else toast('Предложение отклонено.');
+    if (a === '1') { if (o.get && !G.techs.includes(o.get)) { G.techs.push(o.get); if (G.research.cur === o.get) G.research.cur = goalSteps(G.research.goal)[0] || null; } G.gold += o.getGold; G.gold -= o.giveGold; toast(L('Сделка заключена.')); const r = G.rivals.find(x => x.n === o.rival); if (o.give && r) r.techs.push(o.give); } else toast(L('Предложение отклонено.'));
     render();
   },
   talk(a) {
@@ -2870,14 +2871,14 @@ const ACT = {
     renderDeal();
   },
   dealStep(a) { const d = ui.deal, [k, s] = a.split(':'); d[k] = clamp(d[k] + (+s), 0, k === 'give' ? G.gold : G.rivals.find(r => r.n === d.n).gold); renderDeal(); },
-  dealSend() { const d = ui.deal, r = G.rivals.find(x => x.n === d.n); if (!d.give && !d.get) { toast('Добавь золото в сделку.'); return; } if (d.give >= d.get) { G.gold += d.get - d.give; r.gold += d.give - d.get; r.embassy = true; closeModal(); toast(`${NATIONS[d.n][0]}: согласны.`); render(); } else toast(`${NATIONS[d.n][0]}: невыгодно. Предложи больше.`); },
-  intel(a) { const r = G.rivals.find(x => x.n === +a), n = NATIONS[r.n]; modal(`<h2>${n[0]}</h2><p class="sub" style="font-size:14px">Лидер: ${n[1]}<br>Отношения: ${r.state}<br>Золото: ${r.embassy ? r.gold : 'неизвестно, нужно посольство'}<br>Технологии: ${r.embassy ? r.techs.map(t => TECHS[t].name).join(', ') : 'неизвестно, нужно посольство'}</p><button class="btn tall" data-act="closeModal">Закрыть</button>`); },
-  warAsk(a) { const r = G.rivals.find(x => x.n === +a); confirmBox(`Объявить войну: ${NATIONS[r.n][0]}?`, 'Договор о мире будет разорван.', 'Объявить войну', () => { r.state = 'Война'; log('war', `Война: ${NATIONS[r.n][0]}.`, { screen: 'diplomacy' }); render(); }, true); },
-  peace(a) { const r = G.rivals.find(x => x.n === +a); r.state = 'Мир'; log('dipl', `Заключён мир: ${NATIONS[r.n][0]}.`, { screen: 'diplomacy' }); render(); },
+  dealSend() { const d = ui.deal, r = G.rivals.find(x => x.n === d.n); if (!d.give && !d.get) { toast(L('Добавь золото в сделку.')); return; } if (d.give >= d.get) { G.gold += d.get - d.give; r.gold += d.give - d.get; r.embassy = true; closeModal(); toast(L`${NATIONS[d.n][0]}: согласны.`); render(); } else toast(L`${NATIONS[d.n][0]}: невыгодно. Предложи больше.`); },
+  intel(a) { const r = G.rivals.find(x => x.n === +a), n = NATIONS[r.n]; modal(`<h2>${n[0]}</h2><p class="sub" style="font-size:14px">${L`Лидер: ${n[1]}`}<br>${L`Отношения: ${L(r.state)}`}<br>${L`Золото: ${r.embassy ? r.gold : L('неизвестно, нужно посольство')}`}<br>${L`Технологии: ${r.embassy ? r.techs.map(t => TECHS[t].name).join(', ') : L('неизвестно, нужно посольство')}`}</p><button class="btn tall" data-act="closeModal">${L('Закрыть')}</button>`); },
+  warAsk(a) { const r = G.rivals.find(x => x.n === +a); confirmBox(L`Объявить войну: ${NATIONS[r.n][0]}?`, L('Договор о мире будет разорван.'), L('Объявить войну'), () => { r.state = N_('Война'); log('war', L`Война: ${NATIONS[r.n][0]}.`, { screen: 'diplomacy' }); render(); }, true); },
+  peace(a) { const r = G.rivals.find(x => x.n === +a); r.state = N_('Мир'); log('dipl', L`Заключён мир: ${NATIONS[r.n][0]}.`, { screen: 'diplomacy' }); render(); },
   govPick() {
-    modal(`<h2>Правительство</h2>${Object.keys(GOVS).map(k => { const d = GOVS[k], ok = available(d); return `<button class="item ${G.gov === k ? 'on' : ''}" style="background:var(--raised)" data-act="setGov" data-arg="${k}"><span class="t"><b>${d.name}</b><span class="sub">${ok ? d.note : 'Нужно изучить: ' + TECHS[d.tech].name}</span></span></button>`; }).join('')}<button class="btn tall" data-act="closeModal">Закрыть</button>`);
+    modal(`<h2>${L('Правительство')}</h2>${Object.keys(GOVS).map(k => { const d = GOVS[k], ok = available(d); return `<button class="item ${G.gov === k ? 'on' : ''}" style="background:var(--raised)" data-act="setGov" data-arg="${k}"><span class="t"><b>${d.name}</b><span class="sub">${ok ? d.note : L`Нужно изучить: ${TECHS[d.tech].name}`}</span></span></button>`; }).join('')}<button class="btn tall" data-act="closeModal">${L('Закрыть')}</button>`);
   },
-  setGov(a) { const d = GOVS[a]; if (!available(d)) { toast(`Сначала изучи: ${TECHS[d.tech].name}.`); return; } G.gov = a; const r = G.rates; Object.keys(r).forEach(k => { r[k] = Math.min(r[k], d.max); }); normalize(); closeModal(); render(); }
+  setGov(a) { const d = GOVS[a]; if (!available(d)) { toast(L`Сначала изучи: ${TECHS[d.tech].name}.`); return; } G.gov = a; const r = G.rates; Object.keys(r).forEach(k => { r[k] = Math.min(r[k], d.max); }); normalize(); closeModal(); render(); }
 };
 /* ---------- Beginner tips ----------
    One card at a time, each pointing at the control it explains. A tip shows when its screen is up, its
@@ -2885,44 +2886,49 @@ const ACT = {
 const tips = { on: false, seen: new Set(), cur: null, shown: null, timer: 0, hold: 0 };
 const lone = () => { const u = selected(); return !!u && UNITS[u.type].settle && !G.cities.length; };
 const TIPS = [
-  { id: 'unit', screen: 'game', el: '.card .head', when: lone, title: 'Ваш первый отряд',
-    text: 'Колонисты основывают города. Без города нет ни производства, ни науки.' },
-  { id: 'found', screen: 'game', el: '.acts .btn.main', after: 'unit', when: lone, title: 'Основайте город',
-    text: '«Основать» поставит город прямо здесь. Лучше у воды, рядом с равниной и лесом; значки ресурсов дают лишнюю еду и щиты. Не нравится место? «Идти» ведёт отряд дальше.' },
-  { id: 'map', screen: 'game', el: '.side', after: 'found', title: 'Карта и мини-карта',
-    text: 'Карту двигают пальцем, «+» и «−» меняют масштаб. Мини-карта показывает, где вы: коснитесь её, чтобы перейти в другое место. Тёмное ещё не исследовано.' },
-  { id: 'top', screen: 'game', el: '.top', after: 'map', title: 'Верхняя панель',
-    text: '☰ открывает меню, сохранения и Цивилопедию. Дальше: золото, текущее исследование (коснитесь, чтобы выбрать науку) и дата.' },
-  { id: 'nav', screen: 'game', el: 'nav', after: 'top', title: 'Нижнее меню',
-    text: 'Города, Наука, Страны (соседи и договоры), Казна (налоги и правительство), Журнал (что произошло). Цифра на значке: сколько там ждёт вашего внимания.' },
-  { id: 'city', screen: 'game', el: 'nav button:first-child', after: 'nav', when: () => G.cities.length > 0, title: 'Город основан',
-    text: 'Что строить, решаете вы: откройте «Города», коснитесь города и выберите производство. Начните с Воинов и Рабочих. Колонисты для новых городов забирают 1 жителя.' },
-  { id: 'endturn', screen: 'game', el: '#endTurn', after: 'city', when: () => G.cities.length > 0, title: 'Завершить ход',
-    text: 'Когда приказы отданы, нажмите «Завершить ход»: сходят соперники, города вырастут и достроят. Если у отрядов остались ходы, игра переспросит.' },
-  { id: 'research', screen: 'game', el: '.top .tech', after: 'endturn', when: () => !G.research.cur, title: 'Что изучать',
-    text: 'Открытия дают новые юниты, здания и правительства. Коснитесь кнопки и выберите, что изучать.' },
-  { id: 'more', screen: 'game', el: '#moreBtn', after: 'city', when: () => { const u = selected(); return !!u && !UNITS[u.type].settle && G.cities.length > 0; }, title: 'Приказы отряду',
-    text: '«Ещё» открывает все приказы: укрепиться, ждать и работу на клетке (дороги, орошение, шахты). «Улучшать» у рабочих: сами строят дороги, орошение и шахты. «Разведка» у остальных: отряд сам открывает карту.' },
-  { id: 's_city', screen: 'city', el: '#citymap', dock: '.tabs', when: () => ui.cityTab === 'main', title: 'Экран города',
-    text: 'Коснитесь клетки, чтобы поставить на неё жителя или снять. Еда растит город, щиты строят, торговля даёт золото и науку. Стрелки ‹ › листают города.' },
-  { id: 's_city2', screen: 'city', el: '#changeProd', after: 's_city', when: () => ui.cityTab === 'main', title: 'Что строит город',
-    text: 'Здесь выбирают, что строить. Золотая рамка значит, что производство не задано. «Купить» ускоряет стройку за золото. «Управляющий» ниже делает рутину сам.' },
-  { id: 's_prod', screen: 'production', el: '#queue', title: 'Что строить',
-    text: 'Коснитесь пункта, и он встанет в очередь; порядок меняется перетаскиванием за ≡. Воины защищают, Рабочие улучшают землю, Колонисты основывают города.' },
-  { id: 's_gov', screen: 'governor', el: '#govSwitch', title: 'Управляющий',
-    text: 'Он берёт на себя рутину: расставляет жителей и выбирает постройки под вашу цель (еда, щиты, золото или наука). Ваша очередь всё равно идёт первой.' },
-  { id: 's_research', screen: 'research', el: '.scroll > .box', title: 'Наука',
-    text: 'Изучение копит очки из торговли городов. Ниже открытия, доступные сейчас. «Дальняя цель» поведёт вас к далёкому открытию шаг за шагом.' },
-  { id: 's_cities', screen: 'cities', el: '.chips', title: 'Список городов',
-    text: 'Все города в одном месте. Золотая рамка: городу нужно производство. Кнопки сверху сортируют список.' },
-  { id: 's_dipl', screen: 'diplomacy', title: 'Страны',
-    text: 'Здесь соперники, которых вы встретили. Пока их нет, исследуйте карту. С соседями можно заключать сделки, просить мир и объявлять войну.' },
-  { id: 's_econ', screen: 'economy', title: 'Казна',
-    text: 'Ползунки делят торговлю между налогами (золото), наукой и роскошью (довольство). Предел задаёт правительство, его можно сменить здесь же.' },
-  { id: 's_journal', screen: 'journal', el: '.chips', title: 'Журнал',
-    text: 'События по ходам: рост городов, открытия, встречи и бои. Коснитесь записи, чтобы перейти к месту.' }
+  { id: 'unit', screen: 'game', el: '.card .head', when: lone, title: L('Ваш первый отряд'),
+    text: L('Колонисты основывают города. Без города нет ни производства, ни науки.') },
+  { id: 'found', screen: 'game', el: '.acts .btn.main', after: 'unit', when: lone, title: L('Основайте город'),
+    text: L('«Основать» поставит город прямо здесь. Лучше у воды, рядом с равниной и лесом; значки ресурсов дают лишнюю еду и щиты. Не нравится место? «Идти» ведёт отряд дальше.') },
+  { id: 'map', screen: 'game', el: '.side', after: 'found', title: L('Карта и мини-карта'),
+    text: L('Карту двигают пальцем, «+» и «−» меняют масштаб. Мини-карта показывает, где вы: коснитесь её, чтобы перейти в другое место. Тёмное ещё не исследовано.') },
+  { id: 'top', screen: 'game', el: '.top', after: 'map', title: L('Верхняя панель'),
+    text: L('☰ открывает меню, сохранения и Цивилопедию. Дальше: золото, текущее исследование (коснитесь, чтобы выбрать науку) и дата.') },
+  { id: 'nav', screen: 'game', el: 'nav', after: 'top', title: L('Нижнее меню'),
+    text: L('Города, Наука, Страны (соседи и договоры), Казна (налоги и правительство), Журнал (что произошло). Цифра на значке: сколько там ждёт вашего внимания.') },
+  { id: 'city', screen: 'game', el: 'nav button:first-child', after: 'nav', when: () => G.cities.length > 0, title: L('Город основан'),
+    text: L('Что строить, решаете вы: откройте «Города», коснитесь города и выберите производство. Начните с Воинов и Рабочих. Колонисты для новых городов забирают 1 жителя.') },
+  { id: 'endturn', screen: 'game', el: '#endTurn', after: 'city', when: () => G.cities.length > 0, title: L('Завершить ход'),
+    text: L('Когда приказы отданы, нажмите «Завершить ход»: сходят соперники, города вырастут и достроят. Если у отрядов остались ходы, игра переспросит.') },
+  { id: 'research', screen: 'game', el: '.top .tech', after: 'endturn', when: () => !G.research.cur, title: L('Что изучать'),
+    text: L('Открытия дают новые юниты, здания и правительства. Коснитесь кнопки и выберите, что изучать.') },
+  { id: 'more', screen: 'game', el: '#moreBtn', after: 'city', when: () => { const u = selected(); return !!u && !UNITS[u.type].settle && G.cities.length > 0; }, title: L('Приказы отряду'),
+    text: L('«Ещё» открывает все приказы: укрепиться, ждать и работу на клетке (дороги, орошение, шахты). «Улучшать» у рабочих: сами строят дороги, орошение и шахты. «Разведка» у остальных: отряд сам открывает карту.') },
+  { id: 's_city', screen: 'city', el: '#citymap', dock: '.tabs', when: () => ui.cityTab === 'main', title: L('Экран города'),
+    text: L('Коснитесь клетки, чтобы поставить на неё жителя или снять. Еда растит город, щиты строят, торговля даёт золото и науку. Стрелки ‹ › листают города.') },
+  { id: 's_city2', screen: 'city', el: '#changeProd', after: 's_city', when: () => ui.cityTab === 'main', title: L('Что строит город'),
+    text: L('Здесь выбирают, что строить. Золотая рамка значит, что производство не задано. «Купить» ускоряет стройку за золото. «Управляющий» ниже делает рутину сам.') },
+  { id: 's_prod', screen: 'production', el: '#queue', title: L('Что строить'),
+    text: L('Коснитесь пункта, и он встанет в очередь; порядок меняется перетаскиванием за ≡. Воины защищают, Рабочие улучшают землю, Колонисты основывают города.') },
+  { id: 's_gov', screen: 'governor', el: '#govSwitch', title: L('Управляющий'),
+    text: L('Он берёт на себя рутину: расставляет жителей и выбирает постройки под вашу цель (еда, щиты, золото или наука). Ваша очередь всё равно идёт первой.') },
+  { id: 's_research', screen: 'research', el: '.scroll > .box', title: L('Наука'),
+    text: L('Изучение копит очки из торговли городов. Ниже открытия, доступные сейчас. «Дальняя цель» поведёт вас к далёкому открытию шаг за шагом.') },
+  { id: 's_cities', screen: 'cities', el: '.chips', title: L('Список городов'),
+    text: L('Все города в одном месте. Золотая рамка: городу нужно производство. Кнопки сверху сортируют список.') },
+  { id: 's_dipl', screen: 'diplomacy', title: L('Страны'),
+    text: L('Здесь соперники, которых вы встретили. Пока их нет, исследуйте карту. С соседями можно заключать сделки, просить мир и объявлять войну.') },
+  { id: 's_econ', screen: 'economy', title: L('Казна'),
+    text: L('Ползунки делят торговлю между налогами (золото), наукой и роскошью (довольство). Предел задаёт правительство, его можно сменить здесь же.') },
+  { id: 's_journal', screen: 'journal', el: '.chips', title: L('Журнал'),
+    text: L('События по ходам: рост городов, открытия, встречи и бои. Коснитесь записи, чтобы перейти к месту.') }
 ];
-const tipsRow = () => `<button class="item" id="tipsRow" style="flex:none" role="switch" aria-checked="${tips.on}" data-act="toggleTips"><span class="t"><b>Подсказки для новичка</b><span class="sub">Советы о первых шагах. Если включить снова, они начнутся с начала</span></span><span class="switch ${tips.on ? 'on' : ''}"><i></i></span></button>`;
+// Language: a row in the settings and a list to pick from. Language names are written in their own language.
+const langRow = () => `<button class="item" id="langRow" style="flex:none" data-act="langPick"><span class="t"><span class="sub">${L('Язык')}</span><b>${LANGS.find(l => l[0] === I18N.lang)[1]}</b></span><span class="v" style="color:var(--gold)">${L('Сменить')}</span></button>`;
+ACT.langPick = () => modal(`<h2>${L('Язык')}</h2><div class="list" style="display:flex;flex-direction:column;gap:8px">${LANGS.map(([code, name]) => `<button class="item ${code === I18N.lang ? 'on' : ''}" lang="${code}" data-act="setLang" data-arg="${code}"><span class="t"><b>${name}</b></span>${code === I18N.lang ? `<span class="v" style="color:var(--gold)">✓</span>` : ''}</button>`).join('')}</div><button class="btn tall" style="margin-top:12px" data-act="closeModal">${L('Закрыть')}</button>`);
+// In the browser the page reloads in the new language; the app restarts itself (native.js)
+ACT.setLang = code => { if (code === I18N.lang) { closeModal(); return; } try { localStorage.setItem('lang', code); } catch (e) {} location.search = '?lang=' + code; };
+const tipsRow = () => `<button class="item" id="tipsRow" style="flex:none" role="switch" aria-checked="${tips.on}" data-act="toggleTips"><span class="t"><b>${L('Подсказки для новичка')}</b><span class="sub">${L('Советы о первых шагах. Если включить снова, они начнутся с начала')}</span></span><span class="switch ${tips.on ? 'on' : ''}"><i></i></span></button>`;
 function tipsSave() { try { localStorage.setItem('fc-tips', JSON.stringify({ on: tips.on, seen: [...tips.seen] })); } catch (e) {} }
 function tipsLoad() {
   try { const s = JSON.parse(localStorage.getItem('fc-tips') || 'null'); if (s) { tips.on = !!s.on; tips.seen = new Set(s.seen || []); ui.setup.tips = tips.on ? 1 : 0; } } catch (e) {}
@@ -2946,9 +2952,9 @@ function tipSync() {
   if (!t) { tipClear(); return; }
   if (tips.shown !== t.id) {
     tips.cur = tips.shown = t.id; tips.seen.add(t.id); tipsSave();
-    box.innerHTML = `<div class="ring"></div><div class="tipcard" role="dialog" aria-label="Подсказка">
-      <div class="tiphead"><div class="t"><span class="sub">Подсказка ${Math.min(tips.seen.size, TIPS.length)} из ${TIPS.length}</span><b>${t.title}</b></div><button class="icon fill" aria-label="Закрыть подсказку" data-act="tipClose">✕</button></div>
-      <p>${t.text}</p><div class="row c2"><button class="btn" data-act="tipOff">Отключить все</button><button class="btn main" id="tipOk" data-act="tipClose">Понятно</button></div></div>`;
+    box.innerHTML = `<div class="ring"></div><div class="tipcard" role="dialog" aria-label="${L('Подсказка')}">
+      <div class="tiphead"><div class="t"><span class="sub">${L`Подсказка ${Math.min(tips.seen.size, TIPS.length)} из ${TIPS.length}`}</span><b>${t.title}</b></div><button class="icon fill" aria-label="${L('Закрыть подсказку')}" data-act="tipClose">✕</button></div>
+      <p>${t.text}</p><div class="row c2"><button class="btn" data-act="tipOff">${L('Отключить все')}</button><button class="btn main" id="tipOk" data-act="tipClose">${L('Понятно')}</button></div></div>`;
   }
   box.hidden = false;
   tipPlace(t);
@@ -2972,13 +2978,13 @@ function tipPlace(t) {
   card.style.top = Math.max(8, Math.min(H - ch - 8, top)) + 'px';
 }
 ACT.tipClose = () => { tipClear(); tips.hold = performance.now() + 400; tipSoon(450); };
-ACT.tipOff = () => { tips.on = false; tipsSave(); tipClear(); toast('Подсказки отключены. Включить их можно в настройках.'); };
-ACT.pediaUnit = () => toast('Цивилопедия есть в приложении.');
+ACT.tipOff = () => { tips.on = false; tipsSave(); tipClear(); toast(L('Подсказки отключены. Включить их можно в настройках.')); };
+ACT.pediaUnit = () => toast(L('Цивилопедия есть в приложении.'));
 ACT.toggleTips = () => { tips.on = !tips.on; if (tips.on) tips.seen = new Set(); tipClear(); tipsSave(); render(); };
 
 function renderDeal() {
-  const d = ui.deal, n = NATIONS[d.n], stepper = (k, name, val) => `<div class="label">${name}</div><div class="row" style="grid-template-columns:64px 1fr 64px;align-items:center"><button class="btn" aria-label="Меньше: ${name}" data-act="dealStep" data-arg="${k}:-10">−10</button><b class="num" style="text-align:center;font-size:18px">${val} золота</b><button class="btn" aria-label="Больше: ${name}" data-act="dealStep" data-arg="${k}:10">+10</button></div>`;
-  modal(`<h2>Сделка: ${n[0]}</h2>${stepper('give', 'Ты даёшь', d.give)}${stepper('get', 'Ты получаешь', d.get)}<div class="row c3"><button class="btn tall" data-act="closeModal">Отмена</button><button class="btn tall main span2" data-act="dealSend">Предложить</button></div>`);
+  const d = ui.deal, n = NATIONS[d.n], stepper = (k, name, val) => `<div class="label">${name}</div><div class="row" style="grid-template-columns:64px 1fr 64px;align-items:center"><button class="btn" aria-label="${L`Меньше: ${name}`}" data-act="dealStep" data-arg="${k}:-10">−10</button><b class="num" style="text-align:center;font-size:18px">${L`${val} золота`}</b><button class="btn" aria-label="${L`Больше: ${name}`}" data-act="dealStep" data-arg="${k}:10">+10</button></div>`;
+  modal(`<h2>${L`Сделка: ${n[0]}`}</h2>${stepper('give', L('Ты даёшь'), d.give)}${stepper('get', L('Ты получаешь'), d.get)}<div class="row c3"><button class="btn tall" data-act="closeModal">${L('Отмена')}</button><button class="btn tall main span2" data-act="dealSend">${L('Предложить')}</button></div>`);
 }
 // Science and taxes trade with each other; luxury moves only when the player moves it, and it takes from taxes
 function normalize(changed) {
@@ -2995,7 +3001,7 @@ function normalize(changed) {
 /* ---------- Event wiring ---------- */
 $('#app').addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
-  if (el.getAttribute('aria-disabled') === 'true') { toast('Все юниты уже получили приказы.'); return; }
+  if (el.getAttribute('aria-disabled') === 'true') { toast(L('Все юниты уже получили приказы.')); return; }
   ACT[el.dataset.act](el.dataset.arg);
 });
 $('#app').addEventListener('pointerdown', e => {

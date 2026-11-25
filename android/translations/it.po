@@ -1,0 +1,2372 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Abkhaz"
+msgstr "Abcaso"
+
+msgid "?plural:Abkhazians"
+msgstr "Abcasi"
+
+msgid "Abyssinian"
+msgstr "Abissino"
+
+msgid "?plural:Abyssinians"
+msgstr "Abissini"
+
+msgid "Acadian"
+msgstr "Acadiano"
+
+msgid "?plural:Acadians"
+msgstr "Acadiani"
+
+msgid "Acehnese"
+msgstr "Acehnese"
+
+msgid "?plural:Acehnese"
+msgstr "Acehnesi"
+
+msgid "Acrean"
+msgstr "Acreano"
+
+msgid "?plural:Acreans"
+msgstr "Acreani"
+
+msgid "African"
+msgstr "Africano"
+
+msgid "?plural:Africans"
+msgstr "Africani"
+
+msgid "Andalusi"
+msgstr "Andaluso"
+
+msgid "?plural:Andalusis"
+msgstr "Andalusi"
+
+msgid "Ålander"
+msgstr "Ålandese"
+
+msgid "?plural:Ålanders"
+msgstr "Ålandesi"
+
+msgid "Alaska"
+msgstr "Alaskano"
+
+msgid "?plural:Alaskans"
+msgstr "Alaskani"
+
+msgid "Albanian"
+msgstr "Albanese"
+
+msgid "?plural:Albanians"
+msgstr "Albanesi"
+
+msgid "Aleut"
+msgstr "Aleutino"
+
+msgid "?plural:Aleuts"
+msgstr "Aleutini"
+
+msgid "Alsatian"
+msgstr "Alsaziano"
+
+msgid "?plural:Alsatians"
+msgstr "Alsaziani"
+
+msgid "Amazigh"
+msgstr "Amazigh"
+
+msgid "?plural:Imazighen"
+msgstr "Imazighen"
+
+msgid "Amazonian"
+msgstr "Amazzonico"
+
+msgid "?plural:Amazons"
+msgstr "Amazzoni"
+
+msgid "Andorran"
+msgstr "Andorrano"
+
+msgid "?plural:Andorrans"
+msgstr "Andorrani"
+
+msgid "Angolan"
+msgstr "Angolano"
+
+msgid "?plural:Angolans"
+msgstr "Angolani"
+
+msgid "Anhaltian"
+msgstr "Anhaltino"
+
+msgid "?plural:Anhaltians"
+msgstr "Anhaltini"
+
+msgid "Animal Kingdom"
+msgstr "Regno animale"
+
+msgid "?plural:Animals"
+msgstr "Animali"
+
+msgid "Anishinaabe"
+msgstr "Anishinaabe"
+
+msgid "?plural:Anishinaabeg"
+msgstr "Anishinaabeg"
+
+msgid "Antiguan and Barbudan"
+msgstr "Antiguo-barbudano"
+
+msgid "?plural:Antiguans and Barbudans"
+msgstr "Antiguo-barbudani"
+
+msgid "Antillean"
+msgstr "Antillano"
+
+msgid "?plural:Antilleans"
+msgstr "Antillani"
+
+msgid "Apache"
+msgstr "Apache"
+
+msgid "?plural:Apaches"
+msgstr "Apache"
+
+msgid "Aragonese"
+msgstr "Aragonese"
+
+msgid "?plural:Aragonese"
+msgstr "Aragonesi"
+
+msgid "Ashanti"
+msgstr "Ashanti"
+
+msgid "?plural:Ashantis"
+msgstr "Ashanti"
+
+msgid "Assamese"
+msgstr "Assamese"
+
+msgid "?plural:Assamese"
+msgstr "Assamesi"
+
+msgid "Asturian"
+msgstr "Asturiano"
+
+msgid "?plural:Asturians"
+msgstr "Asturiani"
+
+msgid "Atlantean"
+msgstr "Atlantideo"
+
+msgid "?plural:Atlantean"
+msgstr "Atlantidei"
+
+msgid "Avar"
+msgstr "Avaro"
+
+msgid "?plural:Avars"
+msgstr "Avari"
+
+msgid "Badian"
+msgstr "Badense"
+
+msgid "?plural:Badians"
+msgstr "Badensi"
+
+msgid "Bahamian"
+msgstr "Bahamense"
+
+msgid "?plural:Bahamians"
+msgstr "Bahamensi"
+
+msgid "Bahraini"
+msgstr "Bahreinita"
+
+msgid "?plural:Bahrainis"
+msgstr "Bahreiniti"
+
+msgid "Bangladeshi"
+msgstr "Bengalese"
+
+msgid "?plural:Bangladeshis"
+msgstr "Bengalesi"
+
+msgid "Barbadian"
+msgstr "Barbadiano"
+
+msgid "?plural:Barbadians"
+msgstr "Barbadiani"
+
+msgid "Bashkir"
+msgstr "Baschiro"
+
+msgid "?plural:Bashkirs"
+msgstr "Baschiri"
+
+msgid "Belgic"
+msgstr "Belga antico"
+
+msgid "?plural:Belgae"
+msgstr "Belgi"
+
+msgid "Belizean"
+msgstr "Belizeano"
+
+msgid "?plural:Belizeans"
+msgstr "Belizeani"
+
+msgid "Benin"
+msgstr "Benin"
+
+msgid "?plural:Benin"
+msgstr "Benin"
+
+msgid "Beninese"
+msgstr "Beninese"
+
+msgid "?plural:Beninese"
+msgstr "Beninesi"
+
+msgid "Bhutanese"
+msgstr "Bhutanese"
+
+msgid "?plural:Bhutanese"
+msgstr "Bhutanesi"
+
+msgid "Biafran"
+msgstr "Biafrano"
+
+msgid "?plural:Biafrans"
+msgstr "Biafrani"
+
+msgid "Bissau-Guinean"
+msgstr "Guineense (Bissau)"
+
+msgid "?plural:Bissau-Guineans"
+msgstr "Guineensi (Bissau)"
+
+msgid "Boian"
+msgstr "Boico"
+
+msgid "?plural:Boii"
+msgstr "Boi"
+
+msgid "Bolivian"
+msgstr "Boliviano"
+
+msgid "?plural:Bolivians"
+msgstr "Boliviani"
+
+msgid "Bosporan"
+msgstr "Bosporano"
+
+msgid "?plural:Bosporans"
+msgstr "Bosporani"
+
+msgid "Botswanan"
+msgstr "Botswano"
+
+msgid "?plural:Botswanans"
+msgstr "Botswani"
+
+msgid "Brandenburgian"
+msgstr "Brandeburghese"
+
+msgid "?plural:Brandenburgians"
+msgstr "Brandeburghesi"
+
+msgid "?plural:British"
+msgstr "Britanni"
+
+msgid "Briton"
+msgstr "Britanno"
+
+msgid "Bruneian"
+msgstr "Bruneiano"
+
+msgid "?plural:Bruneians"
+msgstr "Bruneiani"
+
+msgid "Burgundic"
+msgstr "Burgundo"
+
+msgid "?plural:Burgunds"
+msgstr "Burgundi"
+
+msgid "Burkinabé"
+msgstr "Burkinabé"
+
+msgid "?plural:Burkinabés"
+msgstr "Burkinabé"
+
+msgid "Burundian"
+msgstr "Burundese"
+
+msgid "?plural:Burundians"
+msgstr "Burundesi"
+
+msgid "Buryat"
+msgstr "Buriato"
+
+msgid "?plural:Buryats"
+msgstr "Buriati"
+
+msgid "Californian"
+msgstr "Californiano"
+
+msgid "?plural:Californians"
+msgstr "Californiani"
+
+msgid "Cameroonian"
+msgstr "Camerunense"
+
+msgid "?plural:Cameroonians"
+msgstr "Camerunensi"
+
+msgid "Cañari"
+msgstr "Cañari"
+
+msgid "?plural:Cañaris"
+msgstr "Cañari"
+
+msgid "Cantonese"
+msgstr "Cantonese"
+
+msgid "?plural:Cantonese"
+msgstr "Cantonesi"
+
+msgid "Cape Verdean"
+msgstr "Capoverdiano"
+
+msgid "?plural:Cape Verdean"
+msgstr "Capoverdiani"
+
+msgid "Carantanian"
+msgstr "Carantano"
+
+msgid "?plural:Carantanians"
+msgstr "Carantani"
+
+msgid "Castilian"
+msgstr "Castigliano"
+
+msgid "?plural:Castilians"
+msgstr "Castigliani"
+
+msgid "Celtiberian"
+msgstr "Celtibero"
+
+msgid "?plural:Celtiberians"
+msgstr "Celtiberi"
+
+msgid "Celtic"
+msgstr "Celtico"
+
+msgid "?plural:Celts"
+msgstr "Celti"
+
+msgid "Central African"
+msgstr "Centrafricano"
+
+msgid "?plural:Central Africans"
+msgstr "Centrafricani"
+
+msgid "Central American"
+msgstr "Centroamericano"
+
+msgid "?plural:Central Americans"
+msgstr "Centroamericani"
+
+msgid "Central Lithuanian"
+msgstr "Lituano centrale"
+
+msgid "?plural:Central Lithuanians"
+msgstr "Lituani centrali"
+
+msgid "Chadian"
+msgstr "Ciadiano"
+
+msgid "?plural:Chadians"
+msgstr "Ciadiani"
+
+msgid "Cham"
+msgstr "Cham"
+
+msgid "?plural:Chams"
+msgstr "Cham"
+
+msgid "Chananean"
+msgstr "Cananeo"
+
+msgid "?plural:Chananeans"
+msgstr "Cananei"
+
+msgid "Chechen"
+msgstr "Ceceno"
+
+msgid "?plural:Chechens"
+msgstr "Ceceni"
+
+msgid "Chiapanec"
+msgstr "Chiapaneco"
+
+msgid "?plural:Chiapanecs"
+msgstr "Chiapanechi"
+
+msgid "Chickasaw"
+msgstr "Chickasaw"
+
+msgid "?plural:Chickasaws"
+msgstr "Chickasaw"
+
+msgid "Chimu"
+msgstr "Chimú"
+
+msgid "?plural:Chimu"
+msgstr "Chimú"
+
+msgid "Chinook"
+msgstr "Chinook"
+
+msgid "?plural:Chinooks"
+msgstr "Chinook"
+
+msgid "Choctaw"
+msgstr "Choctaw"
+
+msgid "?plural:Choctaws"
+msgstr "Choctaw"
+
+msgid "Chrobatian"
+msgstr "Croato bianco"
+
+msgid "?plural:Chrobatians"
+msgstr "Croati bianchi"
+
+msgid "Chumash"
+msgstr "Chumash"
+
+msgid "?plural:Chumash"
+msgstr "Chumash"
+
+msgid "Chuvash"
+msgstr "Ciuvascio"
+
+msgid "?plural:Chuvashes"
+msgstr "Ciuvasci"
+
+msgid "Circassian"
+msgstr "Circasso"
+
+msgid "?plural:Circassians"
+msgstr "Circassi"
+
+msgid "Comanche"
+msgstr "Comanche"
+
+msgid "?plural:Comanches"
+msgstr "Comanche"
+
+msgid "Comorian"
+msgstr "Comoriano"
+
+msgid "?plural:Comorians"
+msgstr "Comoriani"
+
+msgid "Conch"
+msgstr "Conch"
+
+msgid "?plural:Conch"
+msgstr "Conch"
+
+msgid "Congolese"
+msgstr "Congolese"
+
+msgid "?plural:Congolese"
+msgstr "Congolesi"
+
+msgid "Brazzaville-Congolese"
+msgstr "Congolese (Brazzaville)"
+
+msgid "?plural:Brazzaville-Congolese"
+msgstr "Congolesi (Brazzaville)"
+
+msgid "Corsican"
+msgstr "Corso"
+
+msgid "?plural:Corsicans"
+msgstr "Corsi"
+
+msgid "Cossack"
+msgstr "Cosacco"
+
+msgid "?plural:Cossacks"
+msgstr "Cosacchi"
+
+msgid "Costa Rican"
+msgstr "Costaricano"
+
+msgid "?plural:Costa Ricans"
+msgstr "Costaricani"
+
+msgid "Cretan"
+msgstr "Cretese"
+
+msgid "?plural:Cretans"
+msgstr "Cretesi"
+
+msgid "Crimean Tatar"
+msgstr "Tataro di Crimea"
+
+msgid "?plural:Crimean Tatars"
+msgstr "Tatari di Crimea"
+
+msgid "Crusader"
+msgstr "Crociato"
+
+msgid "?plural:Crusaders"
+msgstr "Crociati"
+
+msgid "Curonian"
+msgstr "Curone"
+
+msgid "?plural:Curonians"
+msgstr "Curoni"
+
+msgid "Cuyavian"
+msgstr "Cuiaviano"
+
+msgid "?plural:Cuyavians"
+msgstr "Cuiaviani"
+
+msgid "Cypriot"
+msgstr "Cipriota"
+
+msgid "?plural:Cypriots"
+msgstr "Ciprioti"
+
+msgid "Cyrenaican"
+msgstr "Cirenaico"
+
+msgid "?plural:Cyrenaicans"
+msgstr "Cirenaici"
+
+msgid "Czechoslovakian"
+msgstr "Cecoslovacco"
+
+msgid "?plural:Czechoslovakians"
+msgstr "Cecoslovacchi"
+
+msgid "Dacian"
+msgstr "Dace"
+
+msgid "?plural:Dacians"
+msgstr "Daci"
+
+msgid "Dagestan"
+msgstr "Daghestano"
+
+msgid "?plural:Dagestani"
+msgstr "Daghestani"
+
+msgid "Dahomean"
+msgstr "Dahomeyano"
+
+msgid "?plural:Dahomeans"
+msgstr "Dahomeyani"
+
+msgid "Darfuri"
+msgstr "Darfuriano"
+
+msgid "?plural:Darfuris"
+msgstr "Darfuriani"
+
+msgid "Djiboutian"
+msgstr "Gibutiano"
+
+msgid "?plural:Djiboutians"
+msgstr "Gibutiani"
+
+msgid "Dominicano"
+msgstr "Dominicano"
+
+msgid "?plural:Dominicanos"
+msgstr "Dominicani"
+
+msgid "Donetsk"
+msgstr "Donetsk"
+
+msgid "?plural:Donchyani"
+msgstr "Donetsiani"
+
+msgid "Dryad"
+msgstr "Driade"
+
+msgid "?plural:Dryads"
+msgstr "Driadi"
+
+msgid "East German"
+msgstr "Tedesco orientale"
+
+msgid "?plural:East Germans"
+msgstr "Tedeschi orientali"
+
+msgid "East Timorese"
+msgstr "Timorese"
+
+msgid "?plural:East Timorese"
+msgstr "Timoresi"
+
+msgid "Ecuadorian"
+msgstr "Ecuadoriano"
+
+msgid "?plural:Ecuadorians"
+msgstr "Ecuadoriani"
+
+msgid "Egyptian Arab"
+msgstr "Arabo egiziano"
+
+msgid "?plural:Egyptian Arabs"
+msgstr "Arabi egiziani"
+
+msgid "Elamite"
+msgstr "Elamita"
+
+msgid "?plural:Elamites"
+msgstr "Elamiti"
+
+msgid "Epirote"
+msgstr "Epirota"
+
+msgid "?plural:Epirotes"
+msgstr "Epiroti"
+
+msgid "Equatoguinean"
+msgstr "Equatoguineano"
+
+msgid "?plural:Equatoguineans"
+msgstr "Equatoguineani"
+
+msgid "Eritrean"
+msgstr "Eritreo"
+
+msgid "?plural:Eritreans"
+msgstr "Eritrei"
+
+msgid "Etruscan"
+msgstr "Etrusco"
+
+msgid "?plural:Etruscans"
+msgstr "Etruschi"
+
+msgid "Evenki"
+msgstr "Evenki"
+
+msgid "?plural:Evenks"
+msgstr "Evenki"
+
+msgid "Faroese"
+msgstr "Faroese"
+
+msgid "?plural:Faroese"
+msgstr "Faroesi"
+
+msgid "Fijian"
+msgstr "Figiano"
+
+msgid "?plural:Fijians"
+msgstr "Figiani"
+
+msgid "Flemish"
+msgstr "Fiammingo"
+
+msgid "?plural:Flemings"
+msgstr "Fiamminghi"
+
+msgid "Florentine"
+msgstr "Fiorentino"
+
+msgid "?plural:Florentines"
+msgstr "Fiorentini"
+
+msgid "Floridian"
+msgstr "Floridiano"
+
+msgid "?plural:Floridians"
+msgstr "Floridiani"
+
+msgid "Formosan"
+msgstr "Formosano"
+
+msgid "?plural:Formosans"
+msgstr "Formosani"
+
+msgid "Franconian"
+msgstr "Franconiano"
+
+msgid "?plural:Franconians"
+msgstr "Franconiani"
+
+msgid "Frankish"
+msgstr "Franco"
+
+msgid "?plural:Franks"
+msgstr "Franchi"
+
+msgid "Frisian"
+msgstr "Frisone"
+
+msgid "?plural:Frisians"
+msgstr "Frisoni"
+
+msgid "Friulian"
+msgstr "Friulano"
+
+msgid "?plural:Friulian"
+msgstr "Friulani"
+
+msgid "Fulani"
+msgstr "Fulani"
+
+msgid "?plural:Fulani"
+msgstr "Fulani"
+
+msgid "Gabonese"
+msgstr "Gabonese"
+
+msgid "?plural:Gabonese"
+msgstr "Gabonesi"
+
+msgid "Gaelic"
+msgstr "Gaelico"
+
+msgid "?plural:Gaels"
+msgstr "Gaeli"
+
+msgid "Gambian"
+msgstr "Gambiano"
+
+msgid "?plural:Gambians"
+msgstr "Gambiani"
+
+msgid "Genoese"
+msgstr "Genovese"
+
+msgid "?plural:Genoese"
+msgstr "Genovesi"
+
+msgid "Gepid"
+msgstr "Gepido"
+
+msgid "?plural:Gepids"
+msgstr "Gepidi"
+
+msgid "German Belgian"
+msgstr "Belga germanofono"
+
+msgid "?plural:German Belgians"
+msgstr "Belgi germanofoni"
+
+msgid "Germanic"
+msgstr "Germanico"
+
+msgid "?plural:Germanics"
+msgstr "Germani"
+
+msgid "Ghana"
+msgstr "Ghana"
+
+msgid "?plural:Ghana"
+msgstr "Ghana"
+
+msgid "Ghanaian"
+msgstr "Ghanese"
+
+msgid "?plural:Ghanaian"
+msgstr "Ghanesi"
+
+msgid "Ghaznavid"
+msgstr "Ghaznavide"
+
+msgid "?plural:Ghaznavids"
+msgstr "Ghaznavidi"
+
+msgid "Göktürk"
+msgstr "Göktürk"
+
+msgid "?plural:Göktürks"
+msgstr "Göktürk"
+
+msgid "Golden Horde"
+msgstr "Orda d'Oro"
+
+msgid "?plural:Golden Horde"
+msgstr "Orda d'Oro"
+
+msgid "Gothic"
+msgstr "Gotico"
+
+msgid "?plural:Goths"
+msgstr "Goti"
+
+msgid "Greater Polish"
+msgstr "Grande Polacco"
+
+msgid "?plural:Greater Poles"
+msgstr "Grandi Polacchi"
+
+msgid "Greenlander"
+msgstr "Groenlandese"
+
+msgid "?plural:Greenlanders"
+msgstr "Groenlandesi"
+
+msgid "Grenadian"
+msgstr "Grenadino"
+
+msgid "?plural:Grenadians"
+msgstr "Grenadini"
+
+msgid "Guanche"
+msgstr "Guanche"
+
+msgid "?plural:Guanches"
+msgstr "Guanci"
+
+msgid "Guarani"
+msgstr "Guaraní"
+
+msgid "?plural:Guarani"
+msgstr "Guaraní"
+
+msgid "Guatemalan"
+msgstr "Guatemalteco"
+
+msgid "?plural:Guatemalans"
+msgstr "Guatemaltechi"
+
+msgid "Guinean"
+msgstr "Guineano"
+
+msgid "?plural:Guinean"
+msgstr "Guineani"
+
+msgid "Guyanese"
+msgstr "Guyanese"
+
+msgid "?plural:Guyanese"
+msgstr "Guyanesi"
+
+msgid "Haitian"
+msgstr "Haitiano"
+
+msgid "?plural:Haitians"
+msgstr "Haitiani"
+
+msgid "Han"
+msgstr "Han"
+
+msgid "?plural:Han"
+msgstr "Han"
+
+msgid "Hanoverian"
+msgstr "Hannoveriano"
+
+msgid "?plural:Hanoverians"
+msgstr "Hannoveriani"
+
+msgid "Hanseatic"
+msgstr "Anseatico"
+
+msgid "?plural:Hanseatic League"
+msgstr "Lega anseatica"
+
+msgid "Hasinay"
+msgstr "Hasinai"
+
+msgid "?plural:Hasinay"
+msgstr "Hasinai"
+
+msgid "Helvetian"
+msgstr "Elvetico"
+
+msgid "?plural:Helvetians"
+msgstr "Elvezi"
+
+msgid "Hephthalite"
+msgstr "Eftalita"
+
+msgid "?plural:Hephthalites"
+msgstr "Eftaliti"
+
+msgid "Hessian"
+msgstr "Assiano"
+
+msgid "?plural:Hessians"
+msgstr "Assiani"
+
+msgid "Holy Roman"
+msgstr "Sacro Romano"
+
+msgid "?plural:Holy Romans"
+msgstr "Sacri Romani"
+
+msgid "Papal"
+msgstr "Pontificio"
+
+msgid "?plural:Papal States"
+msgstr "Stato Pontificio"
+
+msgid "Honduran"
+msgstr "Honduregno"
+
+msgid "?plural:Hondurans"
+msgstr "Honduregni"
+
+msgid "Hunnic"
+msgstr "Unno"
+
+msgid "?plural:Huns"
+msgstr "Unni"
+
+msgid "Iberian"
+msgstr "Iberico"
+
+msgid "?plural:Iberians"
+msgstr "Iberi"
+
+msgid "Indo-European"
+msgstr "Indoeuropeo"
+
+msgid "?plural:Indo-Europeans"
+msgstr "Indoeuropei"
+
+msgid "Israelite"
+msgstr "Israelita"
+
+msgid "?plural:Israelites"
+msgstr "Israeliti"
+
+msgid "Italian Greek"
+msgstr "Italo-greco"
+
+msgid "?plural:Italian Greeks"
+msgstr "Italo-greci"
+
+msgid "Ivoirian"
+msgstr "Ivoriano"
+
+msgid "?plural:Ivoirian"
+msgstr "Ivoriani"
+
+msgid "Jaffna"
+msgstr "Jaffna"
+
+msgid "?plural:Jaffnas"
+msgstr "Jaffnesi"
+
+msgid "Jamaican"
+msgstr "Giamaicano"
+
+msgid "?plural:Jamaicans"
+msgstr "Giamaicani"
+
+msgid "Jolof"
+msgstr "Jolof"
+
+msgid "?plural:Jolof"
+msgstr "Jolof"
+
+msgid "Jordanian"
+msgstr "Giordano"
+
+msgid "?plural:Jordanian"
+msgstr "Giordani"
+
+msgid "Kalmyk"
+msgstr "Calmucco"
+
+msgid "?plural:Kalmyks"
+msgstr "Calmucchi"
+
+msgid "Karabakhi"
+msgstr "Karabakho"
+
+msgid "?plural:Karabakhis"
+msgstr "Karabakhi"
+
+msgid "Karelian"
+msgstr "Careliano"
+
+msgid "?plural:Karelians"
+msgstr "Careliani"
+
+msgid "Karen"
+msgstr "Karen"
+
+msgid "?plural:Karens"
+msgstr "Karen"
+
+msgid "Kashmiri"
+msgstr "Kashmiro"
+
+msgid "?plural:Kashmiris"
+msgstr "Kashmiri"
+
+msgid "Kashubian"
+msgstr "Casciubo"
+
+msgid "?plural:Kashubians"
+msgstr "Casciubi"
+
+msgid "Katangan"
+msgstr "Katanghese"
+
+msgid "?plural:Katangans"
+msgstr "Katanghesi"
+
+msgid "Khazar"
+msgstr "Cazaro"
+
+msgid "?plural:Khazars"
+msgstr "Cazari"
+
+msgid "Khmer"
+msgstr "Khmer"
+
+msgid "?plural:Khmers"
+msgstr "Khmer"
+
+msgid "Khoisan"
+msgstr "Khoisan"
+
+msgid "?plural:Khoisan"
+msgstr "Khoisan"
+
+msgid "Kiribati"
+msgstr "Kiribatiano"
+
+msgid "?plural:I-Kiribati"
+msgstr "Kiribatiani"
+
+msgid "Kittitian and Nevisian"
+msgstr "Kittiano-nevisiano"
+
+msgid "?plural:Kittitians and Nevisians"
+msgstr "Kittiano-nevisiani"
+
+msgid "Komi"
+msgstr "Komi"
+
+msgid "?plural:Komi"
+msgstr "Komi"
+
+msgid "Kosovar"
+msgstr "Kosovaro"
+
+msgid "?plural:Kosovars"
+msgstr "Kosovari"
+
+msgid "Kuna"
+msgstr "Kuna"
+
+msgid "?plural:Kunas"
+msgstr "Kuna"
+
+msgid "Kushan"
+msgstr "Kushana"
+
+msgid "?plural:Kushans"
+msgstr "Kushana"
+
+msgid "Kuwaiti"
+msgstr "Kuwaitiano"
+
+msgid "?plural:Kuwaitis"
+msgstr "Kuwaitiani"
+
+msgid "Langobardic"
+msgstr "Longobardo"
+
+msgid "?plural:Langobards"
+msgstr "Longobardi"
+
+msgid "Latin"
+msgstr "Latino"
+
+msgid "?plural:Latins"
+msgstr "Latini"
+
+msgid "Lebanese"
+msgstr "Libanese"
+
+msgid "?plural:Lebanese"
+msgstr "Libanesi"
+
+msgid "Lendian"
+msgstr "Lendiano"
+
+msgid "?plural:Lendians"
+msgstr "Lendiani"
+
+msgid "Leonese"
+msgstr "Leonese"
+
+msgid "?plural:Leonese"
+msgstr "Leonesi"
+
+msgid "Lesothoan"
+msgstr "Lesothiano"
+
+msgid "?plural:Lesothoans"
+msgstr "Lesothiani"
+
+msgid "Liberian"
+msgstr "Liberiano"
+
+msgid "?plural:Liberians"
+msgstr "Liberiani"
+
+msgid "Liburnian"
+msgstr "Liburnico"
+
+msgid "?plural:Liburnians"
+msgstr "Liburni"
+
+msgid "Liechtensteiner"
+msgstr "Liechtensteinese"
+
+msgid "?plural:Liechtensteiners"
+msgstr "Liechtensteinesi"
+
+msgid "Liegean"
+msgstr "Liegese"
+
+msgid "?plural:Liegeans"
+msgstr "Liegesi"
+
+msgid "Ligurian"
+msgstr "Ligure"
+
+msgid "?plural:Ligurians"
+msgstr "Liguri"
+
+msgid "Lipka Tatar"
+msgstr "Tataro lipka"
+
+msgid "?plural:Lipka Tatars"
+msgstr "Tatari lipka"
+
+msgid "Lippian"
+msgstr "Lippiano"
+
+msgid "?plural:Lippians"
+msgstr "Lippiani"
+
+msgid "Lorrain"
+msgstr "Lorenese"
+
+msgid "?plural:Lorrains"
+msgstr "Lorenesi"
+
+msgid "Louisianian"
+msgstr "Louisianiano"
+
+msgid "?plural:Louisianians"
+msgstr "Louisianiani"
+
+msgid "Luhansk"
+msgstr "Lugansk"
+
+msgid "?plural:Luhansk"
+msgstr "Luganesi"
+
+msgid "Luwian"
+msgstr "Luvio"
+
+msgid "?plural:Luwians"
+msgstr "Luvi"
+
+msgid "Luxembourgish"
+msgstr "Lussemburghese"
+
+msgid "?plural:Luxembourgians"
+msgstr "Lussemburghesi"
+
+msgid "Lycian"
+msgstr "Licio"
+
+msgid "?plural:Lycians"
+msgstr "Lici"
+
+msgid "Maasai"
+msgstr "Masai"
+
+msgid "?plural:Maasais"
+msgstr "Masai"
+
+msgid "Macedon"
+msgstr "Macedone antico"
+
+msgid "?plural:Macedons"
+msgstr "Macedoni antichi"
+
+msgid "Macedonian"
+msgstr "Macedone"
+
+msgid "?plural:Macedonians"
+msgstr "Macedoni"
+
+msgid "Malawian"
+msgstr "Malawiano"
+
+msgid "?plural:Malawians"
+msgstr "Malawiani"
+
+msgid "Maldivian"
+msgstr "Maldiviano"
+
+msgid "?plural:Maldivians"
+msgstr "Maldiviani"
+
+msgid "Mali"
+msgstr "Mali"
+
+msgid "?plural:Malis"
+msgstr "Maliani"
+
+msgid "Maltese"
+msgstr "Maltese"
+
+msgid "?plural:Maltese"
+msgstr "Maltesi"
+
+msgid "Mamluk"
+msgstr "Mamelucco"
+
+msgid "?plural:Mamluks"
+msgstr "Mamelucchi"
+
+msgid "Manx"
+msgstr "Mannese"
+
+msgid "?plural:Manx"
+msgstr "Mannesi"
+
+msgid "Marathi"
+msgstr "Maratha"
+
+msgid "?plural:Marathis"
+msgstr "Maratha"
+
+msgid "Marshallese"
+msgstr "Marshallese"
+
+msgid "?plural:Marshallese"
+msgstr "Marshallesi"
+
+msgid "Mauritanian"
+msgstr "Mauritano"
+
+msgid "?plural:Mauritanians"
+msgstr "Mauritani"
+
+msgid "Mauritian"
+msgstr "Mauriziano"
+
+msgid "?plural:Mauritians"
+msgstr "Mauriziani"
+
+msgid "Mazovian"
+msgstr "Masoviano"
+
+msgid "?plural:Mazovians"
+msgstr "Masoviani"
+
+msgid "Mecklenburgian"
+msgstr "Meclemburghese"
+
+msgid "?plural:Mecklenburgians"
+msgstr "Meclemburghesi"
+
+msgid "Median"
+msgstr "Medo"
+
+msgid "?plural:Medians"
+msgstr "Medi"
+
+msgid "Messapian"
+msgstr "Messapico"
+
+msgid "?plural:Messapians"
+msgstr "Messapi"
+
+msgid "Métis"
+msgstr "Métis"
+
+msgid "?plural:Métis"
+msgstr "Métis"
+
+msgid "Miao"
+msgstr "Miao"
+
+msgid "?plural:Miao"
+msgstr "Miao"
+
+msgid "Micronesian"
+msgstr "Micronesiano"
+
+msgid "?plural:Micronesian"
+msgstr "Micronesiani"
+
+msgid "Mi'kmaq"
+msgstr "Mi'kmaq"
+
+msgid "?plural:Mi'kmaq"
+msgstr "Mi'kmaq"
+
+msgid "Milanese"
+msgstr "Milanese"
+
+msgid "?plural:Milanese"
+msgstr "Milanesi"
+
+msgid "Minnesotan"
+msgstr "Minnesotano"
+
+msgid "?plural:Minnesotans"
+msgstr "Minnesotani"
+
+msgid "Miskito"
+msgstr "Miskito"
+
+msgid "?plural:Miskito"
+msgstr "Miskito"
+
+msgid "Mitanni"
+msgstr "Mitanni"
+
+msgid "?plural:Mitanni"
+msgstr "Mitanni"
+
+msgid "Mixtec"
+msgstr "Mixteco"
+
+msgid "?plural:Mixtecs"
+msgstr "Mixtechi"
+
+msgid "Moluccan"
+msgstr "Molucchese"
+
+msgid "?plural:Moluccans"
+msgstr "Molucchesi"
+
+msgid "Mon"
+msgstr "Mon"
+
+msgid "?plural:Mons"
+msgstr "Mon"
+
+msgid "Monegasque"
+msgstr "Monegasco"
+
+msgid "?plural:Monegasque"
+msgstr "Monegaschi"
+
+msgid "Montenegrin"
+msgstr "Montenegrino"
+
+msgid "?plural:Montenegrins"
+msgstr "Montenegrini"
+
+msgid "Moravian"
+msgstr "Moravo"
+
+msgid "?plural:Moravians"
+msgstr "Moravi"
+
+msgid "Mordvin"
+msgstr "Mordvino"
+
+msgid "?plural:Mordvins"
+msgstr "Mordvini"
+
+msgid "Moroccan"
+msgstr "Marocchino"
+
+msgid "?plural:Moroccans"
+msgstr "Marocchini"
+
+msgid "Mozambican"
+msgstr "Mozambicano"
+
+msgid "?plural:Mozambicans"
+msgstr "Mozambicani"
+
+msgid "Mughal"
+msgstr "Moghul"
+
+msgid "?plural:Mughals"
+msgstr "Moghul"
+
+msgid "Muscovite"
+msgstr "Moscovita"
+
+msgid "?plural:Muscovites"
+msgstr "Moscoviti"
+
+msgid "Mwiska"
+msgstr "Muisca"
+
+msgid "?plural:Mwiska"
+msgstr "Muisca"
+
+msgid "Namibian"
+msgstr "Namibiano"
+
+msgid "?plural:Namibians"
+msgstr "Namibiani"
+
+msgid "Nauruan"
+msgstr "Nauruano"
+
+msgid "?plural:Nauruans"
+msgstr "Nauruani"
+
+msgid "Navajo"
+msgstr "Navajo"
+
+msgid "?plural:Navajo"
+msgstr "Navajo"
+
+msgid "Neapolitan"
+msgstr "Napoletano"
+
+msgid "?plural:Neapolitans"
+msgstr "Napoletani"
+
+msgid "Nenets"
+msgstr "Nenec"
+
+msgid "?plural:Nenets"
+msgstr "Nenec"
+
+msgid "Nepali"
+msgstr "Nepalese"
+
+msgid "?plural:Nepalis"
+msgstr "Nepalesi"
+
+msgid "Nestorian"
+msgstr "Nestoriano"
+
+msgid "?plural:Nestorians"
+msgstr "Nestoriani"
+
+msgid "Newfoundland"
+msgstr "Terranovese"
+
+msgid "?plural:Newfoundlanders"
+msgstr "Terranovesi"
+
+msgid "Nicaraguan"
+msgstr "Nicaraguense"
+
+msgid "?plural:Nicaraguans"
+msgstr "Nicaraguensi"
+
+msgid "Nigerien"
+msgstr "Nigerino"
+
+msgid "?plural:Nigeriens"
+msgstr "Nigerini"
+
+msgid "Nimíipuu"
+msgstr "Nimíipuu"
+
+msgid "?plural:Nimíipuu"
+msgstr "Nimíipuu"
+
+msgid "Northern Irish"
+msgstr "Nordirlandese"
+
+msgid "?plural:Northern Irish"
+msgstr "Nordirlandesi"
+
+msgid "Northumbrian"
+msgstr "Northumbro"
+
+msgid "?plural:Northumbrians"
+msgstr "Northumbri"
+
+msgid "Novgorodian"
+msgstr "Novgorodiano"
+
+msgid "?plural:Novgorodians"
+msgstr "Novgorodiani"
+
+msgid "Occitan"
+msgstr "Occitano"
+
+msgid "?plural:Occitans"
+msgstr "Occitani"
+
+msgid "Ohlone"
+msgstr "Ohlone"
+
+msgid "?plural:Ohlone"
+msgstr "Ohlone"
+
+msgid "Oldenburgian"
+msgstr "Oldenburghese"
+
+msgid "?plural:Oldenburgians"
+msgstr "Oldenburghesi"
+
+msgid "Old Prussian"
+msgstr "Antico prussiano"
+
+msgid "?plural:Old Prussians"
+msgstr "Antichi prussiani"
+
+msgid "Omani"
+msgstr "Omanita"
+
+msgid "?plural:Omanis"
+msgstr "Omaniti"
+
+msgid "Ossetian"
+msgstr "Osseto"
+
+msgid "?plural:Ossetians"
+msgstr "Osseti"
+
+msgid "Ostrogothic"
+msgstr "Ostrogoto"
+
+msgid "?plural:Ostrogoths"
+msgstr "Ostrogoti"
+
+msgid "Otomí"
+msgstr "Otomí"
+
+msgid "?plural:Otomíes"
+msgstr "Otomí"
+
+msgid "Ozite"
+msgstr "Ozita"
+
+msgid "?plural:Ozites"
+msgstr "Oziti"
+
+msgid "Paeonian"
+msgstr "Peone"
+
+msgid "?plural:Paeonians"
+msgstr "Peoni"
+
+msgid "Palatinate"
+msgstr "Palatino"
+
+msgid "?plural:Palatinate Germans"
+msgstr "Tedeschi del Palatinato"
+
+msgid "Palauan"
+msgstr "Palauano"
+
+msgid "?plural:Palauans"
+msgstr "Palauani"
+
+msgid "Palestinian"
+msgstr "Palestinese"
+
+msgid "?plural:Palestinian"
+msgstr "Palestinesi"
+
+msgid "Palmyrene"
+msgstr "Palmireno"
+
+msgid "?plural:Palmyrenes"
+msgstr "Palmireni"
+
+msgid "Panamanian"
+msgstr "Panamense"
+
+msgid "?plural:Panamanians"
+msgstr "Panamensi"
+
+msgid "Papua New Guinean"
+msgstr "Papuano"
+
+msgid "?plural:Papua New Guineans"
+msgstr "Papuani"
+
+msgid "Paraguayan"
+msgstr "Paraguaiano"
+
+msgid "?plural:Paraguayans"
+msgstr "Paraguaiani"
+
+msgid "Parthian"
+msgstr "Partico"
+
+msgid "?plural:Parthians"
+msgstr "Parti"
+
+msgid "Pashtun"
+msgstr "Pashtun"
+
+msgid "?plural:Pashtuns"
+msgstr "Pashtun"
+
+msgid "Pelasgian"
+msgstr "Pelasgico"
+
+msgid "?plural:Pelasgians"
+msgstr "Pelasgi"
+
+msgid "Phrygian"
+msgstr "Frigio"
+
+msgid "?plural:Phrygians"
+msgstr "Frigi"
+
+msgid "Pictish"
+msgstr "Pittico"
+
+msgid "?plural:Picts"
+msgstr "Pitti"
+
+msgid "Piedmontese"
+msgstr "Piemontese"
+
+msgid "?plural:Piedmontese"
+msgstr "Piemontesi"
+
+msgid "?plural:Polynesians"
+msgstr "Polinesiani"
+
+msgid "Pontic"
+msgstr "Pontico"
+
+msgid "?plural:Pontians"
+msgstr "Pontici"
+
+msgid "Poyais"
+msgstr "Poyais"
+
+msgid "Poyaisians"
+msgstr "Poyaisiani"
+
+msgid "Puerto Rican"
+msgstr "Portoricano"
+
+msgid "?plural:Puerto Ricans"
+msgstr "Portoricani"
+
+msgid "Qatari"
+msgstr "Qatariota"
+
+msgid "?plural:Qataris"
+msgstr "Qatarioti"
+
+msgid "Rapa Nui"
+msgstr "Rapa Nui"
+
+msgid "?plural:Rapa Nui"
+msgstr "Rapa Nui"
+
+msgid "Rarámuri"
+msgstr "Rarámuri"
+
+msgid "?plural:Rarámuris"
+msgstr "Rarámuri"
+
+msgid "Rhenish"
+msgstr "Renano"
+
+msgid "?plural:Rhenish"
+msgstr "Renani"
+
+msgid "Riffian"
+msgstr "Rifeno"
+
+msgid "?plural:Riffians"
+msgstr "Rifeni"
+
+msgid "Rio-Grandense"
+msgstr "Riograndense"
+
+msgid "?plural:Rio-Grandenses"
+msgstr "Riograndensi"
+
+msgid "Romansh"
+msgstr "Romancio"
+
+msgid "?plural:Romansh"
+msgstr "Romanci"
+
+msgid "Rusyn"
+msgstr "Ruteno"
+
+msgid "?plural:Rusyns"
+msgstr "Ruteni"
+
+msgid "Kievan Rus'"
+msgstr "Rus' di Kiev"
+
+msgid "?plural:Kievan Rus'"
+msgstr "Rus' di Kiev"
+
+msgid "Sabine"
+msgstr "Sabino"
+
+msgid "?plural:Sabines"
+msgstr "Sabini"
+
+msgid "Sahrawi"
+msgstr "Saharawi"
+
+msgid "?plural:Sahrawis"
+msgstr "Saharawi"
+
+msgid "Saint Lucian"
+msgstr "Santaluciano"
+
+msgid "?plural:Saint Lucian"
+msgstr "Santaluciani"
+
+msgid "Saka"
+msgstr "Saka"
+
+msgid "?plural:Saka"
+msgstr "Saka"
+
+msgid "Salishan"
+msgstr "Salish"
+
+msgid "?plural:Salishans"
+msgstr "Salish"
+
+msgid "Salvadoran"
+msgstr "Salvadoregno"
+
+msgid "?plural:Salvadorans"
+msgstr "Salvadoregni"
+
+msgid "Sammarinese"
+msgstr "Sammarinese"
+
+msgid "?plural:Sammarinese"
+msgstr "Sammarinesi"
+
+msgid "Samnite"
+msgstr "Sannita"
+
+msgid "?plural:Samnites"
+msgstr "Sanniti"
+
+msgid "Samoan"
+msgstr "Samoano"
+
+msgid "?plural:Samoans"
+msgstr "Samoani"
+
+msgid "Santomean"
+msgstr "Saotomense"
+
+msgid "?plural:Santomeans"
+msgstr "Saotomensi"
+
+msgid "Sardinian"
+msgstr "Sardo"
+
+msgid "?plural:Sardinians"
+msgstr "Sardi"
+
+msgid "Sarmatian"
+msgstr "Sarmata"
+
+msgid "?plural:Sarmatians"
+msgstr "Sarmati"
+
+msgid "Saudi"
+msgstr "Saudita"
+
+msgid "?plural:Saudis"
+msgstr "Sauditi"
+
+msgid "Savoyard"
+msgstr "Savoiardo"
+
+msgid "?plural:Savoyards"
+msgstr "Savoiardi"
+
+msgid "Scanian"
+msgstr "Scaniano"
+
+msgid "?plural:Scanians"
+msgstr "Scaniani"
+
+msgid "Schleswig-Holsteinian"
+msgstr "Schleswig-holsteinese"
+
+msgid "?plural:Schleswig-Holsteinians"
+msgstr "Schleswig-holsteinesi"
+
+msgid "Scottish Gaelic"
+msgstr "Gaelico scozzese"
+
+msgid "?plural:Scottish Gaels"
+msgstr "Gaeli scozzesi"
+
+msgid "Scythian"
+msgstr "Scita"
+
+msgid "?plural:Scythians"
+msgstr "Sciti"
+
+msgid "Seleucid"
+msgstr "Seleucide"
+
+msgid "?plural:Seleucids"
+msgstr "Seleucidi"
+
+msgid "Seljuk"
+msgstr "Selgiuchide"
+
+msgid "?plural:Seljuks"
+msgstr "Selgiuchidi"
+
+msgid "Seminole"
+msgstr "Seminole"
+
+msgid "?plural:Seminoles"
+msgstr "Seminole"
+
+msgid "Senegalese"
+msgstr "Senegalese"
+
+msgid "?plural:Senegalese"
+msgstr "Senegalesi"
+
+msgid "Seychellois"
+msgstr "Seychellese"
+
+msgid "?plural:Seychellois"
+msgstr "Seychellesi"
+
+msgid "Shan"
+msgstr "Shan"
+
+msgid "?plural:Shans"
+msgstr "Shan"
+
+msgid "Shawnee"
+msgstr "Shawnee"
+
+msgid "?plural:Shawnee"
+msgstr "Shawnee"
+
+msgid "Sherpa"
+msgstr "Sherpa"
+
+msgid "?plural:Sherpas"
+msgstr "Sherpa"
+
+msgid "Siberian"
+msgstr "Siberiano"
+
+msgid "?plural:Siberians"
+msgstr "Siberiani"
+
+msgid "Sicilian"
+msgstr "Siciliano"
+
+msgid "?plural:Sicilians"
+msgstr "Siciliani"
+
+msgid "Sierra Leonean"
+msgstr "Sierraleonese"
+
+msgid "?plural:Sierra Leoneans"
+msgstr "Sierraleonesi"
+
+msgid "Sikh"
+msgstr "Sikh"
+
+msgid "?plural:Sikhs"
+msgstr "Sikh"
+
+msgid "Sikkimese"
+msgstr "Sikkimese"
+
+msgid "?plural:Sikkimese"
+msgstr "Sikkimesi"
+
+msgid "Sinhalese"
+msgstr "Singalese"
+
+msgid "?plural:Sinhalese"
+msgstr "Singalesi"
+
+msgid "Slavic"
+msgstr "Slavo"
+
+msgid "?plural:Slavs"
+msgstr "Slavi"
+
+msgid "Solomon Islander"
+msgstr "Salomonese"
+
+msgid "?plural:Solomon Islanders"
+msgstr "Salomonesi"
+
+msgid "Somali"
+msgstr "Somalo"
+
+msgid "?plural:Somalis"
+msgstr "Somali"
+
+msgid "Somaliland"
+msgstr "Somaliland"
+
+msgid "?plural:Somalilanders"
+msgstr "Somalilandesi"
+
+msgid "Songhai"
+msgstr "Songhai"
+
+msgid "?plural:Songhai"
+msgstr "Songhai"
+
+msgid "Sorbian"
+msgstr "Sorabo"
+
+msgid "?plural:Sorbs"
+msgstr "Sorabi"
+
+msgid "Sotho"
+msgstr "Sotho"
+
+msgid "?plural:Basotho"
+msgstr "Basotho"
+
+msgid "South American"
+msgstr "Sudamericano"
+
+msgid "?plural:South Americans"
+msgstr "Sudamericani"
+
+msgid "South Sudanese"
+msgstr "Sudsudanese"
+
+msgid "?plural:South Sudanese"
+msgstr "Sudsudanesi"
+
+msgid "South Vietnamese"
+msgstr "Sudvietnamita"
+
+msgid "?plural:South Vietnamese"
+msgstr "Sudvietnamiti"
+
+msgid "South Yemeni"
+msgstr "Sudyemenita"
+
+msgid "?plural:South Yemenis"
+msgstr "Sudyemeniti"
+
+msgid "Suebian"
+msgstr "Suebo"
+
+msgid "?plural:Suebians"
+msgstr "Suebi"
+
+msgid "Surinamese"
+msgstr "Surinamese"
+
+msgid "?plural:Surinamese"
+msgstr "Surinamesi"
+
+msgid "Swahili"
+msgstr "Swahili"
+
+msgid "?plural:Swahili"
+msgstr "Swahili"
+
+msgid "Tahitian"
+msgstr "Tahitiano"
+
+msgid "?plural:Tahitians"
+msgstr "Tahitiani"
+
+msgid "Tanganyikan"
+msgstr "Tanganicano"
+
+msgid "?plural:Tanganyikans"
+msgstr "Tanganicani"
+
+msgid "Tanzanian"
+msgstr "Tanzaniano"
+
+msgid "?plural:Tanzanians"
+msgstr "Tanzaniani"
+
+msgid "Tatar"
+msgstr "Tataro"
+
+msgid "?plural:Tatars"
+msgstr "Tatari"
+
+msgid "Teutonic"
+msgstr "Teutonico"
+
+msgid "?plural:Teutonic Order"
+msgstr "Ordine teutonico"
+
+msgid "Thuringian"
+msgstr "Turingio"
+
+msgid "?plural:Thuringians"
+msgstr "Turingi"
+
+msgid "Timurid"
+msgstr "Timuride"
+
+msgid "?plural:Timurids"
+msgstr "Timuridi"
+
+msgid "Togolese"
+msgstr "Togolese"
+
+msgid "?plural:Togolese"
+msgstr "Togolesi"
+
+msgid "Toki Ponan"
+msgstr "Toki Pona"
+
+msgid "?plural:Toki Ponans"
+msgstr "Tokiponiani"
+
+msgid "Toltec"
+msgstr "Tolteco"
+
+msgid "?plural:Toltecs"
+msgstr "Toltechi"
+
+msgid "Tongan"
+msgstr "Tongano"
+
+msgid "?plural:Tongans"
+msgstr "Tongani"
+
+msgid "Transnistrian"
+msgstr "Transnistriano"
+
+msgid "?plural:Transnistrians"
+msgstr "Transnistriani"
+
+msgid "Transylvanian"
+msgstr "Transilvano"
+
+msgid "?plural:Transylvanians"
+msgstr "Transilvani"
+
+msgid "Trinidadian and Tobagonian"
+msgstr "Trinidadiano"
+
+msgid "?plural:Trinidadians and Tobagonians"
+msgstr "Trinidadiani"
+
+msgid "Tswana"
+msgstr "Tswana"
+
+msgid "?plural:Batswana"
+msgstr "Batswana"
+
+msgid "Tuareg"
+msgstr "Tuareg"
+
+msgid "?plural:Tuaregs"
+msgstr "Tuareg"
+
+msgid "Turkish Cypriot"
+msgstr "Turco-cipriota"
+
+msgid "?plural:Turkish Cypriots"
+msgstr "Turco-ciprioti"
+
+msgid "Tuvaluan"
+msgstr "Tuvaluano"
+
+msgid "?plural:I-Tuvaluan"
+msgstr "Tuvaluani"
+
+msgid "Tuvan"
+msgstr "Tuvano"
+
+msgid "?plural:Tuvans"
+msgstr "Tuvani"
+
+msgid "Tyrolian"
+msgstr "Tirolese"
+
+msgid "?plural:Tyrolians"
+msgstr "Tirolesi"
+
+msgid "Ugandan"
+msgstr "Ugandese"
+
+msgid "?plural:Ugandans"
+msgstr "Ugandesi"
+
+msgid "Urartian"
+msgstr "Urarteo"
+
+msgid "?plural:Urartians"
+msgstr "Urartei"
+
+msgid "Vampire"
+msgstr "Vampiro"
+
+msgid "?plural:Vampires"
+msgstr "Vampiri"
+
+msgid "Vandalic"
+msgstr "Vandalico"
+
+msgid "?plural:Vandals"
+msgstr "Vandali"
+
+msgid "Vanuatuan"
+msgstr "Vanuatuano"
+
+msgid "?plural:Ni-Vanuatu"
+msgstr "Vanuatuani"
+
+msgid "Vedic"
+msgstr "Vedico"
+
+msgid "?plural:Vedics"
+msgstr "Vedici"
+
+msgid "Veletian"
+msgstr "Veleto"
+
+msgid "?plural:Veletians"
+msgstr "Veleti"
+
+msgid "Venda"
+msgstr "Venda"
+
+msgid "?plural:Vhavenda"
+msgstr "Vhavenda"
+
+msgid "Venetian"
+msgstr "Veneziano"
+
+msgid "?plural:Venetians"
+msgstr "Veneziani"
+
+msgid "Venetic"
+msgstr "Venetico"
+
+msgid "?plural:Veneti"
+msgstr "Veneti antichi"
+
+msgid "Vermont"
+msgstr "Vermont"
+
+msgid "?plural:Vermonters"
+msgstr "Vermontesi"
+
+msgid "Vincentian"
+msgstr "Vincentino"
+
+msgid "?plural:Vincentians"
+msgstr "Vincentini"
+
+msgid "Visigothic"
+msgstr "Visigoto"
+
+msgid "?plural:Visigoths"
+msgstr "Visigoti"
+
+msgid "Vistulan"
+msgstr "Vistolano"
+
+msgid "?plural:Vistulans"
+msgstr "Vistolani"
+
+msgid "Volapükan"
+msgstr "Volapük"
+
+msgid "?plural:Volapükans"
+msgstr "Volapükisti"
+
+msgid "Volga Bulgar"
+msgstr "Bulgaro del Volga"
+
+msgid "?plural:Volga Bulgars"
+msgstr "Bulgari del Volga"
+
+msgid "Volga German"
+msgstr "Tedesco del Volga"
+
+msgid "?plural:Volga Germans"
+msgstr "Tedeschi del Volga"
+
+msgid "Walloon"
+msgstr "Vallone"
+
+msgid "?plural:Walloons"
+msgstr "Valloni"
+
+msgid "Werewolf"
+msgstr "Lupo mannaro"
+
+msgid "?plural:Werewolves"
+msgstr "Lupi mannari"
+
+msgid "Western Pomeranian"
+msgstr "Pomerano occidentale"
+
+msgid "?plural:Western Pomeranians"
+msgstr "Pomerani occidentali"
+
+msgid "Western Roman"
+msgstr "Romano d'Occidente"
+
+msgid "?plural:West Romans"
+msgstr "Romani d'Occidente"
+
+msgid "West Indian"
+msgstr "Indiano occidentale"
+
+msgid "?plural:West Indians"
+msgstr "Indiani occidentali"
+
+msgid "Wuerttembergian"
+msgstr "Württemberghese"
+
+msgid "?plural:Wuerttembergians"
+msgstr "Württemberghesi"
+
+msgid "Xhosa"
+msgstr "Xhosa"
+
+msgid "?plural:amaXhosa"
+msgstr "amaXhosa"
+
+msgid "Xiongnu"
+msgstr "Xiongnu"
+
+msgid "?plural:Xiongnu"
+msgstr "Xiongnu"
+
+msgid "Yakut"
+msgstr "Jakuto"
+
+msgid "?plural:Yakuts"
+msgstr "Jakuti"
+
+msgid "Yemeni"
+msgstr "Yemenita"
+
+msgid "?plural:Yemenis"
+msgstr "Yemeniti"
+
+msgid "Yucatecan"
+msgstr "Yucateco"
+
+msgid "?plural:Yucatecans"
+msgstr "Yucatechi"
+
+msgid "Yugoslav"
+msgstr "Jugoslavo"
+
+msgid "?plural:Yugoslavs"
+msgstr "Jugoslavi"
+
+msgid "Zambian"
+msgstr "Zambiano"
+
+msgid "?plural:Zambians"
+msgstr "Zambiani"
+
+msgid "Zanzibari"
+msgstr "Zanzibarino"
+
+msgid "?plural:Zanzibaris"
+msgstr "Zanzibarini"
+
+msgid "Zapotec"
+msgstr "Zapoteco"
+
+msgid "?plural:Zapotecs"
+msgstr "Zapotechi"
+
+msgid "Zhuang"
+msgstr "Zhuang"
+
+msgid "?plural:Zhuang"
+msgstr "Zhuang"
+
+msgid "Zimbabwean"
+msgstr "Zimbabwese"
+
+msgid "?plural:Zimbabweans"
+msgstr "Zimbabwesi"
+
+msgid "?nationset:Core"
+msgstr "Base"
+
+msgid "?nationset:Extended"
+msgstr "Estese"
+
+msgid "?nationgroup:Early Modern"
+msgstr "Prima età moderna"
+
+msgid "?nationgroup:Imaginary"
+msgstr "Immaginarie"
+
+msgid "?nationgroup:Barbarian"
+msgstr "Barbare"
+
+# Ruleset names the player sees that Freeciv has not translated
+
+msgid "?extra:Mine"
+msgstr "Miniera"
+
+msgid "?extra:Pollution"
+msgstr "Inquinamento"
+
+msgid "?tech:Railroad"
+msgstr "Ferrovia"
+
+msgid "Earthquake"
+msgstr "Terremoto"
+
+msgid "Fire"
+msgstr "Incendio"
+
+msgid "Goods"
+msgstr "Merci"
+
+msgid "Inaccessible"
+msgstr "Inaccessibile"
+
+msgid "Industrial Accident"
+msgstr "Incidente industriale"
+
+msgid "Nuclear Accident"
+msgstr "Incidente nucleare"
+
+msgid "Oil Well"
+msgstr "Pozzo petrolifero"
+
+msgid "Pestilence"
+msgstr "Pestilenza"

@@ -70,6 +70,11 @@ def write(entries, path):
         f.write(out + ids + strs)
 
 
+# po2mo.py in.po out.mo [more.po ...]: the extra files add strings the main one lacks and fix wrong ones
 entries = parse(sys.argv[1])
+for extra in sys.argv[3:]:
+    for k, v in parse(extra).items():
+        if k:
+            entries[k] = v
 write(entries, sys.argv[2])
 print(f"{sys.argv[1]}: {len(entries)} strings")

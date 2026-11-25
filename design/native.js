@@ -6,11 +6,13 @@ const TKEY = { Grassland: 'g', Plains: 'p', Forest: 'f', Hills: 'h', Mountains: 
 const R = { ready: false, frag: 1, ter: [], units: [], builds: [], techs: [], govs: [], extras: [], nations: [], natById: new Map(), spec: [] };
 const S = { game: {}, focus: 0, players: new Map(), saves: [], pending: false, deal: null, can: new Map(), pickable: null, opts: new Map(), started: 0, centered: false, huts: [], hut: null, hutTech: -1 };
 const COINAGE = 'Coinage';
-const DS = ['Перемирие', 'Война', 'Прекращение огня', 'Мир', 'Союз', 'Нет контакта', 'Команда'];
+// Kept in Russian as data; shown with L(DS[i])
+const DS = [N_('Перемирие'), N_('Война'), N_('Прекращение огня'), N_('Мир'), N_('Союз'), N_('Нет контакта'), N_('Команда')];
+const ALL_REGIONS = N_('Все');
 const dsColor = { 1: 'var(--red)', 3: 'var(--green)', 4: 'var(--green)', 2: 'var(--gold)', 0: 'var(--gold)' };
 const CLAUSE = { advance: 0, gold: 1, map: 2, seamap: 3, ceasefire: 5, peace: 6, alliance: 7, vision: 8, embassy: 9, cancel: 11 };
 const ACTIVITY = { 1: 'work', 2: 'work', 3: 'work', 4: 'fortify', 5: 'sentry', 6: 'work', 9: 'work', 10: 'fortify', 11: 'work', 12: 'work', 13: 'work', 14: 'work', 15: 'work' };
-statusText.work = 'Работает'; statusText.auto = 'Улучшает землю сам'; statusText.scout = 'Разведывает сам';
+statusText.work = L('Работает'); statusText.auto = L('Улучшает землю сам'); statusText.scout = L('Разведывает сам');
 
 /* ---------- Rules ---------- */
 // What a building does, in a sentence or two from the ruleset's help: enough to choose between a
@@ -31,28 +33,29 @@ function applyRules(m) {
   const tech = list => list.length && R.techs[list[0]] ? R.techs[list[0]].rule : null;
   m.units.forEach(u => {
     UNITS[u.rule] = { name: u.name, moves: u.moves, cost: u.cost, mil: !!u.mil, settle: !!u.settle, work: !!u.work, att: u.att, def: u.def, hp: u.hp, fp: u.fp, cls: u.cls, id: u.id, tech: tech(u.tech),
-      note: u.att || u.def ? `Атака ${u.att} · Защита ${u.def} · Ход ${u.moves}` : `Ход ${u.moves}` };
+      note: u.att || u.def ? L`Атака ${u.att} · Защита ${u.def} · Ход ${u.moves}` : L`Ход ${u.moves}` };
     if (u.tech.length) (gives.get(u.tech[0]) || gives.set(u.tech[0], []).get(u.tech[0])).push(u.name);
   });
   m.buildings.forEach(b => {
-    const desc = shortDesc(b.desc), upkeep = b.upkeep ? `Содержание ${b.upkeep}` : (b.wonder ? 'Чудо света' : 'Без содержания');
+    const desc = shortDesc(b.desc), upkeep = b.upkeep ? L`Содержание ${b.upkeep}` : (b.wonder ? L('Чудо света') : L('Без содержания'));
     (b.wonder ? WONDERS : BUILDINGS)[b.rule] = { name: b.name, cost: b.cost, upkeep: b.upkeep, id: b.id, tech: tech(b.tech), desc, note: desc ? `${desc} ${upkeep}` : upkeep };
     if (b.tech.length) (gives.get(b.tech[0]) || gives.set(b.tech[0], []).get(b.tech[0])).push(b.name);
   });
   R.vets = m.vets || [];
-  m.techs.forEach(t => { TECHS[t.rule] = { name: t.name, id: t.id, req: t.req.filter(i => R.techs[i]).map(i => R.techs[i].rule), gives: (gives.get(t.id) || []).slice(0, 4).join(', ') || 'Ведёт к новым открытиям' }; });
+  m.techs.forEach(t => { TECHS[t.rule] = { name: t.name, id: t.id, req: t.req.filter(i => R.techs[i]).map(i => R.techs[i].rule), gives: (gives.get(t.id) || []).slice(0, 4).join(', ') || L('Ведёт к новым открытиям') }; });
   m.govs.forEach(g => { GOVS[g.id] = { name: g.name, max: 60, id: g.id, note: '' }; });
   NATIONS.length = 0;
   m.nations.forEach(n => { NATIONS.push([n.name, n.leaders[0] || '', n.groups[0] || '', '#888', '#ccc', '#444', [], n.id, n.flag, n.groups, n.rule]); });
-  NATIONS.sort((a, b) => a[0].localeCompare(b[0], 'ru'));
+  NATIONS.sort((a, b) => a[0].localeCompare(b[0], LOCALE));
   R.natById = new Map(NATIONS.map((n, i) => [n[7], n]));
   render();
 }
-nation = () => (G && R.natById.get(S.game.nation)) || NATIONS[ui.pick] || ['Империя', '', '', '#888', '#ccc', '#444', []];
+nation = () => (G && R.natById.get(S.game.nation)) || NATIONS[ui.pick] || [L('Империя'), '', '', '#888', '#ccc', '#444', []];
 // Portraits in lists have no owner: they are the player's own units
 playerColor = o => { const p = S.players.get(o === undefined ? S.game.me : o); return p && p.rgb ? '#' + p.rgb.map(v => v.toString(16).padStart(2, '0')).join('') : '#8A8F98'; };
 flag = n => `<img class="flagimg" loading="lazy" alt="" aria-hidden="true" src="file:///data/user/0/org.freeciv.android/files/fcdata/freeciv/flags/${n[8]}.png">`;
-yearText = y => String(y).replace(/^(-?\d+)\s*днэ$/, '$1 до н. э.').replace(/^(-?\d+)\s*нэ$/, '$1 н. э.');
+// The engine's own year text; the suffixes matched here are those of Freeciv's Russian catalog
+yearText = y => String(y).replace(/^(-?\d+)\s*днэ$/, (m, n) => L`${n} до н. э.`).replace(/^(-?\d+)\s*нэ$/, (m, n) => L`${n} н. э.`);
 artOf = rule => {
   const u = UNITS[rule]; if (!u) return 'phalanx';
   const by = { Settlers: 'settlers', Migrants: 'settlers', Workers: 'workers', Engineers: 'workers', Explorer: 'explorer', Warriors: 'warriors', Archers: 'archers', Phalanx: 'phalanx', Hoplites: 'phalanx', Pikemen: 'pikemen', Legion: 'legion', Horsemen: 'horsemen', Chariot: 'chariot', Elephants: 'elephants', Knights: 'horsemen', Crusaders: 'horsemen', Dragoons: 'horsemen', Cavalry: 'horsemen', Catapult: 'siege', Cannon: 'siege', Artillery: 'siege', Howitzer: 'siege', Musketeers: 'rifle', Riflemen: 'rifle', 'Alpine Troops': 'rifle', Marines: 'rifle', Partisan: 'rifle', Fanatics: 'rifle', Paratroopers: 'rifle', Armor: 'tank', 'Mech. Inf.': 'tank', Caravan: 'settlers', Freight: 'settlers', Diplomat: 'diplomat', Spy: 'diplomat', Trireme: 'sail', Longboat: 'sail', Caravel: 'sail', Galleon: 'sail', Frigate: 'sail', Ironclad: 'steam', Fighter: 'plane', Bomber: 'plane', 'Stealth Fighter': 'plane', 'Stealth Bomber': 'plane', Helicopter: 'plane', Cruise: 'missile', Nuclear: 'missile', 'Cruise Missile': 'missile' };
@@ -175,11 +178,11 @@ function applyGame(m) {
     G.turn = m.turn; G.year = m.year;
     if (turnChanged) send('cmagrow');
     if (m.gold !== undefined) { G.gold = m.gold; G.gov = m.gov; G.rates = { tax: m.tax, lux: m.lux, sci: m.sci }; G.incomeNow = m.income; if (GOVS[m.gov]) GOVS[m.gov].max = m.maxrate; G.revolution = m.revolution; G.target = m.target; }
-    if (turnChanged) { Tour.turnAt = performance.now(); battleMarks = battleMarks.filter(b => m.turn - b.turn < 2); toast(`Ход ${m.turn}, ${yearText(m.year)}`); touched(); idleUnits().forEach((u, i) => hop(u, i * 50)); autosaveList(); }
+    if (turnChanged) { Tour.turnAt = performance.now(); battleMarks = battleMarks.filter(b => m.turn - b.turn < 2); toast(L`Ход ${m.turn}, ${yearText(m.year)}`); touched(); idleUnits().forEach((u, i) => hop(u, i * 50)); autosaveList(); }
     G.waiting = !!m.done;
   }
   if (m.state === 3 && ui.screen === 'loading') { ui.screen = 'game'; ui.from = []; render(); }
-  if (m.over && !prev.over) notice('Игра окончена', 'Партия завершена.');
+  if (m.over && !prev.over) notice(L('Игра окончена'), L('Партия завершена.'));
   ping();
 }
 function applyResearch(m) {
@@ -222,31 +225,32 @@ function techWindow(list) {
   const fromHut = list.length && S.hutTech >= G.turn; S.hutTech = -1;
   const cur = G.research.cur, options = [...G.canLearn].slice(0, 6);
   S.techWindow = true; S.researchAsked = G.turn;
-  const head = fromHut ? HUT_TECH.title : !list.length ? 'Что изучать?' : list.length > 1 ? 'Открыты технологии' : 'Открыта технология';
-  const note = fromHut ? HUT_TECH.text : !list.length ? 'Учёные ждут твоего решения. Пока наука не выбрана, очки исследований копятся и не пропадают.' : '';
+  const head = fromHut ? HUT_TECH.title : !list.length ? L('Что изучать?') : list.length > 1 ? L('Открыты технологии') : L('Открыта технология');
+  const note = fromHut ? HUT_TECH.text : !list.length ? L('Учёные ждут твоего решения. Пока наука не выбрана, очки исследований копятся и не пропадают.') : '';
   modal(`<h2 id="techHead">${head}</h2>${note ? `<p class="sub" style="font-size:14px">${note}</p>` : ''}
-    ${list.map(t => `<div class="box" style="background:var(--raised)"><b style="font-size:17px">${esc(TECHS[t].name)}</b><div class="sub">Открывает: ${esc(TECHS[t].gives)}</div></div>`).join('')}
-    ${cur ? `<p class="sub" style="font-size:14px;margin-top:10px">Дальше изучаем: <b>${esc(TECHS[cur].name)}</b></p><div class="row c2" style="margin-top:8px"><button class="btn tall" data-act="techMore">Выбрать другое</button><button class="btn tall main" id="techOk" data-act="techClose">Понятно</button></div>`
-    : `<div class="label" style="margin-top:10px">${list.length ? 'Что изучать дальше?' : 'Можно изучать'}</div><div class="row">${options.map(t => `<button class="item" style="background:var(--raised)" data-act="techPick" data-arg="${esc(t)}"><span class="t"><b>${esc(TECHS[t].name)}</b><span class="sub">${esc(TECHS[t].gives)}</span></span></button>`).join('')}</div><button class="btn tall" style="margin-top:8px" data-act="techMore">Все технологии</button>`}`);
+    ${list.map(t => `<div class="box" style="background:var(--raised)"><b style="font-size:17px">${esc(TECHS[t].name)}</b><div class="sub">${L`Открывает: ${esc(TECHS[t].gives)}`}</div></div>`).join('')}
+    ${cur ? `<p class="sub" style="font-size:14px;margin-top:10px">${L`Дальше изучаем: <b>${esc(TECHS[cur].name)}</b>`}</p><div class="row c2" style="margin-top:8px"><button class="btn tall" data-act="techMore">${L('Выбрать другое')}</button><button class="btn tall main" id="techOk" data-act="techClose">${L('Понятно')}</button></div>`
+    : `<div class="label" style="margin-top:10px">${list.length ? L('Что изучать дальше?') : L('Можно изучать')}</div><div class="row">${options.map(t => `<button class="item" style="background:var(--raised)" data-act="techPick" data-arg="${esc(t)}"><span class="t"><b>${esc(TECHS[t].name)}</b><span class="sub">${esc(TECHS[t].gives)}</span></span></button>`).join('')}</div><button class="btn tall" style="margin-top:8px" data-act="techMore">${L('Все технологии')}</button>`}`);
 }
 ACT.techClose = () => { S.techWindow = false; closeModal(); };
 ACT.techMore = () => { S.techWindow = false; closeModal(); goTo('research'); };
 ACT.techPick = a => { S.techWindow = false; closeModal(); send('research', TECHS[a].id); };
 
 /* ---------- Villages: what a unit found waits for a free moment on the map, and the camera shows the place ---------- */
-const HUT_TECH = { title: 'Находка в деревне', text: 'Жители деревни показали древние свитки.' };
+const HUT_TECH = { title: L('Находка в деревне'), text: L('Жители деревни показали древние свитки.') };
 const HUT_ICON = '<svg viewBox="-13 -13 26 24" width="44" height="40" style="flex:none" aria-hidden="true"><ellipse cx="2" cy="8" rx="11" ry="3" fill="rgba(0,0,0,.28)"/><rect x="-7" y="-2" width="14" height="9" fill="#B98D54"/><path d="M-10 -2L0 -11L10 -2z" fill="#7A5A30"/><rect x="-2" y="2" width="4" height="5" fill="#3B2A17"/></svg>';
 function hutNews(m) {
-  const gold = /(\d+)\s*(?:золот|gold)/i.exec(m.text);
+  // The server's message is in the engine's language; outside Russian and English the first number is the gold
+  const gold = /(\d+)\s*(?:золот|gold)/i.exec(m.text) || (I18N.lang !== 'ru' && /(\d+)/.exec(m.text));
   switch (m.ev) {
-    case 'E_HUT_GOLD': return gold ? { title: `${gold[1]} золота`, text: 'Жители деревни поделились запасами.' } : null;
-    case 'E_HUT_MERC': return { title: 'Наёмники', text: 'Отряд наёмников из деревни перешёл к тебе на службу.' };
-    case 'E_HUT_SETTLER': return { title: 'Кочевники', text: 'Кочевники из деревни присоединились к тебе. Это новый поселенец.' };
-    case 'E_HUT_CITY': return { title: 'Новый город', text: 'Жители деревни признали твою власть. Теперь это твой город.', city: true };
-    case 'E_HUT_MAP': return { title: 'Старая карта', text: 'В деревне нашлась карта. Большая область вокруг теперь открыта.' };
-    case 'E_HUT_BARB_CITY_NEAR': return { title: 'Пустая деревня', text: 'Жители давно ушли. Здесь ничего не нашлось.' };
-    case 'E_HUT_BARB_KILLED': return { title: 'Засада варваров', text: 'Варвары из деревни уничтожили твой юнит.' };
-    case 'E_HUT_BARB': return /overflight|пролёт/i.test(m.text) ? { title: 'Деревня опустела', text: 'Увидев самолёт, жители разбежались. Награды нет.' } : { title: 'Варвары!', text: 'Из деревни вышла орда варваров. Твой юнит уцелел, но враг совсем рядом.' };
+    case 'E_HUT_GOLD': return gold ? { title: L`${gold[1]} золота`, text: L('Жители деревни поделились запасами.') } : null;
+    case 'E_HUT_MERC': return { title: L('Наёмники'), text: L('Отряд наёмников из деревни перешёл к тебе на службу.') };
+    case 'E_HUT_SETTLER': return { title: L('Кочевники'), text: L('Кочевники из деревни присоединились к тебе. Это новый поселенец.') };
+    case 'E_HUT_CITY': return { title: L('Новый город'), text: L('Жители деревни признали твою власть. Теперь это твой город.'), city: true };
+    case 'E_HUT_MAP': return { title: L('Старая карта'), text: L('В деревне нашлась карта. Большая область вокруг теперь открыта.') };
+    case 'E_HUT_BARB_CITY_NEAR': return { title: L('Пустая деревня'), text: L('Жители давно ушли. Здесь ничего не нашлось.') };
+    case 'E_HUT_BARB_KILLED': return { title: L('Засада варваров'), text: L('Варвары из деревни уничтожили твой юнит.') };
+    case 'E_HUT_BARB': return /overflight|пролёт/i.test(m.text) ? { title: L('Деревня опустела'), text: L('Увидев самолёт, жители разбежались. Награды нет.') } : { title: L('Варвары!'), text: L('Из деревни вышла орда варваров. Твой юнит уцелел, но враг совсем рядом.') };
     default: return null;
   }
 }
@@ -254,7 +258,7 @@ function hutFound(m) {
   // A loaded game repeats the last messages, and those villages were opened long ago
   if (performance.now() - S.started < 2500 || m.turn < G.turn) return;
   if (m.ev === 'E_HUT_TECH') { hutTech(m); return; }
-  const news = hutNews(m) || { title: 'Находка в деревне', text: m.text };
+  const news = hutNews(m) || { title: L('Находка в деревне'), text: m.text };
   S.huts.push({ ...news, x: m.x, y: m.y });
   showHut();
 }
@@ -273,7 +277,7 @@ function showHut() {
   S.hut = h;
   if (tourOn() && h.x >= 0 && !inSight(h.x, h.y)) { tourStop(); centerOn(h.x, h.y, true); }
   modal(`<div style="display:flex;align-items:center;gap:12px;margin-bottom:8px">${HUT_ICON}<h2 style="margin:0">${esc(h.title)}</h2></div><p class="sub" style="font-size:15px;margin:0 0 12px">${esc(h.text)}</p>
-    ${h.city ? '<div class="row c2"><button class="btn tall" data-act="closeModal">Понятно</button><button class="btn tall main" data-act="hutCity">В город</button></div>' : '<button class="btn tall main" data-act="closeModal">Понятно</button>'}`);
+    ${h.city ? `<div class="row c2"><button class="btn tall" data-act="closeModal">${L('Понятно')}</button><button class="btn tall main" data-act="hutCity">${L('В город')}</button></div>` : `<button class="btn tall main" data-act="closeModal">${L('Понятно')}</button>`}`);
 }
 ACT.hutCity = () => { const h = S.hut, c = h && G.cities.find(o => o.x === h.x && o.y === h.y); closeModal(); if (c) openCity(c.id); };
 // However the window is closed, the next find follows; after the last one the camera goes back to the unit waiting for orders
@@ -304,9 +308,9 @@ function showBuildAsk() {
   if (!G || !S.asks || !S.asks.length || !$('#modal').hidden || ui.screen !== 'game') return;
   const a = S.asks.shift(), c = G.cities.find(o => o.id === a.id); if (!c) { showBuildAsk(); return; }
   if (c.queue.length || c.gov.on) { showBuildAsk(); return; }
-  modal(`<h2>${esc(c.name)}: что строить?</h2><p class="sub" style="font-size:14px">${esc(a.text)}</p>
-    <p class="sub" style="font-size:14px">Пока ничего не выбрано, щиты идут в казну.</p>
-    <div class="row c2"><button class="btn tall" data-act="closeModal">Позже</button><button class="btn tall main" id="askBuild" data-act="askBuild" data-arg="${c.id}">Выбрать</button></div>`);
+  modal(`<h2>${L`${esc(c.name)}: что строить?`}</h2><p class="sub" style="font-size:14px">${esc(a.text)}</p>
+    <p class="sub" style="font-size:14px">${L('Пока ничего не выбрано, щиты идут в казну.')}</p>
+    <div class="row c2"><button class="btn tall" data-act="closeModal">${L('Позже')}</button><button class="btn tall main" id="askBuild" data-act="askBuild" data-arg="${c.id}">${L('Выбрать')}</button></div>`);
 }
 ACT.askBuild = a => { closeModal(); S.asks = []; openCity(+a); goTo('production'); };
 
@@ -370,12 +374,12 @@ function applyCombat(m) {
 }
 function battleSide(s, won, vet) {
   const p = S.players.get(s.o), n = p && R.natById.get(p.nation), t = R.units[s.type];
-  const whose = s.o === S.game.me ? 'Твой юнит' : p && p.barb === 3 ? 'Дикие звери' : p && p.barb ? 'Варвары' : n ? n[0] : '';
-  return `<div class="box" style="background:var(--raised)"><b style="font-size:17px">${esc(t ? t.name : '')}</b><div class="sub">${esc(whose)}<br>${won ? `Здоровье: ${s.hp0} → ${s.hp}${vet ? ', получил опыт' : ''}` : `Погиб, здоровья было ${s.hp0}`}</div></div>`;
+  const whose = s.o === S.game.me ? L('Твой юнит') : p && p.barb === 3 ? L('Дикие звери') : p && p.barb ? L('Варвары') : n ? n[0] : '';
+  return `<div class="box" style="background:var(--raised)"><b style="font-size:17px">${esc(t ? t.name : '')}</b><div class="sub">${esc(whose)}<br>${won ? (vet ? L`Здоровье: ${s.hp0} → ${s.hp}, получил опыт` : L`Здоровье: ${s.hp0} → ${s.hp}`) : L`Погиб, здоровья было ${s.hp0}`}</div></div>`;
 }
 function showBattle(b) {
   const m = b.m, aWon = m.a.hp > 0;
-  modal(`<h2>${b.mine ? (b.won ? 'Победа' : 'Поражение') : 'Бой'}</h2><div class="label">Нападал</div>${battleSide(m.a, aWon, m.avet)}<div class="label" style="margin-top:8px">Защищался</div>${battleSide(m.d, !aWon, m.dvet)}<button class="btn tall" style="margin-top:8px" data-act="closeModal">Закрыть</button>`);
+  modal(`<h2>${b.mine ? (b.won ? L('Победа') : L('Поражение')) : L('Бой')}</h2><div class="label">${L('Нападал')}</div>${battleSide(m.a, aWon, m.avet)}<div class="label" style="margin-top:8px">${L('Защищался')}</div>${battleSide(m.d, !aWon, m.dvet)}<button class="btn tall" style="margin-top:8px" data-act="closeModal">${L('Закрыть')}</button>`);
 }
 
 /* Redraws the open panel at most a few times a second */
@@ -397,7 +401,7 @@ function ping() {
   }, 180);
 }
 function invalidateMotion() { dirty = true; if (!frame) frame = requestAnimationFrame(draw); }
-function notice(title, text) { modal(`<h2>${esc(title)}</h2><p class="sub" style="font-size:14px;white-space:pre-wrap">${esc(text)}</p><button class="btn tall" data-act="closeModal">Закрыть</button>`); }
+function notice(title, text) { modal(`<h2>${esc(title)}</h2><p class="sub" style="font-size:14px;white-space:pre-wrap">${esc(text)}</p><button class="btn tall" data-act="closeModal">${L('Закрыть')}</button>`); }
 
 /* ---------- Incoming ---------- */
 const HANDLERS = {
@@ -427,13 +431,13 @@ const HANDLERS = {
   cityopts(m) { S.opts.set(m.id, m); if (ui.city === m.id && ['city', 'production'].includes(ui.screen)) render(); },
   cityname(m) {
     ACT._foundFor = m.uid;
-    modal(`<h2>Новый город</h2><label class="label" for="cityname">Название</label><input id="cityname" type="text" value="${esc(m.name)}" maxlength="24" autocomplete="off"><div class="row c3"><button class="btn" data-act="foundCancel">Отмена</button><button class="btn main span2" id="doFound" data-act="foundCity">Основать</button></div>`);
+    modal(`<h2>${L('Новый город')}</h2><label class="label" for="cityname">${L('Название')}</label><input id="cityname" type="text" value="${esc(m.name)}" maxlength="24" autocomplete="off"><div class="row c3"><button class="btn" data-act="foundCancel">${L('Отмена')}</button><button class="btn main span2" id="doFound" data-act="foundCity">${L('Основать')}</button></div>`);
   },
   actions(m) { showActions(m); },
   actionsclosed() { if (ACT._actor) { ACT._actor = 0; closeModal(); } },
   treaty(m) { S.deal = m; renderTreaty(); },
-  treatyclosed(m) { if (S.deal && S.deal.pid === m.pid) { S.deal = null; closeModal(); toast('Переговоры окончены.'); } },
-  notify(m) { notice(m.head || 'Сообщение', m.text || ''); },
+  treatyclosed(m) { if (S.deal && S.deal.pid === m.pid) { S.deal = null; closeModal(); toast(L('Переговоры окончены.')); } },
+  notify(m) { notice(m.head || L('Сообщение'), m.text || ''); },
   // The client reports each technology as it is gained. Comparing lists missed the first technology of a
   // game (the list starts empty, which also means "not loaded yet"). A loaded game repeats nothing here.
   techgained(m) {
@@ -441,16 +445,16 @@ const HANDLERS = {
     S.learned = (S.learned || []).concat(t.rule); ping();
   },
   saves(m) { S.saves = m.d; if (ui.screen === 'saves' || ui.screen === 'menu') render(); },
-  msg(m) { if (/^\/load:/.test(m.text) && ui.screen === 'loading') toast('Сохранение не загрузилось.'); window.FClog.push(m.text); if (window.FClog.length > 300) window.FClog.shift(); if (/saved as/i.test(m.text) || /сохранена/i.test(m.text)) send('saves'); },
+  msg(m) { if (/^\/load:/.test(m.text) && ui.screen === 'loading') toast(L('Сохранение не загрузилось.')); window.FClog.push(m.text); if (window.FClog.length > 300) window.FClog.shift(); if (/saved as/i.test(m.text) || /сохранена/i.test(m.text)) send('saves'); },
   page(m) {
     // Back on the main page without asking for it: the server is gone, for example killed by the system in the background
     if (m.page !== 0 || !G || ui.screen === 'loading') return;
     G = null; S.game = {}; S.centered = false; ui.sel = null; ui.aim = null; ui.screen = 'menu'; ui.from = []; closeModal(); render();
     send('server'); send('saves');
-    toast('Связь с игрой прервалась. Продолжи с последнего сохранения.');
+    toast(L('Связь с игрой прервалась. Продолжи с последнего сохранения.'));
   },
   pickable(m) { S.pickable = new Set(m.ids); if (ui.screen === 'nations') render(); },
-  error(m) { notice('Ошибка', m.what === 'server' ? 'Не удалось запустить игровой сервер.' : m.what); if (ui.screen === 'loading') { ui.screen = 'menu'; render(); } }
+  error(m) { notice(L('Ошибка'), m.what === 'server' ? L('Не удалось запустить игровой сервер.') : m.what); if (ui.screen === 'loading') { ui.screen = 'menu'; render(); } }
 };
 window.FClog = [];
 window.FCpump = () => {
@@ -504,7 +508,7 @@ function pathArrived(m) {
   }
   if (ui.aim && ui.aim.uid === m.uid && ui.aim.x === m.x && ui.aim.y === m.y) {
     ui.aim.path = path;
-    if (!path) { ui.aim = null; toast(G.seen[K(m.x, m.y)] ? 'Туда не дойти.' : 'Неизвестная земля: туда пока нет пути.'); }
+    if (!path) { ui.aim = null; toast(G.seen[K(m.x, m.y)] ? L('Туда не дойти.') : L('Неизвестная земля: туда пока нет пути.')); }
     renderHud(); invalidate();
   }
 }
@@ -521,30 +525,30 @@ sendUnit = (u, path, dest) => {
   else send('goto', u.id, end.x, end.y);
   renderHud(); invalidate();
 };
-const ORDER_NAMES = { road: 'Дорога', irrigate: 'Орошение', mine: 'Шахта', fortress: 'Укрепление', cleanup: 'Очистка', cultivate: 'Расчистить', plant: 'Посадить', transform: 'Преобразить', fortify: 'Укрепиться', sentry: 'Часовой', autowork: 'Автоулучшение', autoexplore: 'Разведка', pillage: 'Разграбить', homecity: 'Сменить родной город', upgrade: 'Улучшить', home: 'В город', join: 'Войти в город' };
+const ORDER_NAMES = { road: L('Дорога'), irrigate: L('Орошение'), mine: L('Шахта'), fortress: L('Укрепление'), cleanup: L('Очистка'), cultivate: L('Расчистить'), plant: L('Посадить'), transform: L('Преобразить'), fortify: L('Укрепиться'), sentry: L('Часовой'), autowork: L('Автоулучшение'), autoexplore: L('Разведка'), pillage: L('Разграбить'), homecity: L('Сменить родной город'), upgrade: L('Улучшить'), home: L('В город'), join: L('Войти в город') };
 // Changing the terrain is named by what happens to the tile: «Вырубить лес», not «Возделать»
-const CLEAR_NAMES = { Forest: 'Вырубить лес', Jungle: 'Вырубить джунгли', Swamp: 'Осушить болото' }, PLANT_NAMES = { Forest: 'Посадить лес', Jungle: 'Вырастить джунгли', Swamp: 'Заболотить' };
-const terrWork = (id, c) => !c || !c.toName ? null : id === 'cultivate' ? CLEAR_NAMES[c.from] || `Расчистить → ${c.toName}` : id === 'plant' ? PLANT_NAMES[c.to] || `Засадить → ${c.toName}` : id === 'transform' ? `Преобразить → ${c.toName}` : null;
+const CLEAR_NAMES = { Forest: L('Вырубить лес'), Jungle: L('Вырубить джунгли'), Swamp: L('Осушить болото') }, PLANT_NAMES = { Forest: L('Посадить лес'), Jungle: L('Вырастить джунгли'), Swamp: L('Заболотить') };
+const terrWork = (id, c) => !c || !c.toName ? null : id === 'cultivate' ? CLEAR_NAMES[c.from] || L`Расчистить → ${c.toName}` : id === 'plant' ? PLANT_NAMES[c.to] || L`Засадить → ${c.toName}` : id === 'transform' ? L`Преобразить → ${c.toName}` : null;
 unitActions = u => {
   const can = S.can.get(u.id) || [], has = id => can.find(x => x.id === id), a = { main: [], move: [], work: [], orders: [] };
   const item = (id, src, extra) => ({ id, name: terrWork(id, src) || (src && src.name) || ORDER_NAMES[id] || id, ...extra });
-  if (has('found')) a.main.push({ id: 'found', name: 'Основать город', short: 'Основать', primary: true });
-  if (has('join')) a.main.push({ id: 'join', name: 'Войти в город', short: 'В город' });
-  a.move.push({ id: 'aim', name: 'Идти' });
+  if (has('found')) a.main.push({ id: 'found', name: L('Основать город'), short: L('Основать'), primary: true });
+  if (has('join')) a.main.push({ id: 'join', name: L('Войти в город'), short: L('В город') });
+  a.move.push({ id: 'aim', name: L('Идти') });
   if (has('home')) a.move.push(item('home'));
   ['road', 'irrigate', 'mine', 'cultivate', 'plant', 'transform', 'fortress', 'cleanup'].forEach(id => { if (has(id)) a.work.push(item(id, has(id))); });
   // Two different orders with two different names: «Автоулучшение» builds roads, irrigation and mines
   // without being told, «Разведка» walks into the unknown. Workers get the first, soldiers the second,
   // Settlers both, and for Settlers neither goes to the quick row, where founding a city belongs
   const d = UNITS[u.type];
-  if (d.work && has('auto')) a.orders.push({ id: 'autowork', name: 'Авто\u00ADулучшение', short: 'Улучшать', quiet: !!d.settle });
-  if ((!d.work || d.settle) && has('explore')) a.orders.push({ id: 'autoexplore', name: 'Разведка', short: 'Разведка', quiet: !!d.settle });
-  a.orders.push({ id: 'wait', name: 'Ждать' });
+  if (d.work && has('auto')) a.orders.push({ id: 'autowork', name: L('Авто\u00ADулучшение'), short: L('Улучшать'), quiet: !!d.settle });
+  if ((!d.work || d.settle) && has('explore')) a.orders.push({ id: 'autoexplore', name: L('Разведка'), short: L('Разведка'), quiet: !!d.settle });
+  a.orders.push({ id: 'wait', name: L('Ждать') });
   if (has('fortify')) a.orders.push(item('fortify'));
   if (has('sentry')) a.orders.push(item('sentry'));
-  a.orders.push({ id: 'skip', name: 'Пропустить' });
-  if (u.status) a.orders.push({ id: 'wake', name: 'Отменить приказ' });
-  a.orders.push({ id: 'actionlist', name: 'Другие действия' });
+  a.orders.push({ id: 'skip', name: L('Пропустить') });
+  if (u.status) a.orders.push({ id: 'wake', name: L('Отменить приказ') });
+  a.orders.push({ id: 'actionlist', name: L('Другие действия') });
   ['pillage', 'homecity', 'upgrade'].forEach(id => { if (has(id)) a.orders.push(item(id)); });
   return a;
 };
@@ -554,16 +558,16 @@ const orderOf = { autoexplore: 'explore', autowork: 'auto' };
 });
 ['cultivate', 'plant', 'transform'].forEach(id => {
   const plain = ORDER[id];
-  ORDER[id] = u => { const c = (S.can.get(u.id) || []).find(x => x.id === id); if (c && c.toName) toast(`${terrWork(id, c).split(' → ')[0]}: клетка станет «${c.toName}».`); plain(u); };
+  ORDER[id] = u => { const c = (S.can.get(u.id) || []).find(x => x.id === id); if (c && c.toName) toast(L`${terrWork(id, c).split(' → ')[0]}: клетка станет «${c.toName}».`); plain(u); };
 });
-const AUTO_SAYS = { autowork: 'сами строят дороги, орошение и шахты. Отменить: «Отменить приказ».', autoexplore: 'сами открывают карту. Отменить: «Отменить приказ».' };
-['autowork', 'autoexplore'].forEach(id => { const plain = ORDER[id]; ORDER[id] = u => { toast(`${UNITS[u.type].name} ${AUTO_SAYS[id]}`); plain(u); }; });
+const AUTO_SAYS = { autowork: name => L`${name} сами строят дороги, орошение и шахты. Отменить: «Отменить приказ».`, autoexplore: name => L`${name} сами открывают карту. Отменить: «Отменить приказ».` };
+['autowork', 'autoexplore'].forEach(id => { const plain = ORDER[id]; ORDER[id] = u => { toast(AUTO_SAYS[id](UNITS[u.type].name)); plain(u); }; });
 ORDER.found = u => send('order', u.id, 'found');
-ORDER.aim = () => { toast('Проведи пальцем от юнита до клетки. Или коснись нужной клетки на карте.'); ui.open = false; renderHud(); };
+ORDER.aim = () => { toast(L('Проведи пальцем от юнита до клетки. Или коснись нужной клетки на карте.')); ui.open = false; renderHud(); };
 ORDER.actionlist = u => { send('focus', u.id); send('actionlist'); };
 ACT.foundCity = () => { const name = $('#cityname').value.trim(), id = ACT._foundFor; closeModal(); if (id) send('cityname', id, name); };
 ACT.foundCancel = () => { const id = ACT._foundFor; closeModal(); if (id) send('citynamecancel', id); };
-ACT.disband = () => { const u = selected(); confirmBox(`Распустить: ${UNITS[u.type].name}?`, 'Юнит исчезнет насовсем.', 'Распустить', () => { send('order', u.id, 'disband'); }, true); };
+ACT.disband = () => { const u = selected(); confirmBox(L`Распустить: ${UNITS[u.type].name}?`, L('Юнит исчезнет насовсем.'), L('Распустить'), () => { send('order', u.id, 'disband'); }, true); };
 ACT.deselect = () => select(null);
 ACT.pickUnit = a => select(G.units.find(u => u.id === +a));
 // Freeciv lets one unit at a time choose an action, so the choice must always end in an action or a cancel.
@@ -577,12 +581,12 @@ modal = inner => { dropActions(); modalKeepChoice(inner); };
 ACT.closeModal = closeModal;
 function showActions(m) {
   if (!m.list.length) { dropActions(); send('cancelaction', m.actor); return; }
-  modal(`<h2>Что сделать?</h2><div class="row">${m.list.map((x, i) => `<button class="item" style="background:var(--raised)" data-act="doAction" data-arg="${i}"><span class="t"><b>${esc(x.name.replace(/&/g, ''))}</b><span class="sub">${esc(x.prob || '')}</span></span></button>`).join('')}</div><button class="btn tall" style="margin-top:8px" data-act="cancelAction">Отмена</button>`);
+  modal(`<h2>${L('Что сделать?')}</h2><div class="row">${m.list.map((x, i) => `<button class="item" style="background:var(--raised)" data-act="doAction" data-arg="${i}"><span class="t"><b>${esc(x.name.replace(/&/g, ''))}</b><span class="sub">${esc(x.prob || '')}</span></span></button>`).join('')}</div><button class="btn tall" style="margin-top:8px" data-act="cancelAction">${L('Отмена')}</button>`);
   ACT._actor = m.actor; ACT._actionData = m;
 }
 function showPillage(m) {
   ACT._pillage = m;
-  modal(`<h2>Что разграбить?</h2><div class="row">${m.list.map(e => `<button class="item" style="background:var(--raised)" data-act="pillageDo" data-arg="${e.id}"><span class="t"><b>${esc(e.name)}</b></span></button>`).join('')}</div><button class="btn tall" style="margin-top:8px" data-act="closeModal">Отмена</button>`);
+  modal(`<h2>${L('Что разграбить?')}</h2><div class="row">${m.list.map(e => `<button class="item" style="background:var(--raised)" data-act="pillageDo" data-arg="${e.id}"><span class="t"><b>${esc(e.name)}</b></span></button>`).join('')}</div><button class="btn tall" style="margin-top:8px" data-act="closeModal">${L('Отмена')}</button>`);
 }
 ACT.pillageDo = a => { closeModal(); send('pillagedo', ACT._pillage.uid, a); };
 ACT.doAction = a => { const m = ACT._actionData, x = m.list[+a]; ACT._actor = 0; closeModal(); send('doaction', x.id, m.actor, x.target, x.sub); };
@@ -592,8 +596,8 @@ endTurn = () => {
   if (G.waiting) return;
   if (settings.warn && idleUnits().some(u => !u.waited) && !ui.forceEnd) {
     const n = idleUnits().length;
-    modal(`<h2>Завершить ход?</h2><p class="sub">У ${n} ${plural(n, 'юнита', 'юнитов', 'юнитов')} ещё есть ходы.</p>
-      <div class="row c2"><button class="btn tall" data-act="closeNext">К юниту</button><button class="btn tall main" id="endAnyway" data-act="endAnyway">Завершить</button></div>`);
+    modal(`<h2>${L('Завершить ход?')}</h2><p class="sub">${L`У ${n} ${plural(n, 'юнита', 'юнитов', 'юнитов')} ещё есть ходы.`}</p>
+      <div class="row c2"><button class="btn tall" data-act="closeNext">${L('К юниту')}</button><button class="btn tall main" id="endAnyway" data-act="endAnyway">${L('Завершить')}</button></div>`);
     return;
   }
   ui.forceEnd = false; ui.aim = null; ui.open = false; G.waiting = true;
@@ -605,7 +609,7 @@ const baseRenderHud = renderHud;
 renderHud = () => {
   baseRenderHud();
   const b = $('#endTurn');
-  if (b && G && G.waiting) { b.textContent = 'Ходят соперники…'; b.classList.remove('main'); b.classList.add('off'); }
+  if (b && G && G.waiting) { b.textContent = L('Ходят соперники…'); b.classList.remove('main'); b.classList.add('off'); }
 };
 
 /* ---------- Cities ---------- */
@@ -613,7 +617,7 @@ cityYield = c => c.yld || { food: 0, surplus: 0, shields: 0, trade: 0, gold: 0, 
 growTurns = c => (c.growIn > 0 && c.growIn < 1000 ? c.growIn : null);
 catalogItem = q => UNITS[q.k] || BUILDINGS[q.k] || WONDERS[q.k];
 buyPrice = c => c.buy || 0;
-popText = c => `Размер ${c.size}`;
+popText = c => L`Размер ${c.size}`;
 cityTiles = c => {
   const o = S.opts.get(c.id);
   if (o) return o.tiles.filter(t => t[0] !== c.x || t[1] !== c.y).map(t => [t[0], t[1]]);
@@ -627,10 +631,10 @@ cityLook = ct => ({ band: ct.size >= 8 ? 3 : ct.size >= 4 ? 2 : 1, walls: !!ct.w
 const baseGoTo = goTo;
 goTo = name => { if ((name === 'city' || name === 'production') && ui.city) send('cityopts', 0, ui.city); if (name === 'saves') send('saves'); baseGoTo(name); };
 const baseOpenCity = openCity;
-openCity = id => { const c = G.cities.find(x => x.id === id); if (!c) { const o = G.others.find(x => x.id === id); if (o) { const p = S.players.get(o.owner); toast(`${o.name}${p ? ': ' + p.name : ''}, размер ${o.size}. ${o.occ ? 'В городе стоит гарнизон.' : 'Гарнизона нет.'}`); } return; } baseOpenCity(id); };
+openCity = id => { const c = G.cities.find(x => x.id === id); if (!c) { const o = G.others.find(x => x.id === id); if (o) { const p = S.players.get(o.owner), who = p ? `${o.name}: ${p.name}` : o.name; toast(`${L`${who}, размер ${o.size}.`} ${o.occ ? L('В городе стоит гарнизон.') : L('Гарнизона нет.')}`); } return; } baseOpenCity(id); };
 ACT.openCity = a => openCity(+a);
-ACT.buy = () => { const c = city(), it = c.queue[0] && catalogItem(c.queue[0]); if (!it) { toast('Сначала выбери, что строить.'); return; } if (c.bought) { toast('В этом городе сегодня уже покупали.'); return; } const p = buyPrice(c); if (!p) { toast('Сейчас купить нельзя.'); return; } if (p > G.gold) { toast(`Не хватает золота: нужно ${p}, есть ${G.gold}.`); return; } confirmBox(`Купить: ${it.name}?`, `Будет готово к следующему ходу. Цена ${p} золота.`, `Купить за ${p}`, () => send('buy', c.id)); };
-ACT.sellAsk = a => { const d = BUILDINGS[a] || WONDERS[a], c = city(); if (WONDERS[a]) { toast('Чудо света продать нельзя.'); return; } confirmBox(`Продать: ${d.name}?`, `Получишь ${d.cost} золота. Продавать можно одно здание в ход.`, 'Продать', () => send('sell', c.id, d.id), true); };
+ACT.buy = () => { const c = city(), it = c.queue[0] && catalogItem(c.queue[0]); if (!it) { toast(L('Сначала выбери, что строить.')); return; } if (c.bought) { toast(L('В этом городе сегодня уже покупали.')); return; } const p = buyPrice(c); if (!p) { toast(L('Сейчас купить нельзя.')); return; } if (p > G.gold) { toast(L`Не хватает золота: нужно ${p}, есть ${G.gold}.`); return; } confirmBox(L`Купить: ${it.name}?`, L`Будет готово к следующему ходу. Цена ${p} золота.`, L`Купить за ${p}`, () => send('buy', c.id)); };
+ACT.sellAsk = a => { const d = BUILDINGS[a] || WONDERS[a], c = city(); if (WONDERS[a]) { toast(L('Чудо света продать нельзя.')); return; } confirmBox(L`Продать: ${d.name}?`, L`Получишь ${d.cost} золота. Продавать можно одно здание в ход.`, L('Продать'), () => send('sell', c.id, d.id), true); };
 const targetOf = k => (UNITS[k] ? ['1', UNITS[k].id] : ['0', (BUILDINGS[k] || WONDERS[k]).id]);
 queueChanged = c => {
   if (!c.queue.length) { send('production', c.id, ...targetOf(COINAGE)); send('worklist', c.id, ''); return; }
@@ -640,17 +644,17 @@ queueChanged = c => {
   const rest = c.queue.slice(1); if (c.queue[c.queue.length - 1].k === COINAGE) rest.push({ k: COINAGE });
   send('worklist', c.id, rest.map(q => targetOf(q.k).join(' ')).join(' '));
 };
-ACT.enqueue = a => { const c = city(); if (c.queue.length >= 16) { toast('В очереди максимум 16 пунктов.'); return; } c.queue.push({ k: a }); queueChanged(c); render(); };
+ACT.enqueue = a => { const c = city(); if (c.queue.length >= 16) { toast(L('В очереди максимум 16 пунктов.')); return; } c.queue.push({ k: a }); queueChanged(c); render(); };
 ACT.unqueue = a => { const c = city(); c.queue.splice(+a, 1); queueChanged(c); render(); };
 prodItems = (c, tab) => {
   const o = S.opts.get(c.id); if (!o) return [];
   if (tab === 'units') return o.units.map(([id, cost, turns]) => ({ k: R.units[id].rule, cost, turns }));
   return o.buildings.filter(([id]) => (tab === 'wonders') === !!R.builds[id].wonder).filter(([id]) => !c.queue.some(q => q.k === R.builds[id].rule)).map(([id, cost, turns]) => ({ k: R.builds[id].rule, cost, turns }));
 };
-cityWorkerTap = (c, x, y) => { if (c.gov.on) toast('Управляющий выключен: теперь жители и производство на тебе.'); send('cma', c.id, 'off'); send('worker', c.id, x, y); };
+cityWorkerTap = (c, x, y) => { if (c.gov.on) toast(L('Управляющий выключен: теперь жители и производство на тебе.')); send('cma', c.id, 'off'); send('worker', c.id, x, y); };
 ACT.govToggle = () => { const c = city(); send('cma', c.id, c.gov.on ? 'off' : c.gov.goal); };
 ACT.govGoal = a => { const c = city(); c.gov.goal = a; send('cma', c.id, a); };
-ACT.govAll = () => { const c = city(); G.cities.forEach(o => { o.gov.goal = c.gov.goal; send('cma', o.id, c.gov.on ? c.gov.goal : 'off'); }); toast('Применено ко всем городам.'); };
+ACT.govAll = () => { const c = city(); G.cities.forEach(o => { o.gov.goal = c.gov.goal; send('cma', o.id, c.gov.on ? c.gov.goal : 'off'); }); toast(L('Применено ко всем городам.')); };
 
 /* ---------- Research and treasury ---------- */
 canLearn = t => !!(G.canLearn && G.canLearn.has(t));
@@ -658,42 +662,42 @@ techCost = () => Math.max(1, G.research.cost || 1);
 researchTurns = () => { const r = G.research; return Math.max(1, Math.ceil((techCost() - r.bulbs) / Math.max(1, r.perturn || 1))); };
 income = () => G.incomeNow || 0;
 ACT.setTech = a => { send('research', TECHS[a].id); };
-ACT.setGoal = a => { if (G.techs.includes(a)) { toast('Эта технология уже изучена.'); return; } send('goal', TECHS[a].id); back(); };
+ACT.setGoal = a => { if (G.techs.includes(a)) { toast(L('Эта технология уже изучена.')); return; } send('goal', TECHS[a].id); back(); };
 let rateTimer = 0;
 ratesChanged = () => { clearTimeout(rateTimer); rateTimer = setTimeout(() => send('rates', G.rates.tax, G.rates.lux, G.rates.sci), 250); };
 ACT.govPick = () => {
-  modal(`<h2>Правительство</h2><div class="row">${R.govs.filter(g => g.rule !== 'Anarchy' || g.id === G.gov).map(g => { const ok = G.govsOk && G.govsOk.has(g.id); return `<button class="item ${G.gov === g.id ? 'on' : ''} ${ok ? '' : 'locked'}" style="background:var(--raised)" data-act="setGov" data-arg="${g.id}"><span class="t"><b>${esc(g.name)}</b><span class="sub">${ok ? 'Доступно' : 'Пока недоступно'}</span></span></button>`; }).join('')}</div><button class="btn tall" style="margin-top:8px" data-act="closeModal">Закрыть</button>`);
+  modal(`<h2>${L('Правительство')}</h2><div class="row">${R.govs.filter(g => g.rule !== 'Anarchy' || g.id === G.gov).map(g => { const ok = G.govsOk && G.govsOk.has(g.id); return `<button class="item ${G.gov === g.id ? 'on' : ''} ${ok ? '' : 'locked'}" style="background:var(--raised)" data-act="setGov" data-arg="${g.id}"><span class="t"><b>${esc(g.name)}</b><span class="sub">${ok ? L('Доступно') : L('Пока недоступно')}</span></span></button>`; }).join('')}</div><button class="btn tall" style="margin-top:8px" data-act="closeModal">${L('Закрыть')}</button>`);
 };
 ACT.setGov = a => {
   const id = +a; if (id === G.gov) { closeModal(); return; }
-  if (!G.govsOk.has(id)) { toast('Сначала изучи нужную технологию.'); return; }
-  confirmBox(`Сменить правительство: ${GOVS[id].name}?`, 'Начнётся революция: на время страна окажется в анархии.', 'Начать революцию', () => send('gov', id), true);
+  if (!G.govsOk.has(id)) { toast(L('Сначала изучи нужную технологию.')); return; }
+  confirmBox(L`Сменить правительство: ${GOVS[id].name}?`, L('Начнётся революция: на время страна окажется в анархии.'), L('Начать революцию'), () => send('gov', id), true);
 };
 
 /* ---------- Diplomacy ---------- */
 SCREENS.diplomacy = () => {
   const list = G.rivals.filter(p => p.alive && p.ds !== undefined && p.ds !== 5);
-  return `${bar('Страны', `Встречено ${list.length} из ${G.rivals.length}`)}<div class="scroll">
-    ${list.length ? list.map(p => { const n = R.natById.get(p.nation); return `<div class="box"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:17px">${n ? esc(n[0]) : esc(p.name)}</b><b style="font-size:13px;color:${dsColor[p.ds] || 'var(--muted)'}">${DS[p.ds] || ''}</b></div>
-      <div class="sub">Лидер: ${esc(p.name)}${p.embassy ? ` · Посольство есть · Золото: ${p.gold}` : ''}<br>Городов: ${p.cities}, очки: ${Math.max(0, p.score)}</div>
-      <div class="row c2" style="margin-top:10px"><button class="btn" data-act="talk" data-arg="${p.id}">Переговоры</button>
-      ${p.ds === 1 ? '' : `<button class="btn danger" data-act="warAsk" data-arg="${p.id}">${p.ds === 3 || p.ds === 4 ? 'Разорвать договор' : 'Объявить войну'}</button>`}</div></div>`; }).join('') : `<div class="box"><b>Пока никого не встретили</b><div class="sub">Отправь разведчика исследовать карту.</div></div>`}
+  return `${bar(L('Страны'), L`Встречено ${list.length} из ${G.rivals.length}`)}<div class="scroll">
+    ${list.length ? list.map(p => { const n = R.natById.get(p.nation); return `<div class="box"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:17px">${n ? esc(n[0]) : esc(p.name)}</b><b style="font-size:13px;color:${dsColor[p.ds] || 'var(--muted)'}">${DS[p.ds] ? L(DS[p.ds]) : ''}</b></div>
+      <div class="sub">${L`Лидер: ${esc(p.name)}`}${p.embassy ? ` · ${L`Посольство есть · Золото: ${p.gold}`}` : ''}<br>${L`Городов: ${p.cities}, очки: ${Math.max(0, p.score)}`}</div>
+      <div class="row c2" style="margin-top:10px"><button class="btn" data-act="talk" data-arg="${p.id}">${L('Переговоры')}</button>
+      ${p.ds === 1 ? '' : `<button class="btn danger" data-act="warAsk" data-arg="${p.id}">${p.ds === 3 || p.ds === 4 ? L('Разорвать договор') : L('Объявить войну')}</button>`}</div></div>`; }).join('') : `<div class="box"><b>${L('Пока никого не встретили')}</b><div class="sub">${L('Отправь разведчика исследовать карту.')}</div></div>`}
     </div>`;
 };
 ACT.talk = a => send('meet', a);
-ACT.warAsk = a => { const p = S.players.get(+a), n = R.natById.get(p.nation); confirmBox(`Разорвать договор: ${n ? n[0] : p.name}?`, 'Отношения ухудшатся, может начаться война.', 'Разорвать', () => send('cancelpact', p.id, CLAUSE.cancel), true); };
+ACT.warAsk = a => { const p = S.players.get(+a), n = R.natById.get(p.nation); confirmBox(L`Разорвать договор: ${n ? n[0] : p.name}?`, L('Отношения ухудшатся, может начаться война.'), L('Разорвать'), () => send('cancelpact', p.id, CLAUSE.cancel), true); };
 function renderTreaty() {
   const d = S.deal; if (!d) return;
   const p = S.players.get(d.pid), n = p && R.natById.get(p.nation), me = S.game.me;
   const add = (giver, type, value, name) => `<button class="btn" data-act="clauseAdd" data-arg="${giver}:${type}:${value}">${esc(name)}</button>`;
-  modal(`<h2>Переговоры: ${n ? esc(n[0]) : ''}</h2>
-    <div class="label">В договоре</div>
-    <div class="row">${d.clauses.length ? d.clauses.map(c => `<button class="item" style="background:var(--raised);min-height:48px" data-act="clauseDel" data-arg="${c.from}:${c.type}:${c.value}"><span class="t" style="font-size:14px">${esc(c.text)}</span><span class="sub">✕</span></button>`).join('') : '<div class="sub">Пока пусто. Добавь условия ниже.</div>'}</div>
-    <div class="sub" style="margin-top:6px">${d.okThey ? 'Соперник согласен.' : 'Соперник ещё не согласен.'}</div>
-    <div class="label" style="margin-top:8px">Договор</div><div class="row c2">${add(me, CLAUSE.ceasefire, 0, 'Прекращение огня')}${add(me, CLAUSE.peace, 0, 'Мир')}</div>
-    <div class="label" style="margin-top:8px">Ты даёшь</div><div class="row c2">${add(me, CLAUSE.gold, 50, 'Золото 50')}${add(me, CLAUSE.embassy, 0, 'Посольство')}${add(me, CLAUSE.seamap, 0, 'Морская карта')}${add(me, CLAUSE.map, 0, 'Карта')}${d.myTechs.slice(0, 8).map(i => add(me, CLAUSE.advance, i, R.techs[i].name)).join('')}</div>
-    <div class="label" style="margin-top:8px">Ты просишь</div><div class="row c2">${add(d.pid, CLAUSE.gold, 50, 'Золото 50')}${add(d.pid, CLAUSE.embassy, 0, 'Посольство')}${add(d.pid, CLAUSE.seamap, 0, 'Морская карта')}${add(d.pid, CLAUSE.map, 0, 'Карта')}${d.theirTechs.slice(0, 8).map(i => add(d.pid, CLAUSE.advance, i, R.techs[i].name)).join('')}</div>
-    <div class="row c3" style="position:sticky;bottom:-1px;margin-top:12px;padding:8px 0 12px;background:var(--panel)"><button class="btn tall" data-act="treatyCancel">Выйти</button><button class="btn tall main span2" data-act="treatyAccept">${d.okMe ? 'Вы согласны ✓' : 'Согласиться'}</button></div>`);
+  modal(`<h2>${L`Переговоры: ${n ? esc(n[0]) : ''}`}</h2>
+    <div class="label">${L('В договоре')}</div>
+    <div class="row">${d.clauses.length ? d.clauses.map(c => `<button class="item" style="background:var(--raised);min-height:48px" data-act="clauseDel" data-arg="${c.from}:${c.type}:${c.value}"><span class="t" style="font-size:14px">${esc(c.text)}</span><span class="sub">✕</span></button>`).join('') : `<div class="sub">${L('Пока пусто. Добавь условия ниже.')}</div>`}</div>
+    <div class="sub" style="margin-top:6px">${d.okThey ? L('Соперник согласен.') : L('Соперник ещё не согласен.')}</div>
+    <div class="label" style="margin-top:8px">${L('Договор')}</div><div class="row c2">${add(me, CLAUSE.ceasefire, 0, L('Прекращение огня'))}${add(me, CLAUSE.peace, 0, L('Мир'))}</div>
+    <div class="label" style="margin-top:8px">${L('Ты даёшь')}</div><div class="row c2">${add(me, CLAUSE.gold, 50, L('Золото 50'))}${add(me, CLAUSE.embassy, 0, L('Посольство'))}${add(me, CLAUSE.seamap, 0, L('Морская карта'))}${add(me, CLAUSE.map, 0, L('Карта'))}${d.myTechs.slice(0, 8).map(i => add(me, CLAUSE.advance, i, R.techs[i].name)).join('')}</div>
+    <div class="label" style="margin-top:8px">${L('Ты просишь')}</div><div class="row c2">${add(d.pid, CLAUSE.gold, 50, L('Золото 50'))}${add(d.pid, CLAUSE.embassy, 0, L('Посольство'))}${add(d.pid, CLAUSE.seamap, 0, L('Морская карта'))}${add(d.pid, CLAUSE.map, 0, L('Карта'))}${d.theirTechs.slice(0, 8).map(i => add(d.pid, CLAUSE.advance, i, R.techs[i].name)).join('')}</div>
+    <div class="row c3" style="position:sticky;bottom:-1px;margin-top:12px;padding:8px 0 12px;background:var(--panel)"><button class="btn tall" data-act="treatyCancel">${L('Выйти')}</button><button class="btn tall main span2" data-act="treatyAccept">${d.okMe ? L('Вы согласны ✓') : L('Согласиться')}</button></div>`);
 }
 ACT.clauseAdd = a => { const [g, t, v] = a.split(':'); send('clause', S.deal.pid, g, t, v); };
 ACT.clauseDel = a => { const [g, t, v] = a.split(':'); send('unclause', S.deal.pid, g, t, v); };
@@ -701,19 +705,19 @@ ACT.treatyAccept = () => send('accept', S.deal.pid);
 ACT.treatyCancel = () => { const d = S.deal; S.deal = null; closeModal(); send('meetcancel', d.pid); };
 
 /* ---------- Menu, new game, saves ---------- */
-SCREENS.loading = () => `<div class="box" style="margin:auto 20px;text-align:center"><b style="font-size:19px">Мир создаётся…</b><div class="sub" style="margin-top:6px">Настоящий генератор Freeciv готовит карту и соперников.</div></div>`;
+SCREENS.loading = () => `<div class="box" style="margin:auto 20px;text-align:center"><b style="font-size:19px">${L('Мир создаётся…')}</b><div class="sub" style="margin-top:6px">${L('Настоящий генератор Freeciv готовит карту и соперников.')}</div></div>`;
 SCREENS.menu = () => {
   const live = G && S.game.state === 3, latest = S.saves[0];
   return `<div style="padding:0 20px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px">
-    <h1 style="font-size:40px;font-weight:700">Freeciv</h1><div class="sub" style="font-size:15px;margin-bottom:12px">Цивилизация на Android</div>
-    ${live ? `<button class="btn main wide" style="min-height:72px;flex-direction:column;align-items:flex-start;padding:10px 16px;text-align:left" id="continue" data-act="resume"><span style="font-size:18px">Продолжить</span><span style="font-weight:500;font-size:14px">${esc(nation()[0])} · ${esc(yearText(G.year))} · ход ${G.turn}</span></button>`
-    : latest ? `<button class="btn main wide" style="min-height:72px;flex-direction:column;align-items:flex-start;padding:10px 16px;text-align:left" data-act="loadName" data-arg="${esc(latest.name)}"><span style="font-size:18px">Продолжить</span><span style="font-weight:500;font-size:14px">${esc(saveInfo(latest))}</span></button>` : ''}
-    <button class="btn tall wide ${R.ready ? '' : 'off'}" data-act="newGameOpen">${R.ready ? 'Новая игра' : 'Запускаем сервер…'}</button>
-    <button class="btn tall wide" data-act="go" data-arg="saves">Сохранения</button>
-    <button class="btn tall wide ${R.ready ? '' : 'off'}" data-act="pediaOpen" data-arg="">Цивилопедия</button>
-    <button class="btn tall wide" data-act="go" data-arg="settings">Настройки</button></div>`;
+    <h1 style="font-size:40px;font-weight:700">Freeciv</h1><div class="sub" style="font-size:15px;margin-bottom:12px">${L('Цивилизация на Android')}</div>
+    ${live ? `<button class="btn main wide" style="min-height:72px;flex-direction:column;align-items:flex-start;padding:10px 16px;text-align:left" id="continue" data-act="resume"><span style="font-size:18px">${L('Продолжить')}</span><span style="font-weight:500;font-size:14px">${L`${esc(nation()[0])} · ${esc(yearText(G.year))} · ход ${G.turn}`}</span></button>`
+    : latest ? `<button class="btn main wide" style="min-height:72px;flex-direction:column;align-items:flex-start;padding:10px 16px;text-align:left" data-act="loadName" data-arg="${esc(latest.name)}"><span style="font-size:18px">${L('Продолжить')}</span><span style="font-weight:500;font-size:14px">${esc(saveInfo(latest))}</span></button>` : ''}
+    <button class="btn tall wide ${R.ready ? '' : 'off'}" data-act="newGameOpen">${R.ready ? L('Новая игра') : L('Запускаем сервер…')}</button>
+    <button class="btn tall wide" data-act="go" data-arg="saves">${L('Сохранения')}</button>
+    <button class="btn tall wide ${R.ready ? '' : 'off'}" data-act="pediaOpen" data-arg="">${L('Цивилопедия')}</button>
+    <button class="btn tall wide" data-act="go" data-arg="settings">${L('Настройки')}</button></div>`;
 };
-ACT.newGameOpen = () => { if (!R.ready) { toast('Сервер ещё запускается.'); return; } goTo('newgame'); };
+ACT.newGameOpen = () => { if (!R.ready) { toast(L('Сервер ещё запускается.')); return; } goTo('newgame'); };
 const baseResume = ACT.resume;
 ACT.resume = () => { baseResume(); if (selected()) send('focus', selected().id); };
 // The map grows with the number of players, so that everybody has room for about as many towns: a
@@ -729,42 +733,51 @@ function startNewGame() {
   const n = NATIONS[ui.pick];
   // The ruleset goes first: choosing one resets the server settings to their defaults.
   // Classic keeps the first two Civilizations as the reference: Settlers cost 1 population, no Migrants.
-  const cmds = [`/rulesetdir classic`, `/set mapsize XYSIZE`, `/set xsize ${size}`, `/set ysize ${size}`, `/set topology ""`, `/set wrap ""`, `/set aifill ${players}`, `/set landmass ${LAND[s.land]}`, `/set generator FRACTAL`, `/set startunits c`, `/set borders EXPAND`, `/set citymindist 4`, LEVELS[s.hard]];
+  const cmds = [`/rulesetdir classic`, `/set mapsize XYSIZE`, `/set xsize ${size}`, `/set ysize ${size}`, `/set topology ""`, `/set wrap ""`, `/set aifill ${players}`, `/set landmass ${LAND[s.land]}`, `/set generator FRACTAL`, `/set startunits c`, `/set borders EXPAND`, `/set citymindist 4`, `/set nationset all`, LEVELS[s.hard]];
   tipsBegin(s.tips);
   G = null; S.game = {}; S.centered = false; ui.screen = 'loading'; ui.from = []; render();
   send('newgame', n ? n[7] : 0, cmds.join('|'));
 }
 ACT.startGame = () => {
-  if (ui.pick === null || (S.pickable && !S.pickable.has(NATIONS[ui.pick][7]))) { ui.pick = null; toast('Сначала выбери страну.'); goTo('nations'); return; }
-  if (isLive()) confirmBox('Начать новую игру?', 'Текущая партия закроется. Она сохраняется автоматически в начале каждого хода.', 'Начать', startNewGame); else startNewGame();
+  if (ui.pick === null || (S.pickable && !S.pickable.has(NATIONS[ui.pick][7]))) { ui.pick = null; toast(L('Сначала выбери страну.')); goTo('nations'); return; }
+  if (isLive()) confirmBox(L('Начать новую игру?'), L('Текущая партия закроется. Она сохраняется автоматически в начале каждого хода.'), L('Начать'), startNewGame); else startNewGame();
 };
 ACT.randomNation = () => { const list = NATIONS.map((n, i) => i).filter(i => !S.pickable || S.pickable.has(NATIONS[i][7])); ui.pick = list[Math.random() * list.length | 0]; render(); };
 SCREENS.nations = () => {
   const counts = new Map(); NATIONS.forEach(n => n[9].forEach(g => counts.set(g, (counts.get(g) || 0) + 1)));
-  const regions = ['Все', ...[...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(e => e[0])];
-  return `${bar('Нация')}<div style="flex:none;padding:0 16px 10px;display:flex;flex-direction:column;gap:10px">
-    <label class="label" for="nationq">Поиск</label><input id="nationq" type="search" placeholder="Название страны" value="${esc(ui.nationQ)}" autocomplete="off" style="margin-top:-6px">
-    <div class="chips">${regions.map(r => `<button class="chip ${ui.region === r ? 'on' : ''}" data-act="region" data-arg="${esc(r)}">${esc(r)}</button>`).join('')}</div></div>
+  const regions = [ALL_REGIONS, ...[...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(e => e[0])];
+  return `${bar(L('Нация'))}<div style="flex:none;padding:0 16px 10px;display:flex;flex-direction:column;gap:10px">
+    <label class="label" for="nationq">${L('Поиск')}</label><input id="nationq" type="search" placeholder="${L('Название страны')}" value="${esc(ui.nationQ)}" autocomplete="off" style="margin-top:-6px">
+    <div class="chips">${regions.map(r => `<button class="chip ${ui.region === r ? 'on' : ''}" data-act="region" data-arg="${esc(r)}">${esc(r === ALL_REGIONS ? L(ALL_REGIONS) : r)}</button>`).join('')}</div></div>
     <div class="scroll" id="nationList">${nationList()}</div>
-    <div class="foot" style="grid-template-columns:1fr 2fr"><button class="btn tall" data-act="randomNation">Случайно</button>${pickDone()}</div>`;
+    <div class="foot" style="grid-template-columns:1fr 2fr"><button class="btn tall" data-act="randomNation">${L('Случайно')}</button>${pickDone()}</div>`;
 };
 nationList = () => {
   const q = ui.nationQ.trim().toLowerCase();
-  const list = NATIONS.map((n, i) => [n, i]).filter(([n]) => (!S.pickable || S.pickable.has(n[7])) && (ui.region === 'Все' || n[9].includes(ui.region)) && (!q || n[0].toLowerCase().includes(q) || n[1].toLowerCase().includes(q)));
-  return list.length ? list.map(([n, i]) => `<button class="item ${ui.pick === i ? 'on' : ''}" aria-pressed="${ui.pick === i}" data-act="pickNation" data-arg="${i}">${flag(n)}<span class="t"><b>${esc(n[0])}</b><span class="sub">Лидер: ${esc(n[1])}</span></span></button>`).join('') : `<div class="box"><b>Ничего не найдено</b><div class="sub">Попробуй другое название или выбери «Все».</div></div>`;
+  const list = NATIONS.map((n, i) => [n, i]).filter(([n]) => (!S.pickable || S.pickable.has(n[7])) && (ui.region === ALL_REGIONS || n[9].includes(ui.region)) && (!q || n[0].toLowerCase().includes(q) || n[1].toLowerCase().includes(q)));
+  return list.length ? list.map(([n, i]) => `<button class="item ${ui.pick === i ? 'on' : ''}" aria-pressed="${ui.pick === i}" data-act="pickNation" data-arg="${i}">${flag(n)}<span class="t"><b>${esc(n[0])}</b><span class="sub">${L`Лидер: ${esc(n[1])}`}</span></span></button>`).join('') : `<div class="box"><b>${L('Ничего не найдено')}</b><div class="sub">${L('Попробуй другое название или выбери «Все».')}</div></div>`;
 };
-function saveInfo(r) { const m = r.name.match(/T(\d+)-Y(-?\d+)/); return m ? `Ход ${+m[1]} · ${+m[2] < 0 ? -m[2] + ' до н. э.' : m[2] + ' н. э.'}` : r.name; }
-allSaves = () => S.saves.map(r => ({ name: saveInfo(r), info: /-auto/.test(r.name) ? 'Автосохранение' : 'Своё сохранение', at: r.at * 1000, auto: /-auto/.test(r.name), file: r.name }));
+function saveInfo(r) { const m = r.name.match(/T(\d+)-Y(-?\d+)/); return m ? L`Ход ${+m[1]} · ${+m[2] < 0 ? L`${-m[2]} до н. э.` : L`${m[2]} н. э.`}` : r.name; }
+allSaves = () => S.saves.map(r => ({ name: saveInfo(r), info: /-auto/.test(r.name) ? L('Автосохранение') : L('Своё сохранение'), at: r.at * 1000, auto: /-auto/.test(r.name), file: r.name }));
 ACT.load = a => { const r = allSaves()[+a]; if (r) ACT.loadName(r.file); };
 ACT.loadName = name => {
   const go = () => { G = null; S.game = {}; S.centered = false; ui.screen = 'loading'; ui.from = []; render(); send('load', name); };
-  if (isLive()) confirmBox('Загрузить сохранение?', 'Текущая партия закроется. Она сохраняется автоматически в начале каждого хода.', 'Загрузить', go); else go();
+  if (isLive()) confirmBox(L('Загрузить сохранение?'), L('Текущая партия закроется. Она сохраняется автоматически в начале каждого хода.'), L('Загрузить'), go); else go();
 };
-ACT.delSave = a => { const r = allSaves()[+a]; confirmBox('Удалить сохранение?', esc(r.name) + '. Вернуть его будет нельзя.', 'Удалить', () => send('delsave', r.file), true); };
-ACT.saveNow = () => { if (!G) { toast('Сейчас нечего сохранять.'); return; } send('save'); toast('Игра сохранена.'); };
+ACT.delSave = a => { const r = allSaves()[+a]; confirmBox(L('Удалить сохранение?'), L`${esc(r.name)}. Вернуть его будет нельзя.`, L('Удалить'), () => send('delsave', r.file), true); };
+ACT.saveNow = () => { if (!G) { toast(L('Сейчас нечего сохранять.')); return; } send('save'); toast(L('Игра сохранена.')); setTimeout(() => send('saves'), 1500); };  // the server's own message is in the player's language, so do not wait for it
 SCREENS.settings = () => {
   const row = (key, name, note) => `<button class="item" role="switch" aria-checked="${settings[key]}" data-act="toggleSetting" data-arg="${key}"><span class="t"><b>${name}</b><span class="sub">${note}</span></span><span class="switch ${settings[key] ? 'on' : ''}"><i></i></span></button>`;
-  return `${bar('Настройки')}<div class="scroll">${row('grid', 'Сетка на карте', 'Видно границы клеток')}${row('warn', 'Спрашивать перед концом хода', 'Если у юнитов остались ходы')}${row('follow', 'Камера следит за ходами', 'Показывает, кто куда пошёл и где был бой')}${row('askBuild', 'Спрашивать, что строить', 'Когда город закончил стройку и очередь пуста')}${tipsRow()}</div>`;
+  return `${bar(L('Настройки'))}<div class="scroll">${row('grid', L('Сетка на карте'), L('Видно границы клеток'))}${row('warn', L('Спрашивать перед концом хода'), L('Если у юнитов остались ходы'))}${row('follow', L('Камера следит за ходами'), L('Показывает, кто куда пошёл и где был бой'))}${row('askBuild', L('Спрашивать, что строить'), L('Когда город закончил стройку и очередь пуста'))}${tipsRow()}${langRow()}</div>`;
+};
+// The phone stores the language and starts the app again: the client and its catalog are chosen once per process.
+// The game in progress goes back to its last autosave.
+// The app restarts in the new language (the engine can start only once per process), so a running game is saved first
+ACT.setLang = code => {
+  if (!code || code === I18N.lang) { closeModal(); return; }
+  const go = () => window.FreecivBridge.setLang(code);
+  if (!G) { go(); return; }
+  confirmBox(L('Сменить язык?'), L('Игра сохранится, приложение перезапустится. Продолжить можно из меню.'), L('Сменить язык'), () => { send('save'); setTimeout(go, 1500); });
 };
 ACT.jump = a => {
   const j = G.journal[+a], g = j && j.go; if (!g) return;
@@ -776,7 +789,7 @@ ACT.jump = a => {
 };
 tileInfo = (X, Y) => {
   const [x, y] = tileAt(X, Y);
-  if (!inMap(x, y) || !G.seen[K(x, y)]) { toast('Эта земля ещё не открыта.'); return; }
+  if (!inMap(x, y) || !G.seen[K(x, y)]) { toast(L('Эта земля ещё не открыта.')); return; }
   // The page knows only what the terrain gives; the client knows what this player's government leaves of it
   ui.tileQ = { x, y, now: null, base: null };
   send('tile', x, y);
@@ -787,15 +800,15 @@ function showTileInfo() {
   const { x, y } = q;
   const t = T(x, y), ex = (G.ex[K(x, y)] || []).map(r => (R.extras.filter(Boolean).find(e => e.rule === r) || {}).name).filter(Boolean), list = unitsAt(x, y), ct = cityAt(x, y), own = G.owners.get(K(x, y));
   const v = q.now || G.output[K(x, y)] || t.y;
-  const names = ['Еда', 'Щиты', 'Торговля'];
+  const names = [L('Еда'), L('Щиты'), L('Торговля')];
   const lost = q.now && q.base ? names.map((n, i) => q.now[i] < q.base[i] ? `${n} ${q.base[i]}` : '').filter(Boolean) : [];
-  const gov = G.gov !== undefined && GOVS[G.gov] ? GOVS[G.gov].name : 'правительство';
-  const whose = u => { const p = !u.mine && S.players.get(u.owner); return UNITS[u.type].name + (p ? (p.barb === 3 ? ' (дикие звери)' : p.barb ? ' (варвары)' : ` (${(R.natById.get(p.nation) || [p.name])[0]})`) : ''); };
-  modal(`<h2>${esc(t.name)}</h2><p class="sub">Еда ${v[0]} · Щиты ${v[1]} · Торговля ${v[2]}${t.ocean ? '' : ' · Стоимость хода ' + t.cost}</p>
-    ${lost.length ? `<p class="sub" style="color:var(--gold)">Сейчас клетка даёт меньше: «${esc(gov)}» срезает её доход. Без этого было бы: ${esc(lost.join(', '))}.</p>` : ''}
-    ${ex.length ? `<p>На клетке: ${esc(ex.join(', '))}</p>` : ''}${own !== undefined && S.players.get(own) ? `<p>Земля: ${esc(S.players.get(own).name)}</p>` : ''}
-    ${ct ? `<p>Город: ${esc(ct.name)}, размер ${ct.size}</p>` : ''}${list.length ? `<div class="label">Юниты</div><div class="row">${list.map(u => `<button class="item" style="background:var(--raised)" data-act="pediaOpen" data-arg="units:${UNITS[u.type].id}">${unitIcon(u.type)}<span class="t"><b>${esc(whose(u))}</b>${unitStrength(u)}</span><span class="sub">?</span></button>`).join('')}</div>` : ''}
-    <div class="row c2"><button class="btn tall" data-act="pediaOpen" data-arg="terrain:${t.id}">Цивилопедия</button><button class="btn tall" data-act="closeModal">Закрыть</button></div>`);
+  const gov = G.gov !== undefined && GOVS[G.gov] ? GOVS[G.gov].name : L('правительство');
+  const whose = u => { const p = !u.mine && S.players.get(u.owner), name = UNITS[u.type].name; return !p ? name : p.barb === 3 ? L`${name} (дикие звери)` : p.barb ? L`${name} (варвары)` : `${name} (${(R.natById.get(p.nation) || [p.name])[0]})`; };
+  modal(`<h2>${esc(t.name)}</h2><p class="sub">${L`Еда ${v[0]} · Щиты ${v[1]} · Торговля ${v[2]}`}${t.ocean ? '' : ' · ' + L`Стоимость хода ${t.cost}`}</p>
+    ${lost.length ? `<p class="sub" style="color:var(--gold)">${L`Сейчас клетка даёт меньше: «${esc(gov)}» срезает её доход. Без этого было бы: ${esc(lost.join(', '))}.`}</p>` : ''}
+    ${ex.length ? `<p>${L`На клетке: ${esc(ex.join(', '))}`}</p>` : ''}${own !== undefined && S.players.get(own) ? `<p>${L`Земля: ${esc(S.players.get(own).name)}`}</p>` : ''}
+    ${ct ? `<p>${L`Город: ${esc(ct.name)}, размер ${ct.size}`}</p>` : ''}${list.length ? `<div class="label">${L('Юниты')}</div><div class="row">${list.map(u => `<button class="item" style="background:var(--raised)" data-act="pediaOpen" data-arg="units:${UNITS[u.type].id}">${unitIcon(u.type)}<span class="t"><b>${esc(whose(u))}</b>${unitStrength(u)}</span><span class="sub">?</span></button>`).join('')}</div>` : ''}
+    <div class="row c2"><button class="btn tall" data-act="pediaOpen" data-arg="terrain:${t.id}">${L('Цивилопедия')}</button><button class="btn tall" data-act="closeModal">${L('Закрыть')}</button></div>`);
 }
 HANDLERS.tilef = m => {
   const q = ui.tileQ;
@@ -806,33 +819,33 @@ HANDLERS.tilef = m => {
 /* ---------- Civilopedia ----------
    Lists come from the rules the client already holds; the long text of each entry is the ruleset's own help,
    asked from the client one entry at a time. */
-const PCLS = { Land: 'Сухопутный', 'Small Land': 'Сухопутный', 'Big Land': 'Сухопутный, тяжёлый', Merchant: 'Торговый', Sea: 'Морской', Trireme: 'Прибрежный', Air: 'Воздушный', Helicopter: 'Воздушный', Missile: 'Ракета' };
+const PCLS = { Land: L('Сухопутный'), 'Small Land': L('Сухопутный'), 'Big Land': L('Сухопутный, тяжёлый'), Merchant: L('Торговый'), Sea: L('Морской'), Trireme: L('Прибрежный'), Air: L('Воздушный'), Helicopter: L('Воздушный'), Missile: L('Ракета') };
 const PEDIA = [
-  { id: 'units', title: 'Юниты', kind: 'unit', note: 'Что умеют и сколько стоят', items: () => R.units.filter(u => u && !/^(Leader|Barbarian Leader)$/.test(u.rule)) },
-  { id: 'buildings', title: 'Здания', kind: 'building', note: 'Что строить в городах', items: () => R.builds.filter(b => b && !b.wonder) },
-  { id: 'wonders', title: 'Чудеса света', kind: 'building', note: 'Строятся один раз на весь мир', items: () => R.builds.filter(b => b && b.wonder) },
-  { id: 'techs', title: 'Технологии', kind: 'tech', note: 'Что открывает каждая', items: () => R.techs.filter(Boolean) },
-  { id: 'govs', title: 'Правительства', kind: 'gov', note: 'Как устроена власть', items: () => R.govs.filter(Boolean) },
-  { id: 'terrain', title: 'Местность', kind: 'terrain', note: 'Что даёт каждая клетка', items: () => R.ter.filter(t => t && t.rule !== 'Inaccessible') }
+  { id: 'units', title: L('Юниты'), kind: 'unit', note: L('Что умеют и сколько стоят'), items: () => R.units.filter(u => u && !/^(Leader|Barbarian Leader)$/.test(u.rule)) },
+  { id: 'buildings', title: L('Здания'), kind: 'building', note: L('Что строить в городах'), items: () => R.builds.filter(b => b && !b.wonder) },
+  { id: 'wonders', title: L('Чудеса света'), kind: 'building', note: L('Строятся один раз на весь мир'), items: () => R.builds.filter(b => b && b.wonder) },
+  { id: 'techs', title: L('Технологии'), kind: 'tech', note: L('Что открывает каждая'), items: () => R.techs.filter(Boolean) },
+  { id: 'govs', title: L('Правительства'), kind: 'gov', note: L('Как устроена власть'), items: () => R.govs.filter(Boolean) },
+  { id: 'terrain', title: L('Местность'), kind: 'terrain', note: L('Что даёт каждая клетка'), items: () => R.ter.filter(t => t && t.rule !== 'Inaccessible') }
 ];
 S.help = new Map(); S.helpAsked = new Set(); S.helpOpen = new Set();
 ui.pedia = { cat: null, id: null }; ui.pediaNav = []; ui.pediaDirect = false;
 const pediaCat = id => PEDIA.find(c => c.id === id);
 const pediaItem = (cat, id) => { const c = pediaCat(cat); return c && c.items().find(x => x.id === +id); };
-const pediaBar = (title, sub) => `<div class="bar"><button class="icon" aria-label="Назад" data-act="pediaBack">‹</button><div class="t"><h1>${esc(title)}</h1>${sub ? `<div class="sub">${esc(sub)}</div>` : ''}</div></div>`;
+const pediaBar = (title, sub) => `<div class="bar"><button class="icon" aria-label="${L('Назад')}" data-act="pediaBack">‹</button><div class="t"><h1>${esc(title)}</h1>${sub ? `<div class="sub">${esc(sub)}</div>` : ''}</div></div>`;
 const pediaRow = (cat, x, sub, icon) => `<button class="item" data-act="pediaGo" data-arg="${cat}:${x.id}">${icon || ''}<span class="t"><b>${esc(x.name)}</b>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</span><span class="v">›</span></button>`;
 function pediaSub(cat, x) {
-  if (cat === 'units') return [x.att || x.def ? `Атака ${x.att} · Защита ${x.def}` : '', `Ход ${x.moves}`, `${x.cost} щитов`].filter(Boolean).join(' · ');
-  if (cat === 'buildings' || cat === 'wonders') return `${x.cost} щитов${x.upkeep ? ` · содержание ${x.upkeep}` : ''}`;
-  if (cat === 'techs') return x.req.length ? 'Нужно: ' + x.req.map(i => R.techs[i] ? R.techs[i].name : '').filter(Boolean).join(', ') : 'Начальная технология';
-  if (cat === 'terrain') return x.ocean ? `Еда ${x.y[0]} · Щиты ${x.y[1]} · Торговля ${x.y[2]}` : `Еда ${x.y[0]} · Щиты ${x.y[1]} · Торговля ${x.y[2]} · ход ${x.cost}`;
+  if (cat === 'units') return [x.att || x.def ? L`Атака ${x.att} · Защита ${x.def}` : '', L`Ход ${x.moves}`, L`${x.cost} щитов`].filter(Boolean).join(' · ');
+  if (cat === 'buildings' || cat === 'wonders') return L`${x.cost} щитов` + (x.upkeep ? ' · ' + L`содержание ${x.upkeep}` : '');
+  if (cat === 'techs') return x.req.length ? L`Нужно: ${x.req.map(i => R.techs[i] ? R.techs[i].name : '').filter(Boolean).join(', ')}` : L('Начальная технология');
+  if (cat === 'terrain') return x.ocean ? L`Еда ${x.y[0]} · Щиты ${x.y[1]} · Торговля ${x.y[2]}` : L`Еда ${x.y[0]} · Щиты ${x.y[1]} · Торговля ${x.y[2]} · ход ${x.cost}`;
   return '';
 }
 // The generated help is a long list of bullets; the ruleset's own prose, which says what the entry is for, comes first
 function pediaText(key, text) {
   const sty = 'margin:6px 0 0;font-size:14px;line-height:1.5;user-select:text;-webkit-user-select:text';
-  if (text === undefined) return `<p style="${sty}">Загружаем…</p>`;
-  if (!text) return `<p style="${sty}">У этой записи нет описания.</p>`;
+  if (text === undefined) return `<p style="${sty}">${L('Загружаем…')}</p>`;
+  if (!text) return `<p style="${sty}">${L('У этой записи нет описания.')}</p>`;
   const bullets = [], prose = [];
   text.split('\n').forEach(l => {
     if (/^\s*[•*]/.test(l)) bullets.push(l.replace(/^\s*[•*]\s*/, ''));
@@ -842,54 +855,54 @@ function pediaText(key, text) {
   const lead = prose.join('\n').trim(), open = S.helpOpen.has(key), shown = open ? bullets : bullets.slice(0, 6);
   return `${lead ? `<p style="${sty};white-space:pre-line">${esc(lead)}</p>` : ''}
     ${shown.length ? `<ul style="${sty};padding-left:20px">${shown.map(b => `<li style="margin-bottom:4px">${esc(b)}</li>`).join('')}</ul>` : ''}
-    ${bullets.length > 6 ? `<button class="btn wide" style="margin-top:8px" data-act="pediaMore" data-arg="${key}">${open ? 'Свернуть' : `Показать всё (${bullets.length})`}</button>` : ''}`;
+    ${bullets.length > 6 ? `<button class="btn wide" style="margin-top:8px" data-act="pediaMore" data-arg="${key}">${open ? L('Свернуть') : L`Показать всё (${bullets.length})`}</button>` : ''}`;
 }
 ACT.pediaMore = a => { if (S.helpOpen.has(a)) S.helpOpen.delete(a); else S.helpOpen.add(a); render(); };
 function pediaDetail() {
   const { cat, id } = ui.pedia, c = pediaCat(cat), it = pediaItem(cat, id);
-  if (!it) return `${pediaBar(c.title)}<div class="scroll"><div class="box"><b>Такой записи нет.</b></div></div>`;
+  if (!it) return `${pediaBar(c.title)}<div class="scroll"><div class="box"><b>${L('Такой записи нет.')}</b></div></div>`;
   const stat = (name, val, color) => `<div><span class="label">${name}</span><b class="num"${color ? ` style="color:${color}"` : ''}>${val}</b></div>`;
   const link = (to, i, sub) => { const x = pediaItem(to, i); return x ? pediaRow(to, x, sub) : ''; };
   let head = '', stats = [], rel = '';
   if (cat === 'units') {
     head = `<div style="display:flex;align-items:center;gap:12px">${unitIcon(it.rule)}<div><b style="font-size:20px">${esc(it.name)}</b><div class="sub">${PCLS[it.cls] || ''}</div></div></div>`;
-    if (it.att || it.def) stats.push(stat('Атака', it.att, 'var(--red)'), stat('Защита', it.def, 'var(--blue)'));
-    stats.push(stat('Ход', it.moves), stat('Здоровье', it.hp), stat('Огонь', it.fp), stat('Цена', it.cost + ' щ.', 'var(--gold)'));
-    if (it.pop) stats.push(stat('Жителей', '−' + it.pop, 'var(--green)'));
-    if (it.tech.length) rel = `<div class="label">Нужна технология</div>${link('techs', it.tech[0])}`;
+    if (it.att || it.def) stats.push(stat(L('Атака'), it.att, 'var(--red)'), stat(L('Защита'), it.def, 'var(--blue)'));
+    stats.push(stat(L('Ход'), it.moves), stat(L('Здоровье'), it.hp), stat(L('Огонь'), it.fp), stat(L('Цена'), L`${it.cost} щ.`, 'var(--gold)'));
+    if (it.pop) stats.push(stat(L('Жителей'), '−' + it.pop, 'var(--green)'));
+    if (it.tech.length) rel = `<div class="label">${L('Нужна технология')}</div>${link('techs', it.tech[0])}`;
   } else if (cat === 'buildings' || cat === 'wonders') {
     head = `<b style="font-size:20px">${esc(it.name)}</b>`;
-    stats.push(stat('Цена', it.cost + ' щ.', 'var(--gold)'));
-    if (cat === 'buildings') stats.push(stat('Содержание', it.upkeep ? it.upkeep + ' зол.' : 'нет'));
-    if (it.tech.length) rel = `<div class="label">Нужна технология</div>${link('techs', it.tech[0])}`;
+    stats.push(stat(L('Цена'), L`${it.cost} щ.`, 'var(--gold)'));
+    if (cat === 'buildings') stats.push(stat(L('Содержание'), it.upkeep ? L`${it.upkeep} зол.` : L('нет')));
+    if (it.tech.length) rel = `<div class="label">${L('Нужна технология')}</div>${link('techs', it.tech[0])}`;
   } else if (cat === 'techs') {
     head = `<b style="font-size:20px">${esc(it.name)}</b>`;
     const req = it.req.map(i => link('techs', i)).join('');
     const gives = [];
-    R.units.forEach(u => { if (u && u.tech[0] === it.id && !/^(Leader|Barbarian Leader)$/.test(u.rule)) gives.push(link('units', u.id, 'Юнит')); });
-    R.builds.forEach(b => { if (b && b.tech[0] === it.id) gives.push(link(b.wonder ? 'wonders' : 'buildings', b.id, b.wonder ? 'Чудо света' : 'Здание')); });
-    R.techs.forEach(t => { if (t && t.req.includes(it.id)) gives.push(link('techs', t.id, 'Следующая технология')); });
-    if (G && G.techs && G.techs.includes(R.techs[it.id].rule)) head += `<div class="sub" style="color:var(--green)">Уже изучена</div>`;
-    rel = `${req ? `<div class="label">Требует</div>${req}` : ''}${gives.length ? `<div class="label" style="margin-top:8px">Открывает</div>${gives.join('')}` : ''}`;
+    R.units.forEach(u => { if (u && u.tech[0] === it.id && !/^(Leader|Barbarian Leader)$/.test(u.rule)) gives.push(link('units', u.id, L('Юнит'))); });
+    R.builds.forEach(b => { if (b && b.tech[0] === it.id) gives.push(link(b.wonder ? 'wonders' : 'buildings', b.id, b.wonder ? L('Чудо света') : L('Здание'))); });
+    R.techs.forEach(t => { if (t && t.req.includes(it.id)) gives.push(link('techs', t.id, L('Следующая технология'))); });
+    if (G && G.techs && G.techs.includes(R.techs[it.id].rule)) head += `<div class="sub" style="color:var(--green)">${L('Уже изучена')}</div>`;
+    rel = `${req ? `<div class="label">${L('Требует')}</div>${req}` : ''}${gives.length ? `<div class="label" style="margin-top:8px">${L('Открывает')}</div>${gives.join('')}` : ''}`;
   } else if (cat === 'govs') {
-    head = `<b style="font-size:20px">${esc(it.name)}</b>${G && G.gov === it.id ? `<div class="sub" style="color:var(--green)">Сейчас у вас это правительство</div>` : ''}`;
+    head = `<b style="font-size:20px">${esc(it.name)}</b>${G && G.gov === it.id ? `<div class="sub" style="color:var(--green)">${L('Сейчас у вас это правительство')}</div>` : ''}`;
   } else if (cat === 'terrain') {
     head = `<b style="font-size:20px">${esc(it.name)}</b>`;
-    stats.push(stat('Еда', it.y[0], 'var(--green)'), stat('Щиты', it.y[1], 'var(--blue)'), stat('Торговля', it.y[2], 'var(--gold)'));
-    if (!it.ocean) stats.push(stat('Стоимость хода', it.cost));
+    stats.push(stat(L('Еда'), it.y[0], 'var(--green)'), stat(L('Щиты'), it.y[1], 'var(--blue)'), stat(L('Торговля'), it.y[2], 'var(--gold)'));
+    if (!it.ocean) stats.push(stat(L('Стоимость хода'), it.cost));
   }
   const key = `${c.kind}:${it.id}`, text = S.help.get(key);
   if (text === undefined && !S.helpAsked.has(key)) { S.helpAsked.add(key); send('help', c.kind, it.id); }
   return `${pediaBar(c.title)}<div class="scroll">
     <div class="box">${head}</div>
     ${stats.length ? `<div class="yields" style="touch-action:auto">${stats.join('')}</div>` : ''}
-    <div class="box"><div class="label">Описание</div>${pediaText(key, text)}</div>
+    <div class="box"><div class="label">${L('Описание')}</div>${pediaText(key, text)}</div>
     ${rel}</div>`;
 }
 SCREENS.pedia = () => {
   const { cat, id } = ui.pedia;
-  if (!R.ready) return `${pediaBar('Цивилопедия')}<div class="scroll"><div class="box"><b>Правила ещё загружаются</b><div class="sub">Подождите несколько секунд и откройте раздел снова.</div></div></div>`;
-  if (!cat) return `${pediaBar('Цивилопедия', 'Всё об этой игре')}<div class="scroll">${PEDIA.map(c => `<button class="item" data-act="pediaGo" data-arg="${c.id}:"><span class="t"><b>${c.title}</b><span class="sub">${c.note} · ${c.items().length}</span></span><span class="v">›</span></button>`).join('')}</div>`;
+  if (!R.ready) return `${pediaBar(L('Цивилопедия'))}<div class="scroll"><div class="box"><b>${L('Правила ещё загружаются')}</b><div class="sub">${L('Подождите несколько секунд и откройте раздел снова.')}</div></div></div>`;
+  if (!cat) return `${pediaBar(L('Цивилопедия'), L('Всё об этой игре'))}<div class="scroll">${PEDIA.map(c => `<button class="item" data-act="pediaGo" data-arg="${c.id}:"><span class="t"><b>${c.title}</b><span class="sub">${c.note} · ${c.items().length}</span></span><span class="v">›</span></button>`).join('')}</div>`;
   if (id === null || id === undefined || Number.isNaN(id)) {
     const c = pediaCat(cat);
     return `${pediaBar(c.title)}<div class="scroll">${c.items().map(x => pediaRow(cat, x, pediaSub(cat, x), cat === 'units' ? unitIcon(x.rule) : '')).join('')}</div>`;
@@ -918,7 +931,7 @@ ACT.pediaBack = () => {
   back();
 };
 // Rank from the ruleset with its combat bonus, for example "ветеран, сила +50%"; the lowest rank is not shown
-vetName = u => { const v = R.vets && R.vets[u.vet]; return u.vet && v ? `${v.name[0].toUpperCase()}${v.name.slice(1)}, сила +${v.power - 100}%` : ''; };
+vetName = u => { const v = R.vets && R.vets[u.vet]; return u.vet && v ? L`${v.name[0].toUpperCase()}${v.name.slice(1)}, сила +${v.power - 100}%` : ''; };
 ACT.pediaUnit = () => { const u = selected(); if (u && UNITS[u.type]) ACT.pediaOpen(`units:${UNITS[u.type].id}`); };
 HANDLERS.help = m => {
   S.help.set(`${m.kind}:${m.id}`, m.text || '');

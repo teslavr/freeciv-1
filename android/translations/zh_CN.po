@@ -1,0 +1,2831 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Abkhaz"
+msgstr "阿布哈兹人"
+
+msgid "?plural:Abkhazians"
+msgstr "阿布哈兹人"
+
+msgid "Abyssinian"
+msgstr "阿比西尼亚人"
+
+msgid "?plural:Abyssinians"
+msgstr "阿比西尼亚人"
+
+msgid "Acadian"
+msgstr "阿卡迪亚人"
+
+msgid "?plural:Acadians"
+msgstr "阿卡迪亚人"
+
+msgid "Acehnese"
+msgstr "亚齐人"
+
+msgid "?plural:Acehnese"
+msgstr "亚齐人"
+
+msgid "Acrean"
+msgstr "阿克里人"
+
+msgid "?plural:Acreans"
+msgstr "阿克里人"
+
+msgid "?plural:Africans"
+msgstr "非洲人"
+
+msgid "Ainu"
+msgstr "阿伊努人"
+
+msgid "?plural:Ainu"
+msgstr "阿伊努人"
+
+msgid "Akwe"
+msgstr "阿奎人"
+
+msgid "?plural:Akwe"
+msgstr "阿奎人"
+
+msgid "Andalusi"
+msgstr "安达卢斯人"
+
+msgid "?plural:Andalusis"
+msgstr "安达卢斯人"
+
+msgid "Ålander"
+msgstr "奥兰人"
+
+msgid "?plural:Ålanders"
+msgstr "奥兰人"
+
+msgid "Alaska"
+msgstr "阿拉斯加人"
+
+msgid "?plural:Alaskans"
+msgstr "阿拉斯加人"
+
+msgid "Albanian"
+msgstr "阿尔巴尼亚人"
+
+msgid "?plural:Albanians"
+msgstr "阿尔巴尼亚人"
+
+msgid "Aleut"
+msgstr "阿留申人"
+
+msgid "?plural:Aleuts"
+msgstr "阿留申人"
+
+msgid "Alsatian"
+msgstr "阿尔萨斯人"
+
+msgid "?plural:Alsatians"
+msgstr "阿尔萨斯人"
+
+msgid "Amazigh"
+msgstr "柏柏尔人"
+
+msgid "?plural:Imazighen"
+msgstr "柏柏尔人"
+
+msgid "Amazonian"
+msgstr "亚马逊人"
+
+msgid "?plural:Amazons"
+msgstr "亚马逊人"
+
+msgid "Andorran"
+msgstr "安道尔人"
+
+msgid "?plural:Andorrans"
+msgstr "安道尔人"
+
+msgid "Angolan"
+msgstr "安哥拉人"
+
+msgid "?plural:Angolans"
+msgstr "安哥拉人"
+
+msgid "Anhaltian"
+msgstr "安哈尔特人"
+
+msgid "?plural:Anhaltians"
+msgstr "安哈尔特人"
+
+msgid "Animal Kingdom"
+msgstr "动物王国"
+
+msgid "?plural:Animals"
+msgstr "动物"
+
+msgid "Anishinaabe"
+msgstr "阿尼什纳比人"
+
+msgid "?plural:Anishinaabeg"
+msgstr "阿尼什纳比人"
+
+msgid "Antiguan and Barbudan"
+msgstr "安提瓜和巴布达人"
+
+msgid "?plural:Antiguans and Barbudans"
+msgstr "安提瓜和巴布达人"
+
+msgid "Antillean"
+msgstr "安的列斯人"
+
+msgid "?plural:Antilleans"
+msgstr "安的列斯人"
+
+msgid "Apache"
+msgstr "阿帕奇人"
+
+msgid "?plural:Apaches"
+msgstr "阿帕奇人"
+
+msgid "Aragonese"
+msgstr "阿拉贡人"
+
+msgid "?plural:Aragonese"
+msgstr "阿拉贡人"
+
+msgid "Ashanti"
+msgstr "阿散蒂人"
+
+msgid "?plural:Ashantis"
+msgstr "阿散蒂人"
+
+msgid "Assamese"
+msgstr "阿萨姆人"
+
+msgid "?plural:Assamese"
+msgstr "阿萨姆人"
+
+msgid "Asturian"
+msgstr "阿斯图里亚斯人"
+
+msgid "?plural:Asturians"
+msgstr "阿斯图里亚斯人"
+
+msgid "Atlantean"
+msgstr "亚特兰蒂斯人"
+
+msgid "?plural:Atlantean"
+msgstr "亚特兰蒂斯人"
+
+msgid "Avar"
+msgstr "阿瓦尔人"
+
+msgid "?plural:Avars"
+msgstr "阿瓦尔人"
+
+msgid "Aymara"
+msgstr "艾马拉人"
+
+msgid "?plural:Aymaras"
+msgstr "艾马拉人"
+
+msgid "Azeri"
+msgstr "阿塞拜疆人"
+
+msgid "?plural:Azeris"
+msgstr "阿塞拜疆人"
+
+msgid "Badian"
+msgstr "巴登人"
+
+msgid "?plural:Badians"
+msgstr "巴登人"
+
+msgid "Bahamian"
+msgstr "巴哈马人"
+
+msgid "?plural:Bahamians"
+msgstr "巴哈马人"
+
+msgid "Bahraini"
+msgstr "巴林人"
+
+msgid "?plural:Bahrainis"
+msgstr "巴林人"
+
+msgid "Bangladeshi"
+msgstr "孟加拉国人"
+
+msgid "?plural:Bangladeshis"
+msgstr "孟加拉国人"
+
+msgid "Barbadian"
+msgstr "巴巴多斯人"
+
+msgid "?plural:Barbadians"
+msgstr "巴巴多斯人"
+
+msgid "Bashkir"
+msgstr "巴什基尔人"
+
+msgid "?plural:Bashkirs"
+msgstr "巴什基尔人"
+
+msgid "Basque"
+msgstr "巴斯克人"
+
+msgid "?plural:Basques"
+msgstr "巴斯克人"
+
+msgid "Belarusian"
+msgstr "白俄罗斯人"
+
+msgid "?plural:Belarusians"
+msgstr "白俄罗斯人"
+
+msgid "Belgic"
+msgstr "比尔及人"
+
+msgid "?plural:Belgae"
+msgstr "比尔及人"
+
+msgid "Belizean"
+msgstr "伯利兹人"
+
+msgid "?plural:Belizeans"
+msgstr "伯利兹人"
+
+msgid "Benin"
+msgstr "贝宁王国人"
+
+msgid "?plural:Benin"
+msgstr "贝宁王国人"
+
+msgid "Beninese"
+msgstr "贝宁人"
+
+msgid "?plural:Beninese"
+msgstr "贝宁人"
+
+msgid "Bhutanese"
+msgstr "不丹人"
+
+msgid "?plural:Bhutanese"
+msgstr "不丹人"
+
+msgid "Biafran"
+msgstr "比夫拉人"
+
+msgid "?plural:Biafrans"
+msgstr "比夫拉人"
+
+msgid "Bissau-Guinean"
+msgstr "几内亚比绍人"
+
+msgid "?plural:Bissau-Guineans"
+msgstr "几内亚比绍人"
+
+msgid "Boian"
+msgstr "波伊人"
+
+msgid "?plural:Boii"
+msgstr "波伊人"
+
+msgid "Bolivian"
+msgstr "玻利维亚人"
+
+msgid "?plural:Bolivians"
+msgstr "玻利维亚人"
+
+msgid "Bosnian-Herzegovinian"
+msgstr "波黑人"
+
+msgid "Bosporan"
+msgstr "博斯普鲁斯人"
+
+msgid "?plural:Bosporans"
+msgstr "博斯普鲁斯人"
+
+msgid "Botswanan"
+msgstr "博茨瓦纳人"
+
+msgid "?plural:Botswanans"
+msgstr "博茨瓦纳人"
+
+msgid "Brandenburgian"
+msgstr "勃兰登堡人"
+
+msgid "?plural:Brandenburgians"
+msgstr "勃兰登堡人"
+
+msgid "Breton"
+msgstr "布列塔尼人"
+
+msgid "?plural:Bretons"
+msgstr "布列塔尼人"
+
+msgid "?plural:British"
+msgstr "不列颠人"
+
+msgid "Briton"
+msgstr "不列颠人"
+
+msgid "Bruneian"
+msgstr "文莱人"
+
+msgid "?plural:Bruneians"
+msgstr "文莱人"
+
+msgid "Burgundian"
+msgstr "勃艮第人"
+
+msgid "?plural:Burgundians"
+msgstr "勃艮第人"
+
+msgid "Burgundic"
+msgstr "勃艮第部族人"
+
+msgid "?plural:Burgunds"
+msgstr "勃艮第部族人"
+
+msgid "Burkinabé"
+msgstr "布基纳法索人"
+
+msgid "?plural:Burkinabés"
+msgstr "布基纳法索人"
+
+msgid "Burundian"
+msgstr "布隆迪人"
+
+msgid "?plural:Burundians"
+msgstr "布隆迪人"
+
+msgid "Buryat"
+msgstr "布里亚特人"
+
+msgid "?plural:Buryats"
+msgstr "布里亚特人"
+
+msgid "Californian"
+msgstr "加利福尼亚人"
+
+msgid "?plural:Californians"
+msgstr "加利福尼亚人"
+
+msgid "Cambodian"
+msgstr "柬埔寨人"
+
+msgid "?plural:Cambodians"
+msgstr "柬埔寨人"
+
+msgid "Cameroonian"
+msgstr "喀麦隆人"
+
+msgid "?plural:Cameroonians"
+msgstr "喀麦隆人"
+
+msgid "Cañari"
+msgstr "卡尼亚里人"
+
+msgid "?plural:Cañaris"
+msgstr "卡尼亚里人"
+
+msgid "Cantonese"
+msgstr "广东人"
+
+msgid "?plural:Cantonese"
+msgstr "广东人"
+
+msgid "Cape Verdean"
+msgstr "佛得角人"
+
+msgid "?plural:Cape Verdean"
+msgstr "佛得角人"
+
+msgid "Carantanian"
+msgstr "卡兰塔尼亚人"
+
+msgid "?plural:Carantanians"
+msgstr "卡兰塔尼亚人"
+
+msgid "Castilian"
+msgstr "卡斯蒂利亚人"
+
+msgid "?plural:Castilians"
+msgstr "卡斯蒂利亚人"
+
+msgid "Celtiberian"
+msgstr "凯尔特伊比利亚人"
+
+msgid "?plural:Celtiberians"
+msgstr "凯尔特伊比利亚人"
+
+msgid "Celtic"
+msgstr "凯尔特人"
+
+msgid "?plural:Celts"
+msgstr "凯尔特人"
+
+msgid "Central African"
+msgstr "中非人"
+
+msgid "?plural:Central Africans"
+msgstr "中非人"
+
+msgid "Central American"
+msgstr "中美洲人"
+
+msgid "?plural:Central Americans"
+msgstr "中美洲人"
+
+msgid "Central Lithuanian"
+msgstr "中立陶宛人"
+
+msgid "?plural:Central Lithuanians"
+msgstr "中立陶宛人"
+
+msgid "Chadian"
+msgstr "乍得人"
+
+msgid "?plural:Chadians"
+msgstr "乍得人"
+
+msgid "Cham"
+msgstr "占族人"
+
+msgid "?plural:Chams"
+msgstr "占族人"
+
+msgid "Chananean"
+msgstr "迦南人"
+
+msgid "?plural:Chananeans"
+msgstr "迦南人"
+
+msgid "Chechen"
+msgstr "车臣人"
+
+msgid "?plural:Chechens"
+msgstr "车臣人"
+
+msgid "Cherokee"
+msgstr "切罗基人"
+
+msgid "?plural:Cherokees"
+msgstr "切罗基人"
+
+msgid "Chiapanec"
+msgstr "恰帕内克人"
+
+msgid "?plural:Chiapanecs"
+msgstr "恰帕内克人"
+
+msgid "Chickasaw"
+msgstr "奇克索人"
+
+msgid "?plural:Chickasaws"
+msgstr "奇克索人"
+
+msgid "Chimu"
+msgstr "奇穆人"
+
+msgid "?plural:Chimu"
+msgstr "奇穆人"
+
+msgid "Chinook"
+msgstr "奇努克人"
+
+msgid "?plural:Chinooks"
+msgstr "奇努克人"
+
+msgid "Choctaw"
+msgstr "乔克托人"
+
+msgid "?plural:Choctaws"
+msgstr "乔克托人"
+
+msgid "Chola"
+msgstr "朱罗人"
+
+msgid "?plural:Cholas"
+msgstr "朱罗人"
+
+msgid "Chrobatian"
+msgstr "白克罗地亚人"
+
+msgid "?plural:Chrobatians"
+msgstr "白克罗地亚人"
+
+msgid "Chumash"
+msgstr "丘马什人"
+
+msgid "?plural:Chumash"
+msgstr "丘马什人"
+
+msgid "Chuvash"
+msgstr "楚瓦什人"
+
+msgid "?plural:Chuvashes"
+msgstr "楚瓦什人"
+
+msgid "Circassian"
+msgstr "切尔卡西亚人"
+
+msgid "?plural:Circassians"
+msgstr "切尔卡西亚人"
+
+msgid "Comanche"
+msgstr "科曼奇人"
+
+msgid "?plural:Comanches"
+msgstr "科曼奇人"
+
+msgid "Comorian"
+msgstr "科摩罗人"
+
+msgid "?plural:Comorians"
+msgstr "科摩罗人"
+
+msgid "Conch"
+msgstr "海螺共和国人"
+
+msgid "?plural:Conch"
+msgstr "海螺共和国人"
+
+msgid "Congolese"
+msgstr "刚果（金）人"
+
+msgid "?plural:Congolese"
+msgstr "刚果（金）人"
+
+msgid "Brazzaville-Congolese"
+msgstr "刚果（布）人"
+
+msgid "?plural:Brazzaville-Congolese"
+msgstr "刚果（布）人"
+
+msgid "Corsican"
+msgstr "科西嘉人"
+
+msgid "?plural:Corsicans"
+msgstr "科西嘉人"
+
+msgid "Cossack"
+msgstr "哥萨克人"
+
+msgid "?plural:Cossacks"
+msgstr "哥萨克人"
+
+msgid "Costa Rican"
+msgstr "哥斯达黎加人"
+
+msgid "?plural:Costa Ricans"
+msgstr "哥斯达黎加人"
+
+msgid "Cree"
+msgstr "克里人"
+
+msgid "?plural:Cree"
+msgstr "克里人"
+
+msgid "Cretan"
+msgstr "克里特人"
+
+msgid "?plural:Cretans"
+msgstr "克里特人"
+
+msgid "Crimean Tatar"
+msgstr "克里米亚鞑靼人"
+
+msgid "?plural:Crimean Tatars"
+msgstr "克里米亚鞑靼人"
+
+msgid "Crusader"
+msgstr "十字军"
+
+msgid "?plural:Crusaders"
+msgstr "十字军"
+
+msgid "Curonian"
+msgstr "库尔希人"
+
+msgid "?plural:Curonians"
+msgstr "库尔希人"
+
+msgid "Cuyavian"
+msgstr "库亚维人"
+
+msgid "?plural:Cuyavians"
+msgstr "库亚维人"
+
+msgid "Cypriot"
+msgstr "塞浦路斯人"
+
+msgid "?plural:Cypriots"
+msgstr "塞浦路斯人"
+
+msgid "Cyrenaican"
+msgstr "昔兰尼加人"
+
+msgid "?plural:Cyrenaicans"
+msgstr "昔兰尼加人"
+
+msgid "Czechoslovakian"
+msgstr "捷克斯洛伐克人"
+
+msgid "?plural:Czechoslovakians"
+msgstr "捷克斯洛伐克人"
+
+msgid "Dacian"
+msgstr "达契亚人"
+
+msgid "?plural:Dacians"
+msgstr "达契亚人"
+
+msgid "Dagestan"
+msgstr "达吉斯坦人"
+
+msgid "?plural:Dagestani"
+msgstr "达吉斯坦人"
+
+msgid "Dahomean"
+msgstr "达荷美人"
+
+msgid "?plural:Dahomeans"
+msgstr "达荷美人"
+
+msgid "Darfuri"
+msgstr "达尔富尔人"
+
+msgid "?plural:Darfuris"
+msgstr "达尔富尔人"
+
+msgid "Djiboutian"
+msgstr "吉布提人"
+
+msgid "?plural:Djiboutians"
+msgstr "吉布提人"
+
+msgid "Dominican"
+msgstr "多米尼克人"
+
+msgid "?plural:Dominicans"
+msgstr "多米尼克人"
+
+msgid "Dominicano"
+msgstr "多米尼加人"
+
+msgid "?plural:Dominicanos"
+msgstr "多米尼加人"
+
+msgid "Donetsk"
+msgstr "顿涅茨克人"
+
+msgid "?plural:Donchyani"
+msgstr "顿涅茨克人"
+
+msgid "Dryad"
+msgstr "树精"
+
+msgid "?plural:Dryads"
+msgstr "树精"
+
+msgid "East German"
+msgstr "东德人"
+
+msgid "?plural:East Germans"
+msgstr "东德人"
+
+msgid "East Timorese"
+msgstr "东帝汶人"
+
+msgid "?plural:East Timorese"
+msgstr "东帝汶人"
+
+msgid "Ecuadorian"
+msgstr "厄瓜多尔人"
+
+msgid "?plural:Ecuadorians"
+msgstr "厄瓜多尔人"
+
+msgid "Egyptian Arab"
+msgstr "埃及阿拉伯人"
+
+msgid "?plural:Egyptian Arabs"
+msgstr "埃及阿拉伯人"
+
+msgid "Elamite"
+msgstr "埃兰人"
+
+msgid "?plural:Elamites"
+msgstr "埃兰人"
+
+msgid "Emirati"
+msgstr "阿联酋人"
+
+msgid "?plural:Emiratis"
+msgstr "阿联酋人"
+
+msgid "Epirote"
+msgstr "伊庇鲁斯人"
+
+msgid "?plural:Epirotes"
+msgstr "伊庇鲁斯人"
+
+msgid "Equatoguinean"
+msgstr "赤道几内亚人"
+
+msgid "?plural:Equatoguineans"
+msgstr "赤道几内亚人"
+
+msgid "Eritrean"
+msgstr "厄立特里亚人"
+
+msgid "?plural:Eritreans"
+msgstr "厄立特里亚人"
+
+msgid "Esperant"
+msgstr "世界语人"
+
+msgid "?plural:Esperants"
+msgstr "世界语人"
+
+msgid "Etruscan"
+msgstr "伊特鲁里亚人"
+
+msgid "?plural:Etruscans"
+msgstr "伊特鲁里亚人"
+
+msgid "?plural:Europeans"
+msgstr "欧洲人"
+
+msgid "Evenki"
+msgstr "鄂温克人"
+
+msgid "?plural:Evenks"
+msgstr "鄂温克人"
+
+msgid "Faroese"
+msgstr "法罗人"
+
+msgid "?plural:Faroese"
+msgstr "法罗人"
+
+msgid "Fijian"
+msgstr "斐济人"
+
+msgid "?plural:Fijians"
+msgstr "斐济人"
+
+msgid "Flemish"
+msgstr "佛兰德人"
+
+msgid "?plural:Flemings"
+msgstr "佛兰德人"
+
+msgid "Florentine"
+msgstr "佛罗伦萨人"
+
+msgid "?plural:Florentines"
+msgstr "佛罗伦萨人"
+
+msgid "Floridian"
+msgstr "佛罗里达人"
+
+msgid "?plural:Floridians"
+msgstr "佛罗里达人"
+
+msgid "Formosan"
+msgstr "福尔摩沙人"
+
+msgid "?plural:Formosans"
+msgstr "福尔摩沙人"
+
+msgid "Franconian"
+msgstr "法兰克尼亚人"
+
+msgid "?plural:Franconians"
+msgstr "法兰克尼亚人"
+
+msgid "Frankish"
+msgstr "法兰克人"
+
+msgid "?plural:Franks"
+msgstr "法兰克人"
+
+msgid "Frisian"
+msgstr "弗里斯兰人"
+
+msgid "?plural:Frisians"
+msgstr "弗里斯兰人"
+
+msgid "Friulian"
+msgstr "弗留利人"
+
+msgid "?plural:Friulian"
+msgstr "弗留利人"
+
+msgid "Fulani"
+msgstr "富拉尼人"
+
+msgid "?plural:Fulani"
+msgstr "富拉尼人"
+
+msgid "Gabonese"
+msgstr "加蓬人"
+
+msgid "?plural:Gabonese"
+msgstr "加蓬人"
+
+msgid "Gaelic"
+msgstr "盖尔人"
+
+msgid "?plural:Gaels"
+msgstr "盖尔人"
+
+msgid "Gambian"
+msgstr "冈比亚人"
+
+msgid "?plural:Gambians"
+msgstr "冈比亚人"
+
+msgid "Genoese"
+msgstr "热那亚人"
+
+msgid "?plural:Genoese"
+msgstr "热那亚人"
+
+msgid "Georgian"
+msgstr "格鲁吉亚人"
+
+msgid "?plural:Georgians"
+msgstr "格鲁吉亚人"
+
+msgid "Gepid"
+msgstr "格皮德人"
+
+msgid "?plural:Gepids"
+msgstr "格皮德人"
+
+msgid "German Belgian"
+msgstr "德语比利时人"
+
+msgid "?plural:German Belgians"
+msgstr "德语比利时人"
+
+msgid "Germanic"
+msgstr "日耳曼人"
+
+msgid "?plural:Germanics"
+msgstr "日耳曼人"
+
+msgid "Ghana"
+msgstr "加纳王国人"
+
+msgid "?plural:Ghana"
+msgstr "加纳王国人"
+
+msgid "Ghanaian"
+msgstr "加纳人"
+
+msgid "?plural:Ghanaian"
+msgstr "加纳人"
+
+msgid "Ghaznavid"
+msgstr "伽色尼人"
+
+msgid "?plural:Ghaznavids"
+msgstr "伽色尼人"
+
+msgid "Göktürk"
+msgstr "突厥人"
+
+msgid "?plural:Göktürks"
+msgstr "突厥人"
+
+msgid "Golden Horde"
+msgstr "金帐汗国"
+
+msgid "?plural:Golden Horde"
+msgstr "金帐汗国"
+
+msgid "Gothic"
+msgstr "哥特人"
+
+msgid "?plural:Goths"
+msgstr "哥特人"
+
+msgid "Greater Polish"
+msgstr "大波兰人"
+
+msgid "?plural:Greater Poles"
+msgstr "大波兰人"
+
+msgid "Greenlander"
+msgstr "格陵兰人"
+
+msgid "?plural:Greenlanders"
+msgstr "格陵兰人"
+
+msgid "Grenadian"
+msgstr "格林纳达人"
+
+msgid "?plural:Grenadians"
+msgstr "格林纳达人"
+
+msgid "Guanche"
+msgstr "关切人"
+
+msgid "?plural:Guanches"
+msgstr "关切人"
+
+msgid "Guarani"
+msgstr "瓜拉尼人"
+
+msgid "?plural:Guarani"
+msgstr "瓜拉尼人"
+
+msgid "Guatemalan"
+msgstr "危地马拉人"
+
+msgid "?plural:Guatemalans"
+msgstr "危地马拉人"
+
+msgid "Guinean"
+msgstr "几内亚人"
+
+msgid "?plural:Guinean"
+msgstr "几内亚人"
+
+msgid "Gupta"
+msgstr "笈多人"
+
+msgid "?plural:Gupta"
+msgstr "笈多人"
+
+msgid "Guyanese"
+msgstr "圭亚那人"
+
+msgid "?plural:Guyanese"
+msgstr "圭亚那人"
+
+msgid "Hacker"
+msgstr "黑客"
+
+msgid "?plural:Hackers"
+msgstr "黑客"
+
+msgid "Haitian"
+msgstr "海地人"
+
+msgid "?plural:Haitians"
+msgstr "海地人"
+
+msgid "Han"
+msgstr "汉人"
+
+msgid "?plural:Han"
+msgstr "汉人"
+
+msgid "Hanoverian"
+msgstr "汉诺威人"
+
+msgid "?plural:Hanoverians"
+msgstr "汉诺威人"
+
+msgid "Hanseatic"
+msgstr "汉萨同盟"
+
+msgid "?plural:Hanseatic League"
+msgstr "汉萨同盟"
+
+msgid "Hasinay"
+msgstr "哈西奈人"
+
+msgid "?plural:Hasinay"
+msgstr "哈西奈人"
+
+msgid "Hawaiian"
+msgstr "夏威夷人"
+
+msgid "?plural:Hawaiians"
+msgstr "夏威夷人"
+
+msgid "Helvetian"
+msgstr "赫尔维蒂人"
+
+msgid "?plural:Helvetians"
+msgstr "赫尔维蒂人"
+
+msgid "Hephthalite"
+msgstr "嚈哒人"
+
+msgid "?plural:Hephthalites"
+msgstr "嚈哒人"
+
+msgid "Hessian"
+msgstr "黑森人"
+
+msgid "?plural:Hessians"
+msgstr "黑森人"
+
+msgid "Himyarite"
+msgstr "希木叶尔人"
+
+msgid "?plural:Himyar"
+msgstr "希木叶尔人"
+
+msgid "Hittite"
+msgstr "赫梯人"
+
+msgid "?plural:Hittites"
+msgstr "赫梯人"
+
+msgid "Holy Roman"
+msgstr "神圣罗马人"
+
+msgid "?plural:Holy Romans"
+msgstr "神圣罗马人"
+
+msgid "Papal"
+msgstr "教皇国"
+
+msgid "?plural:Papal States"
+msgstr "教皇国"
+
+msgid "Honduran"
+msgstr "洪都拉斯人"
+
+msgid "?plural:Hondurans"
+msgstr "洪都拉斯人"
+
+msgid "Hopi"
+msgstr "霍皮人"
+
+msgid "?plural:Hopis"
+msgstr "霍皮人"
+
+msgid "Hunnic"
+msgstr "匈人"
+
+msgid "?plural:Huns"
+msgstr "匈人"
+
+msgid "Iberian"
+msgstr "伊比利亚人"
+
+msgid "?plural:Iberians"
+msgstr "伊比利亚人"
+
+msgid "Illyrian"
+msgstr "伊利里亚人"
+
+msgid "?plural:Illyrians"
+msgstr "伊利里亚人"
+
+msgid "Indo-European"
+msgstr "印欧人"
+
+msgid "?plural:Indo-Europeans"
+msgstr "印欧人"
+
+msgid "Iranian"
+msgstr "伊朗人"
+
+msgid "?plural:Iranians"
+msgstr "伊朗人"
+
+msgid "Iroquois"
+msgstr "易洛魁人"
+
+msgid "?plural:Iroquois"
+msgstr "易洛魁人"
+
+msgid "Israelite"
+msgstr "以色列人"
+
+msgid "?plural:Israelites"
+msgstr "以色列人"
+
+msgid "Italian Greek"
+msgstr "意大利希腊人"
+
+msgid "?plural:Italian Greeks"
+msgstr "意大利希腊人"
+
+msgid "Ivoirian"
+msgstr "科特迪瓦人"
+
+msgid "?plural:Ivoirian"
+msgstr "科特迪瓦人"
+
+msgid "Jaffna"
+msgstr "贾夫纳人"
+
+msgid "?plural:Jaffnas"
+msgstr "贾夫纳人"
+
+msgid "Jamaican"
+msgstr "牙买加人"
+
+msgid "?plural:Jamaicans"
+msgstr "牙买加人"
+
+msgid "Jolof"
+msgstr "沃洛夫人"
+
+msgid "?plural:Jolof"
+msgstr "沃洛夫人"
+
+msgid "Jordanian"
+msgstr "约旦人"
+
+msgid "?plural:Jordanian"
+msgstr "约旦人"
+
+msgid "Kalmyk"
+msgstr "卡尔梅克人"
+
+msgid "?plural:Kalmyks"
+msgstr "卡尔梅克人"
+
+msgid "Kanem-Bornu"
+msgstr "加涅姆-博尔努人"
+
+msgid "?plural:Kanem-Bornu"
+msgstr "加涅姆-博尔努人"
+
+msgid "Karabakhi"
+msgstr "卡拉巴赫人"
+
+msgid "?plural:Karabakhis"
+msgstr "卡拉巴赫人"
+
+msgid "Karelian"
+msgstr "卡累利阿人"
+
+msgid "?plural:Karelians"
+msgstr "卡累利阿人"
+
+msgid "Karen"
+msgstr "克伦人"
+
+msgid "?plural:Karens"
+msgstr "克伦人"
+
+msgid "Kashmiri"
+msgstr "克什米尔人"
+
+msgid "?plural:Kashmiris"
+msgstr "克什米尔人"
+
+msgid "Kashubian"
+msgstr "卡舒比人"
+
+msgid "?plural:Kashubians"
+msgstr "卡舒比人"
+
+msgid "Katangan"
+msgstr "加丹加人"
+
+msgid "?plural:Katangans"
+msgstr "加丹加人"
+
+msgid "Kazakh"
+msgstr "哈萨克人"
+
+msgid "?plural:Kazakhs"
+msgstr "哈萨克人"
+
+msgid "Khazar"
+msgstr "可萨人"
+
+msgid "?plural:Khazars"
+msgstr "可萨人"
+
+msgid "Khmer"
+msgstr "高棉人"
+
+msgid "?plural:Khmers"
+msgstr "高棉人"
+
+msgid "Khoisan"
+msgstr "科伊桑人"
+
+msgid "?plural:Khoisan"
+msgstr "科伊桑人"
+
+msgid "Khwarezmian"
+msgstr "花剌子模人"
+
+msgid "?plural:Khwarezmians"
+msgstr "花剌子模人"
+
+msgid "Kiribati"
+msgstr "基里巴斯人"
+
+msgid "?plural:I-Kiribati"
+msgstr "基里巴斯人"
+
+msgid "Kittitian and Nevisian"
+msgstr "圣基茨和尼维斯人"
+
+msgid "?plural:Kittitians and Nevisians"
+msgstr "圣基茨和尼维斯人"
+
+msgid "Komi"
+msgstr "科米人"
+
+msgid "?plural:Komi"
+msgstr "科米人"
+
+msgid "Kongo"
+msgstr "刚果王国人"
+
+msgid "?plural:Kongo"
+msgstr "刚果王国人"
+
+msgid "Kosovar"
+msgstr "科索沃人"
+
+msgid "?plural:Kosovars"
+msgstr "科索沃人"
+
+msgid "Kuna"
+msgstr "库纳人"
+
+msgid "?plural:Kunas"
+msgstr "库纳人"
+
+msgid "Kurdish"
+msgstr "库尔德人"
+
+msgid "?plural:Kurds"
+msgstr "库尔德人"
+
+msgid "Kushan"
+msgstr "贵霜人"
+
+msgid "?plural:Kushans"
+msgstr "贵霜人"
+
+msgid "Kuwaiti"
+msgstr "科威特人"
+
+msgid "?plural:Kuwaitis"
+msgstr "科威特人"
+
+msgid "Kyrgyz"
+msgstr "吉尔吉斯人"
+
+msgid "?plural:Kyrgyzs"
+msgstr "吉尔吉斯人"
+
+msgid "Langobardic"
+msgstr "伦巴第人"
+
+msgid "?plural:Langobards"
+msgstr "伦巴第人"
+
+msgid "Lankese"
+msgstr "兰卡人"
+
+msgid "?plural:Lankese"
+msgstr "兰卡人"
+
+msgid "Laotian"
+msgstr "老挝人"
+
+msgid "?plural:Laotians"
+msgstr "老挝人"
+
+msgid "Latin"
+msgstr "拉丁人"
+
+msgid "?plural:Latins"
+msgstr "拉丁人"
+
+msgid "Lebanese"
+msgstr "黎巴嫩人"
+
+msgid "?plural:Lebanese"
+msgstr "黎巴嫩人"
+
+msgid "Lendian"
+msgstr "伦迪安人"
+
+msgid "?plural:Lendians"
+msgstr "伦迪安人"
+
+msgid "Leonese"
+msgstr "莱昂人"
+
+msgid "?plural:Leonese"
+msgstr "莱昂人"
+
+msgid "Lesothoan"
+msgstr "莱索托人"
+
+msgid "?plural:Lesothoans"
+msgstr "莱索托人"
+
+msgid "Liberian"
+msgstr "利比里亚人"
+
+msgid "?plural:Liberians"
+msgstr "利比里亚人"
+
+msgid "Liburnian"
+msgstr "利布尔尼亚人"
+
+msgid "?plural:Liburnians"
+msgstr "利布尔尼亚人"
+
+msgid "Liechtensteiner"
+msgstr "列支敦士登人"
+
+msgid "?plural:Liechtensteiners"
+msgstr "列支敦士登人"
+
+msgid "Liegean"
+msgstr "列日人"
+
+msgid "?plural:Liegeans"
+msgstr "列日人"
+
+msgid "Ligurian"
+msgstr "利古里亚人"
+
+msgid "?plural:Ligurians"
+msgstr "利古里亚人"
+
+msgid "Lipka Tatar"
+msgstr "利普卡鞑靼人"
+
+msgid "?plural:Lipka Tatars"
+msgstr "利普卡鞑靼人"
+
+msgid "Lippian"
+msgstr "利珀人"
+
+msgid "?plural:Lippians"
+msgstr "利珀人"
+
+msgid "Lojbanistani"
+msgstr "逻辑语人"
+
+msgid "?plural:Lojbanistanis"
+msgstr "逻辑语人"
+
+msgid "Lorrain"
+msgstr "洛林人"
+
+msgid "?plural:Lorrains"
+msgstr "洛林人"
+
+msgid "Louisianian"
+msgstr "路易斯安那人"
+
+msgid "?plural:Louisianians"
+msgstr "路易斯安那人"
+
+msgid "Luhansk"
+msgstr "卢甘斯克人"
+
+msgid "?plural:Luhansk"
+msgstr "卢甘斯克人"
+
+msgid "Luwian"
+msgstr "卢维人"
+
+msgid "?plural:Luwians"
+msgstr "卢维人"
+
+msgid "Luxembourgish"
+msgstr "卢森堡人"
+
+msgid "?plural:Luxembourgians"
+msgstr "卢森堡人"
+
+msgid "Lycian"
+msgstr "吕基亚人"
+
+msgid "?plural:Lycians"
+msgstr "吕基亚人"
+
+msgid "Maasai"
+msgstr "马赛人"
+
+msgid "?plural:Maasais"
+msgstr "马赛人"
+
+msgid "Macedon"
+msgstr "马其顿古国人"
+
+msgid "?plural:Macedons"
+msgstr "马其顿古国人"
+
+msgid "Macedonian"
+msgstr "北马其顿人"
+
+msgid "?plural:Macedonians"
+msgstr "北马其顿人"
+
+msgid "Majapahit"
+msgstr "满者伯夷人"
+
+msgid "?plural:Majapahit"
+msgstr "满者伯夷人"
+
+msgid "Malawian"
+msgstr "马拉维人"
+
+msgid "?plural:Malawians"
+msgstr "马拉维人"
+
+msgid "Maldivian"
+msgstr "马尔代夫人"
+
+msgid "?plural:Maldivians"
+msgstr "马尔代夫人"
+
+msgid "Mali"
+msgstr "马里帝国人"
+
+msgid "?plural:Malis"
+msgstr "马里帝国人"
+
+msgid "Malian"
+msgstr "马里人"
+
+msgid "?plural:Malians"
+msgstr "马里人"
+
+msgid "Maltese"
+msgstr "马耳他人"
+
+msgid "?plural:Maltese"
+msgstr "马耳他人"
+
+msgid "Mamluk"
+msgstr "马穆鲁克人"
+
+msgid "?plural:Mamluks"
+msgstr "马穆鲁克人"
+
+msgid "Manx"
+msgstr "马恩岛人"
+
+msgid "?plural:Manx"
+msgstr "马恩岛人"
+
+msgid "Mapuche"
+msgstr "马普切人"
+
+msgid "?plural:Mapuche"
+msgstr "马普切人"
+
+msgid "Marathi"
+msgstr "马拉塔人"
+
+msgid "?plural:Marathis"
+msgstr "马拉塔人"
+
+msgid "Marshallese"
+msgstr "马绍尔人"
+
+msgid "?plural:Marshallese"
+msgstr "马绍尔人"
+
+msgid "Mauritanian"
+msgstr "毛里塔尼亚人"
+
+msgid "?plural:Mauritanians"
+msgstr "毛里塔尼亚人"
+
+msgid "Mauritian"
+msgstr "毛里求斯人"
+
+msgid "?plural:Mauritians"
+msgstr "毛里求斯人"
+
+msgid "Mazovian"
+msgstr "马佐夫舍人"
+
+msgid "?plural:Mazovians"
+msgstr "马佐夫舍人"
+
+msgid "Mecklenburgian"
+msgstr "梅克伦堡人"
+
+msgid "?plural:Mecklenburgians"
+msgstr "梅克伦堡人"
+
+msgid "Median"
+msgstr "米底人"
+
+msgid "?plural:Medians"
+msgstr "米底人"
+
+msgid "Messapian"
+msgstr "梅萨皮人"
+
+msgid "?plural:Messapians"
+msgstr "梅萨皮人"
+
+msgid "Métis"
+msgstr "梅蒂人"
+
+msgid "?plural:Métis"
+msgstr "梅蒂人"
+
+msgid "Miao"
+msgstr "苗人"
+
+msgid "?plural:Miao"
+msgstr "苗人"
+
+msgid "Micronesian"
+msgstr "密克罗尼西亚人"
+
+msgid "?plural:Micronesian"
+msgstr "密克罗尼西亚人"
+
+msgid "Mi'kmaq"
+msgstr "米克马克人"
+
+msgid "?plural:Mi'kmaq"
+msgstr "米克马克人"
+
+msgid "Milanese"
+msgstr "米兰人"
+
+msgid "?plural:Milanese"
+msgstr "米兰人"
+
+msgid "Minnesotan"
+msgstr "明尼苏达人"
+
+msgid "?plural:Minnesotans"
+msgstr "明尼苏达人"
+
+msgid "Miskito"
+msgstr "米斯基托人"
+
+msgid "?plural:Miskito"
+msgstr "米斯基托人"
+
+msgid "Mitanni"
+msgstr "米坦尼人"
+
+msgid "?plural:Mitanni"
+msgstr "米坦尼人"
+
+msgid "Mixtec"
+msgstr "米斯特克人"
+
+msgid "?plural:Mixtecs"
+msgstr "米斯特克人"
+
+msgid "Moldovan"
+msgstr "摩尔多瓦人"
+
+msgid "?plural:Moldovans"
+msgstr "摩尔多瓦人"
+
+msgid "Moluccan"
+msgstr "马鲁古人"
+
+msgid "?plural:Moluccans"
+msgstr "马鲁古人"
+
+msgid "Mon"
+msgstr "孟人"
+
+msgid "?plural:Mons"
+msgstr "孟人"
+
+msgid "Monegasque"
+msgstr "摩纳哥人"
+
+msgid "?plural:Monegasque"
+msgstr "摩纳哥人"
+
+msgid "Montenegrin"
+msgstr "黑山人"
+
+msgid "?plural:Montenegrins"
+msgstr "黑山人"
+
+msgid "Moravian"
+msgstr "摩拉维亚人"
+
+msgid "?plural:Moravians"
+msgstr "摩拉维亚人"
+
+msgid "Mordvin"
+msgstr "莫尔多瓦人"
+
+msgid "?plural:Mordvins"
+msgstr "莫尔多瓦人"
+
+msgid "Moroccan"
+msgstr "摩洛哥人"
+
+msgid "?plural:Moroccans"
+msgstr "摩洛哥人"
+
+msgid "Mozambican"
+msgstr "莫桑比克人"
+
+msgid "?plural:Mozambicans"
+msgstr "莫桑比克人"
+
+msgid "Mughal"
+msgstr "莫卧儿人"
+
+msgid "?plural:Mughals"
+msgstr "莫卧儿人"
+
+msgid "Muscovite"
+msgstr "莫斯科人"
+
+msgid "?plural:Muscovites"
+msgstr "莫斯科人"
+
+msgid "Muskogee"
+msgstr "马斯科吉人"
+
+msgid "?plural:Muskogee"
+msgstr "马斯科吉人"
+
+msgid "Mwiska"
+msgstr "穆伊斯卡人"
+
+msgid "?plural:Mwiska"
+msgstr "穆伊斯卡人"
+
+msgid "Namibian"
+msgstr "纳米比亚人"
+
+msgid "?plural:Namibians"
+msgstr "纳米比亚人"
+
+msgid "Nauruan"
+msgstr "瑙鲁人"
+
+msgid "?plural:Nauruans"
+msgstr "瑙鲁人"
+
+msgid "Navajo"
+msgstr "纳瓦霍人"
+
+msgid "?plural:Navajo"
+msgstr "纳瓦霍人"
+
+msgid "Neapolitan"
+msgstr "那不勒斯人"
+
+msgid "?plural:Neapolitans"
+msgstr "那不勒斯人"
+
+msgid "Nenets"
+msgstr "涅涅茨人"
+
+msgid "?plural:Nenets"
+msgstr "涅涅茨人"
+
+msgid "Nepali"
+msgstr "尼泊尔人"
+
+msgid "?plural:Nepalis"
+msgstr "尼泊尔人"
+
+msgid "Nestorian"
+msgstr "聂斯脱里派"
+
+msgid "?plural:Nestorians"
+msgstr "聂斯脱里派"
+
+msgid "Newfoundland"
+msgstr "纽芬兰人"
+
+msgid "?plural:Newfoundlanders"
+msgstr "纽芬兰人"
+
+msgid "Nicaraguan"
+msgstr "尼加拉瓜人"
+
+msgid "?plural:Nicaraguans"
+msgstr "尼加拉瓜人"
+
+msgid "Nigerien"
+msgstr "尼日尔人"
+
+msgid "?plural:Nigeriens"
+msgstr "尼日尔人"
+
+msgid "Nimíipuu"
+msgstr "内兹珀斯人"
+
+msgid "?plural:Nimíipuu"
+msgstr "内兹珀斯人"
+
+msgid "Norman"
+msgstr "诺曼人"
+
+msgid "?plural:Normans"
+msgstr "诺曼人"
+
+msgid "Northern Irish"
+msgstr "北爱尔兰人"
+
+msgid "?plural:Northern Irish"
+msgstr "北爱尔兰人"
+
+msgid "North Korean"
+msgstr "朝鲜人"
+
+msgid "?plural:North Koreans"
+msgstr "朝鲜人"
+
+msgid "Northumbrian"
+msgstr "诺森布里亚人"
+
+msgid "?plural:Northumbrians"
+msgstr "诺森布里亚人"
+
+msgid "Novgorodian"
+msgstr "诺夫哥罗德人"
+
+msgid "?plural:Novgorodians"
+msgstr "诺夫哥罗德人"
+
+msgid "Nubian"
+msgstr "努比亚人"
+
+msgid "?plural:Nubians"
+msgstr "努比亚人"
+
+msgid "Numidian"
+msgstr "努米底亚人"
+
+msgid "?plural:Numidians"
+msgstr "努米底亚人"
+
+msgid "Nuu-chah-nulth"
+msgstr "努查努尔特人"
+
+msgid "?plural:Nuu-chah-nulth"
+msgstr "努查努尔特人"
+
+msgid "Occitan"
+msgstr "奥克人"
+
+msgid "?plural:Occitans"
+msgstr "奥克人"
+
+msgid "Ohlone"
+msgstr "奥隆人"
+
+msgid "?plural:Ohlone"
+msgstr "奥隆人"
+
+msgid "Oldenburgian"
+msgstr "奥尔登堡人"
+
+msgid "?plural:Oldenburgians"
+msgstr "奥尔登堡人"
+
+msgid "Old Prussian"
+msgstr "古普鲁士人"
+
+msgid "?plural:Old Prussians"
+msgstr "古普鲁士人"
+
+msgid "Omani"
+msgstr "阿曼人"
+
+msgid "?plural:Omanis"
+msgstr "阿曼人"
+
+msgid "Ossetian"
+msgstr "奥塞梯人"
+
+msgid "?plural:Ossetians"
+msgstr "奥塞梯人"
+
+msgid "Ostrogothic"
+msgstr "东哥特人"
+
+msgid "?plural:Ostrogoths"
+msgstr "东哥特人"
+
+msgid "Otomí"
+msgstr "奥托米人"
+
+msgid "?plural:Otomíes"
+msgstr "奥托米人"
+
+msgid "Ottoman"
+msgstr "奥斯曼人"
+
+msgid "?plural:Ottomans"
+msgstr "奥斯曼人"
+
+msgid "Ozite"
+msgstr "奥兹国人"
+
+msgid "?plural:Ozites"
+msgstr "奥兹国人"
+
+msgid "Paeonian"
+msgstr "派奥尼亚人"
+
+msgid "?plural:Paeonians"
+msgstr "派奥尼亚人"
+
+msgid "Pakistani"
+msgstr "巴基斯坦人"
+
+msgid "?plural:Pakistanis"
+msgstr "巴基斯坦人"
+
+msgid "Palatinate"
+msgstr "普法尔茨人"
+
+msgid "?plural:Palatinate Germans"
+msgstr "普法尔茨人"
+
+msgid "Palauan"
+msgstr "帕劳人"
+
+msgid "?plural:Palauans"
+msgstr "帕劳人"
+
+msgid "Palestinian"
+msgstr "巴勒斯坦人"
+
+msgid "?plural:Palestinian"
+msgstr "巴勒斯坦人"
+
+msgid "Palmyrene"
+msgstr "帕尔米拉人"
+
+msgid "?plural:Palmyrenes"
+msgstr "帕尔米拉人"
+
+msgid "Panamanian"
+msgstr "巴拿马人"
+
+msgid "?plural:Panamanians"
+msgstr "巴拿马人"
+
+msgid "Papua New Guinean"
+msgstr "巴布亚新几内亚人"
+
+msgid "?plural:Papua New Guineans"
+msgstr "巴布亚新几内亚人"
+
+msgid "Paraguayan"
+msgstr "巴拉圭人"
+
+msgid "?plural:Paraguayans"
+msgstr "巴拉圭人"
+
+msgid "Parthian"
+msgstr "帕提亚人"
+
+msgid "?plural:Parthians"
+msgstr "帕提亚人"
+
+msgid "Pashtun"
+msgstr "普什图人"
+
+msgid "?plural:Pashtuns"
+msgstr "普什图人"
+
+msgid "Pelasgian"
+msgstr "佩拉斯吉人"
+
+msgid "?plural:Pelasgians"
+msgstr "佩拉斯吉人"
+
+msgid "Peruvian"
+msgstr "秘鲁人"
+
+msgid "?plural:Peruvians"
+msgstr "秘鲁人"
+
+msgid "Phrygian"
+msgstr "弗里吉亚人"
+
+msgid "?plural:Phrygians"
+msgstr "弗里吉亚人"
+
+msgid "Pictish"
+msgstr "皮克特人"
+
+msgid "?plural:Picts"
+msgstr "皮克特人"
+
+msgid "Piedmontese"
+msgstr "皮埃蒙特人"
+
+msgid "?plural:Piedmontese"
+msgstr "皮埃蒙特人"
+
+msgid "Pirate"
+msgstr "海盗"
+
+msgid "?plural:Pirates"
+msgstr "海盗"
+
+msgid "Polynesian"
+msgstr "波利尼西亚人"
+
+msgid "?plural:Polynesians"
+msgstr "波利尼西亚人"
+
+msgid "Pontic"
+msgstr "本都人"
+
+msgid "?plural:Pontians"
+msgstr "本都人"
+
+msgid "Poyais"
+msgstr "波亚斯人"
+
+msgid "Poyaisians"
+msgstr "波亚斯人"
+
+msgid "Prussian"
+msgstr "普鲁士人"
+
+msgid "?plural:Prussians"
+msgstr "普鲁士人"
+
+msgid "Puerto Rican"
+msgstr "波多黎各人"
+
+msgid "?plural:Puerto Ricans"
+msgstr "波多黎各人"
+
+msgid "P'urhepecha"
+msgstr "普雷佩查人"
+
+msgid "?plural:P'urhepecha"
+msgstr "普雷佩查人"
+
+msgid "Qatari"
+msgstr "卡塔尔人"
+
+msgid "?plural:Qataris"
+msgstr "卡塔尔人"
+
+msgid "Rapa Nui"
+msgstr "拉帕努伊人"
+
+msgid "?plural:Rapa Nui"
+msgstr "拉帕努伊人"
+
+msgid "Rarámuri"
+msgstr "拉拉穆里人"
+
+msgid "?plural:Rarámuris"
+msgstr "拉拉穆里人"
+
+msgid "Rhenish"
+msgstr "莱茵兰人"
+
+msgid "?plural:Rhenish"
+msgstr "莱茵兰人"
+
+msgid "Riffian"
+msgstr "里夫人"
+
+msgid "?plural:Riffians"
+msgstr "里夫人"
+
+msgid "Rio-Grandense"
+msgstr "南里奥格兰德人"
+
+msgid "?plural:Rio-Grandenses"
+msgstr "南里奥格兰德人"
+
+msgid "Romansh"
+msgstr "罗曼什人"
+
+msgid "?plural:Romansh"
+msgstr "罗曼什人"
+
+msgid "Rusyn"
+msgstr "卢森尼亚人"
+
+msgid "?plural:Rusyns"
+msgstr "卢森尼亚人"
+
+msgid "Kievan Rus'"
+msgstr "基辅罗斯人"
+
+msgid "?plural:Kievan Rus'"
+msgstr "基辅罗斯人"
+
+msgid "Rwandan"
+msgstr "卢旺达人"
+
+msgid "?plural:Rwandans"
+msgstr "卢旺达人"
+
+msgid "Sabine"
+msgstr "萨宾人"
+
+msgid "?plural:Sabines"
+msgstr "萨宾人"
+
+msgid "Sahrawi"
+msgstr "撒哈拉威人"
+
+msgid "?plural:Sahrawis"
+msgstr "撒哈拉威人"
+
+msgid "Saint Lucian"
+msgstr "圣卢西亚人"
+
+msgid "?plural:Saint Lucian"
+msgstr "圣卢西亚人"
+
+msgid "Saka"
+msgstr "塞种人"
+
+msgid "?plural:Saka"
+msgstr "塞种人"
+
+msgid "Salishan"
+msgstr "萨利希人"
+
+msgid "?plural:Salishans"
+msgstr "萨利希人"
+
+msgid "Salvadoran"
+msgstr "萨尔瓦多人"
+
+msgid "?plural:Salvadorans"
+msgstr "萨尔瓦多人"
+
+msgid "Sami"
+msgstr "萨米人"
+
+msgid "?plural:Sami"
+msgstr "萨米人"
+
+msgid "Sammarinese"
+msgstr "圣马力诺人"
+
+msgid "?plural:Sammarinese"
+msgstr "圣马力诺人"
+
+msgid "Samnite"
+msgstr "萨莫奈人"
+
+msgid "?plural:Samnites"
+msgstr "萨莫奈人"
+
+msgid "Samoan"
+msgstr "萨摩亚人"
+
+msgid "?plural:Samoans"
+msgstr "萨摩亚人"
+
+msgid "Samogitian"
+msgstr "萨莫吉希亚人"
+
+msgid "?plural:Samogitians"
+msgstr "萨莫吉希亚人"
+
+msgid "Santomean"
+msgstr "圣多美人"
+
+msgid "?plural:Santomeans"
+msgstr "圣多美人"
+
+msgid "Sardinian"
+msgstr "撒丁人"
+
+msgid "?plural:Sardinians"
+msgstr "撒丁人"
+
+msgid "Sarmatian"
+msgstr "萨尔马提亚人"
+
+msgid "?plural:Sarmatians"
+msgstr "萨尔马提亚人"
+
+msgid "Saudi"
+msgstr "沙特人"
+
+msgid "?plural:Saudis"
+msgstr "沙特人"
+
+msgid "Savoyard"
+msgstr "萨伏依人"
+
+msgid "?plural:Savoyards"
+msgstr "萨伏依人"
+
+msgid "Saxon"
+msgstr "萨克森人"
+
+msgid "?plural:Saxons"
+msgstr "萨克森人"
+
+msgid "Scanian"
+msgstr "斯堪尼亚人"
+
+msgid "?plural:Scanians"
+msgstr "斯堪尼亚人"
+
+msgid "Schleswig-Holsteinian"
+msgstr "石勒苏益格-荷尔斯泰因人"
+
+msgid "?plural:Schleswig-Holsteinians"
+msgstr "石勒苏益格-荷尔斯泰因人"
+
+msgid "Scottish Gaelic"
+msgstr "苏格兰盖尔人"
+
+msgid "?plural:Scottish Gaels"
+msgstr "苏格兰盖尔人"
+
+msgid "Scythian"
+msgstr "斯基泰人"
+
+msgid "?plural:Scythians"
+msgstr "斯基泰人"
+
+msgid "Seleucid"
+msgstr "塞琉古人"
+
+msgid "?plural:Seleucids"
+msgstr "塞琉古人"
+
+msgid "Seljuk"
+msgstr "塞尔柱人"
+
+msgid "?plural:Seljuks"
+msgstr "塞尔柱人"
+
+msgid "Seminole"
+msgstr "塞米诺尔人"
+
+msgid "?plural:Seminoles"
+msgstr "塞米诺尔人"
+
+msgid "Senegalese"
+msgstr "塞内加尔人"
+
+msgid "?plural:Senegalese"
+msgstr "塞内加尔人"
+
+msgid "Seychellois"
+msgstr "塞舌尔人"
+
+msgid "?plural:Seychellois"
+msgstr "塞舌尔人"
+
+msgid "Shan"
+msgstr "掸人"
+
+msgid "?plural:Shans"
+msgstr "掸人"
+
+msgid "Shawnee"
+msgstr "肖尼人"
+
+msgid "?plural:Shawnee"
+msgstr "肖尼人"
+
+msgid "Sherpa"
+msgstr "夏尔巴人"
+
+msgid "?plural:Sherpas"
+msgstr "夏尔巴人"
+
+msgid "Siberian"
+msgstr "西伯利亚人"
+
+msgid "?plural:Siberians"
+msgstr "西伯利亚人"
+
+msgid "Sicilian"
+msgstr "西西里人"
+
+msgid "?plural:Sicilians"
+msgstr "西西里人"
+
+msgid "Sierra Leonean"
+msgstr "塞拉利昂人"
+
+msgid "?plural:Sierra Leoneans"
+msgstr "塞拉利昂人"
+
+msgid "Sikh"
+msgstr "锡克人"
+
+msgid "?plural:Sikhs"
+msgstr "锡克人"
+
+msgid "Sikkimese"
+msgstr "锡金人"
+
+msgid "?plural:Sikkimese"
+msgstr "锡金人"
+
+msgid "Sinhalese"
+msgstr "僧伽罗人"
+
+msgid "?plural:Sinhalese"
+msgstr "僧伽罗人"
+
+msgid "Slavic"
+msgstr "斯拉夫人"
+
+msgid "?plural:Slavs"
+msgstr "斯拉夫人"
+
+msgid "Solomon Islander"
+msgstr "所罗门群岛人"
+
+msgid "?plural:Solomon Islanders"
+msgstr "所罗门群岛人"
+
+msgid "Somali"
+msgstr "索马里人"
+
+msgid "?plural:Somalis"
+msgstr "索马里人"
+
+msgid "Somaliland"
+msgstr "索马里兰人"
+
+msgid "?plural:Somalilanders"
+msgstr "索马里兰人"
+
+msgid "Songhai"
+msgstr "桑海人"
+
+msgid "?plural:Songhai"
+msgstr "桑海人"
+
+msgid "Sorbian"
+msgstr "索布人"
+
+msgid "?plural:Sorbs"
+msgstr "索布人"
+
+msgid "Sotho"
+msgstr "索托人"
+
+msgid "?plural:Basotho"
+msgstr "索托人"
+
+msgid "South American"
+msgstr "南美洲人"
+
+msgid "?plural:South Americans"
+msgstr "南美洲人"
+
+msgid "South Korean"
+msgstr "韩国人"
+
+msgid "?plural:South Koreans"
+msgstr "韩国人"
+
+msgid "South Sudanese"
+msgstr "南苏丹人"
+
+msgid "?plural:South Sudanese"
+msgstr "南苏丹人"
+
+msgid "South Vietnamese"
+msgstr "南越人"
+
+msgid "?plural:South Vietnamese"
+msgstr "南越人"
+
+msgid "South Yemeni"
+msgstr "南也门人"
+
+msgid "?plural:South Yemenis"
+msgstr "南也门人"
+
+msgid "Sri Vijaya"
+msgstr "室利佛逝人"
+
+msgid "?plural:Sri Vijaya"
+msgstr "室利佛逝人"
+
+msgid "Suebian"
+msgstr "苏维汇人"
+
+msgid "?plural:Suebians"
+msgstr "苏维汇人"
+
+msgid "Surinamese"
+msgstr "苏里南人"
+
+msgid "?plural:Surinamese"
+msgstr "苏里南人"
+
+msgid "Swahili"
+msgstr "斯瓦希里人"
+
+msgid "?plural:Swahili"
+msgstr "斯瓦希里人"
+
+msgid "Swazi"
+msgstr "斯威士人"
+
+msgid "?plural:Swazis"
+msgstr "斯威士人"
+
+msgid "Syrian"
+msgstr "叙利亚人"
+
+msgid "?plural:Syrians"
+msgstr "叙利亚人"
+
+msgid "Tahitian"
+msgstr "塔希提人"
+
+msgid "?plural:Tahitians"
+msgstr "塔希提人"
+
+msgid "Taino"
+msgstr "泰诺人"
+
+msgid "?plural:Taino"
+msgstr "泰诺人"
+
+msgid "Tairona"
+msgstr "泰罗纳人"
+
+msgid "?plural:Tairona"
+msgstr "泰罗纳人"
+
+msgid "Tajik"
+msgstr "塔吉克人"
+
+msgid "?plural:Tajiks"
+msgstr "塔吉克人"
+
+msgid "Tanganyikan"
+msgstr "坦噶尼喀人"
+
+msgid "?plural:Tanganyikans"
+msgstr "坦噶尼喀人"
+
+msgid "Tanzanian"
+msgstr "坦桑尼亚人"
+
+msgid "?plural:Tanzanians"
+msgstr "坦桑尼亚人"
+
+msgid "Tatar"
+msgstr "鞑靼人"
+
+msgid "?plural:Tatars"
+msgstr "鞑靼人"
+
+msgid "Knights Templar"
+msgstr "圣殿骑士团"
+
+msgid "?plural:Templars"
+msgstr "圣殿骑士"
+
+msgid "Teutonic"
+msgstr "条顿骑士团"
+
+msgid "?plural:Teutonic Order"
+msgstr "条顿骑士团"
+
+msgid "Thracian"
+msgstr "色雷斯人"
+
+msgid "?plural:Thracians"
+msgstr "色雷斯人"
+
+msgid "Thuringian"
+msgstr "图林根人"
+
+msgid "?plural:Thuringians"
+msgstr "图林根人"
+
+msgid "Tibetan"
+msgstr "藏人"
+
+msgid "?plural:Tibetans"
+msgstr "藏人"
+
+msgid "Timurid"
+msgstr "帖木儿人"
+
+msgid "?plural:Timurids"
+msgstr "帖木儿人"
+
+msgid "Tocharian"
+msgstr "吐火罗人"
+
+msgid "?plural:Tocharians"
+msgstr "吐火罗人"
+
+msgid "Togolese"
+msgstr "多哥人"
+
+msgid "?plural:Togolese"
+msgstr "多哥人"
+
+msgid "Toki Ponan"
+msgstr "道本语人"
+
+msgid "?plural:Toki Ponans"
+msgstr "道本语人"
+
+msgid "Toltec"
+msgstr "托尔特克人"
+
+msgid "?plural:Toltecs"
+msgstr "托尔特克人"
+
+msgid "Tongan"
+msgstr "汤加人"
+
+msgid "?plural:Tongans"
+msgstr "汤加人"
+
+msgid "Transnistrian"
+msgstr "德涅斯特河沿岸人"
+
+msgid "?plural:Transnistrians"
+msgstr "德涅斯特河沿岸人"
+
+msgid "Transylvanian"
+msgstr "特兰西瓦尼亚人"
+
+msgid "?plural:Transylvanians"
+msgstr "特兰西瓦尼亚人"
+
+msgid "Trinidadian and Tobagonian"
+msgstr "特立尼达和多巴哥人"
+
+msgid "?plural:Trinidadians and Tobagonians"
+msgstr "特立尼达和多巴哥人"
+
+msgid "Tswana"
+msgstr "茨瓦纳人"
+
+msgid "?plural:Batswana"
+msgstr "茨瓦纳人"
+
+msgid "Tuareg"
+msgstr "图阿雷格人"
+
+msgid "?plural:Tuaregs"
+msgstr "图阿雷格人"
+
+msgid "Tunisian"
+msgstr "突尼斯人"
+
+msgid "?plural:Tunisians"
+msgstr "突尼斯人"
+
+msgid "Tupi"
+msgstr "图皮人"
+
+msgid "?plural:Tupi"
+msgstr "图皮人"
+
+msgid "Turkish Cypriot"
+msgstr "土族塞浦路斯人"
+
+msgid "?plural:Turkish Cypriots"
+msgstr "土族塞浦路斯人"
+
+msgid "Turkmen"
+msgstr "土库曼人"
+
+msgid "?plural:Turkmens"
+msgstr "土库曼人"
+
+msgid "Tuvaluan"
+msgstr "图瓦卢人"
+
+msgid "?plural:I-Tuvaluan"
+msgstr "图瓦卢人"
+
+msgid "Tuvan"
+msgstr "图瓦人"
+
+msgid "?plural:Tuvans"
+msgstr "图瓦人"
+
+msgid "Tyrolian"
+msgstr "蒂罗尔人"
+
+msgid "?plural:Tyrolians"
+msgstr "蒂罗尔人"
+
+msgid "Ugandan"
+msgstr "乌干达人"
+
+msgid "?plural:Ugandans"
+msgstr "乌干达人"
+
+msgid "UN"
+msgstr "联合国"
+
+msgid "?plural:UN"
+msgstr "联合国"
+
+msgid "Urartian"
+msgstr "乌拉尔图人"
+
+msgid "?plural:Urartians"
+msgstr "乌拉尔图人"
+
+msgid "Uruguayan"
+msgstr "乌拉圭人"
+
+msgid "?plural:Uruguayans"
+msgstr "乌拉圭人"
+
+msgid "Uyghur"
+msgstr "维吾尔人"
+
+msgid "?plural:Uyghurs"
+msgstr "维吾尔人"
+
+msgid "Uzbek"
+msgstr "乌兹别克人"
+
+msgid "?plural:Uzbeks"
+msgstr "乌兹别克人"
+
+msgid "Vampire"
+msgstr "吸血鬼"
+
+msgid "?plural:Vampires"
+msgstr "吸血鬼"
+
+msgid "Vandalic"
+msgstr "汪达尔人"
+
+msgid "?plural:Vandals"
+msgstr "汪达尔人"
+
+msgid "Vanuatuan"
+msgstr "瓦努阿图人"
+
+msgid "?plural:Ni-Vanuatu"
+msgstr "瓦努阿图人"
+
+msgid "Vedic"
+msgstr "吠陀人"
+
+msgid "?plural:Vedics"
+msgstr "吠陀人"
+
+msgid "Veletian"
+msgstr "维莱蒂人"
+
+msgid "?plural:Veletians"
+msgstr "维莱蒂人"
+
+msgid "Venda"
+msgstr "文达人"
+
+msgid "?plural:Vhavenda"
+msgstr "文达人"
+
+msgid "Venetian"
+msgstr "威尼斯人"
+
+msgid "?plural:Venetians"
+msgstr "威尼斯人"
+
+msgid "Venetic"
+msgstr "维内蒂人"
+
+msgid "?plural:Veneti"
+msgstr "维内蒂人"
+
+msgid "Venezuelan"
+msgstr "委内瑞拉人"
+
+msgid "Vermont"
+msgstr "佛蒙特人"
+
+msgid "?plural:Vermonters"
+msgstr "佛蒙特人"
+
+msgid "Vincentian"
+msgstr "圣文森特人"
+
+msgid "?plural:Vincentians"
+msgstr "圣文森特人"
+
+msgid "Visigothic"
+msgstr "西哥特人"
+
+msgid "?plural:Visigoths"
+msgstr "西哥特人"
+
+msgid "Vistulan"
+msgstr "维斯瓦人"
+
+msgid "?plural:Vistulans"
+msgstr "维斯瓦人"
+
+msgid "Volapükan"
+msgstr "沃拉普克语人"
+
+msgid "?plural:Volapükans"
+msgstr "沃拉普克语人"
+
+msgid "Volga Bulgar"
+msgstr "伏尔加保加尔人"
+
+msgid "?plural:Volga Bulgars"
+msgstr "伏尔加保加尔人"
+
+msgid "Volga German"
+msgstr "伏尔加德意志人"
+
+msgid "?plural:Volga Germans"
+msgstr "伏尔加德意志人"
+
+msgid "Walloon"
+msgstr "瓦隆人"
+
+msgid "?plural:Walloons"
+msgstr "瓦隆人"
+
+msgid "Werewolf"
+msgstr "狼人"
+
+msgid "?plural:Werewolves"
+msgstr "狼人"
+
+msgid "Western Pomeranian"
+msgstr "西波美拉尼亚人"
+
+msgid "?plural:Western Pomeranians"
+msgstr "西波美拉尼亚人"
+
+msgid "Western Roman"
+msgstr "西罗马人"
+
+msgid "?plural:West Romans"
+msgstr "西罗马人"
+
+msgid "West Indian"
+msgstr "西印度群岛人"
+
+msgid "?plural:West Indians"
+msgstr "西印度群岛人"
+
+msgid "Westphalian"
+msgstr "威斯特法伦人"
+
+msgid "?plural:Westphalians"
+msgstr "威斯特法伦人"
+
+msgid "Wuerttembergian"
+msgstr "符腾堡人"
+
+msgid "?plural:Wuerttembergians"
+msgstr "符腾堡人"
+
+msgid "Xhosa"
+msgstr "科萨人"
+
+msgid "?plural:amaXhosa"
+msgstr "科萨人"
+
+msgid "Xiongnu"
+msgstr "匈奴人"
+
+msgid "?plural:Xiongnu"
+msgstr "匈奴人"
+
+msgid "Yakut"
+msgstr "雅库特人"
+
+msgid "?plural:Yakuts"
+msgstr "雅库特人"
+
+msgid "Yemeni"
+msgstr "也门人"
+
+msgid "?plural:Yemenis"
+msgstr "也门人"
+
+msgid "Yucatecan"
+msgstr "尤卡坦人"
+
+msgid "?plural:Yucatecans"
+msgstr "尤卡坦人"
+
+msgid "Yugoslav"
+msgstr "南斯拉夫人"
+
+msgid "?plural:Yugoslavs"
+msgstr "南斯拉夫人"
+
+msgid "Zambian"
+msgstr "赞比亚人"
+
+msgid "?plural:Zambians"
+msgstr "赞比亚人"
+
+msgid "Zanzibari"
+msgstr "桑给巴尔人"
+
+msgid "?plural:Zanzibaris"
+msgstr "桑给巴尔人"
+
+msgid "Zapotec"
+msgstr "萨波特克人"
+
+msgid "?plural:Zapotecs"
+msgstr "萨波特克人"
+
+msgid "Zhuang"
+msgstr "壮人"
+
+msgid "?plural:Zhuang"
+msgstr "壮人"
+
+msgid "Zimbabwean"
+msgstr "津巴布韦人"
+
+msgid "?plural:Zimbabweans"
+msgstr "津巴布韦人"
+
+msgid "?nationset:Core"
+msgstr "核心"
+
+msgid "?nationset:Extended"
+msgstr "扩展"
+
+msgid "?nationgroup:Ancient"
+msgstr "古代"
+
+msgid "?nationgroup:Medieval"
+msgstr "中世纪"
+
+msgid "?nationgroup:Early Modern"
+msgstr "近代早期"
+
+msgid "?nationgroup:Modern"
+msgstr "现代"
+
+msgid "?nationgroup:African"
+msgstr "非洲"
+
+msgid "?nationgroup:American"
+msgstr "美洲"
+
+msgid "?nationgroup:Asian"
+msgstr "亚洲"
+
+msgid "?nationgroup:European"
+msgstr "欧洲"
+
+msgid "?nationgroup:Oceanian"
+msgstr "大洋洲"
+
+msgid "?nationgroup:Imaginary"
+msgstr "虚构"
+
+msgid "?nationgroup:Barbarian"
+msgstr "野人"
+
+# Ruleset names the player sees that Freeciv has not translated
+
+msgid "?extra:Mine"
+msgstr "矿井"
+
+msgid "?extra:Pollution"
+msgstr "污染"
+
+msgid "Earthquake"
+msgstr "地震"
+
+msgid "Fire"
+msgstr "火灾"
+
+msgid "Industrial Accident"
+msgstr "工业事故"
+
+msgid "Nuclear Accident"
+msgstr "核事故"
+
+msgid "Pestilence"
+msgstr "瘟疫"

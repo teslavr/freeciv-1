@@ -1,0 +1,80 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Alaska"
+msgstr "Alaskien"
+
+msgid "?plural:Alaskans"
+msgstr "Alaskiens"
+
+msgid "Conch"
+msgstr "Conch"
+
+msgid "?plural:Conch"
+msgstr "Conchs"
+
+msgid "Dagestan"
+msgstr "Daghestanais"
+
+msgid "?plural:Dagestani"
+msgstr "Daghestanais"
+
+msgid "Donetsk"
+msgstr "Donetskien"
+
+msgid "?plural:Donchyani"
+msgstr "Donetskiens"
+
+msgid "Floridian"
+msgstr "Floridien"
+
+msgid "?plural:Floridians"
+msgstr "Floridiens"
+
+msgid "Louisianian"
+msgstr "Louisianais"
+
+msgid "?plural:Louisianians"
+msgstr "Louisianais"
+
+msgid "Luhansk"
+msgstr "Louhanskien"
+
+msgid "?plural:Luhansk"
+msgstr "Louhanskiens"
+
+msgid "Minnesotan"
+msgstr "Minnésotain"
+
+msgid "?plural:Minnesotans"
+msgstr "Minnésotains"
+
+msgid "Northern Irish"
+msgstr "Nord-Irlandais"
+
+msgid "?plural:Northern Irish"
+msgstr "Nord-Irlandais"
+
+msgid "Poyais"
+msgstr "Poyais"
+
+msgid "Poyaisians"
+msgstr "Poyaisiens"
+
+msgid "Toki Ponan"
+msgstr "Tokiponien"
+
+msgid "?plural:Toki Ponans"
+msgstr "Tokiponiens"
+
+msgid "Tuvaluan"
+msgstr "Tuvaluan"
+
+msgid "?plural:I-Tuvaluan"
+msgstr "Tuvaluans"
+
+# Ruleset names the player sees that Freeciv has not translated
+
+msgid "?extra:Pollution"
+msgstr "Pollution"

@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Alaska"
+msgstr "Alasqueño"
+
+msgid "?plural:Alaskans"
+msgstr "Alasqueños"
+
+msgid "Conch"
+msgstr "Conch"
+
+msgid "?plural:Conch"
+msgstr "Conchs"
+
+msgid "Dagestan"
+msgstr "Daguestaní"
+
+msgid "?plural:Dagestani"
+msgstr "Daguestaníes"
+
+msgid "Donetsk"
+msgstr "Donetsiano"
+
+msgid "?plural:Donchyani"
+msgstr "Donetsianos"
+
+msgid "Floridian"
+msgstr "Floridano"
+
+msgid "?plural:Floridians"
+msgstr "Floridanos"
+
+msgid "Liegean"
+msgstr "Liejés"
+
+msgid "?plural:Liegeans"
+msgstr "Liejeses"
+
+msgid "Louisianian"
+msgstr "Luisianés"
+
+msgid "?plural:Louisianians"
+msgstr "Luisianeses"
+
+msgid "Luhansk"
+msgstr "Lugansiano"
+
+msgid "?plural:Luhansk"
+msgstr "Lugansianos"
+
+msgid "Minnesotan"
+msgstr "Minnesotano"
+
+msgid "?plural:Minnesotans"
+msgstr "Minnesotanos"
+
+msgid "Northern Irish"
+msgstr "Norirlandés"
+
+msgid "?plural:Northern Irish"
+msgstr "Norirlandeses"
+
+msgid "Palauan"
+msgstr "Palauano"
+
+msgid "?plural:Palauans"
+msgstr "Palauanos"
+
+msgid "Poyais"
+msgstr "Poyais"
+
+msgid "Poyaisians"
+msgstr "Poyaisianos"
+
+msgid "Toki Ponan"
+msgstr "Tokiponano"
+
+msgid "?plural:Toki Ponans"
+msgstr "Tokiponanos"
+
+msgid "Tuvaluan"
+msgstr "Tuvaluano"
+
+msgid "?plural:I-Tuvaluan"
+msgstr "Tuvaluanos"
+
+# Ruleset names the player sees that Freeciv has not translated
+
+msgid "?extra:Pollution"
+msgstr "Contaminación"
+
+msgid "Goods"
+msgstr "Mercancías"

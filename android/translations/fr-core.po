@@ -1,0 +1,740 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: ai/default/daidiplomacy.c:1575
+#, c-format
+msgid ""
+"*%s (AI)* We will honor our alliance with %s and declare war on %s in %d "
+"turn.  We expect you to do likewise."
+msgid_plural ""
+"*%s (AI)* We will honor our alliance with %s and declare war on %s in %d "
+"turns.  We expect you to do likewise."
+msgstr[0] ""
+"*%s (IA)* Nous honorerons notre alliance avec %s et déclarerons la guerre à "
+"%s dans %d tour. Nous attendons de vous que vous fassiez de même."
+msgstr[1] ""
+"*%s (IA)* Nous honorerons notre alliance avec %s et déclarerons la guerre à "
+"%s dans %d tours. Nous attendons de vous que vous fassiez de même."
+
+#: client/cityrepdata.c:819
+msgid "?number_trade_routes:Trade"
+msgstr "Routes"
+
+#: client/cityrepdata.c:820
+msgid "?number_trade_routes:Routes"
+msgstr "comm."
+
+#: client/cityrepdata.c:823 server/report.c:180
+msgid "?stats:Pollution"
+msgstr "Pollution"
+
+#. TRANS: teleport target tile.
+#: client/control.c:2317
+msgid "Click on a tile to teleport to it."
+msgstr "Cliquer sur une case pour s'y téléporter."
+
+#: client/control.c:2324
+msgid "Only teleporting units can do this."
+msgstr "Seules les unités capables de se téléporter peuvent faire cela."
+
+#: client/helpdata.c:240
+#, c-format
+msgid ""
+"To transform a water tile to a land tile, the water tile must have %d "
+"adjacent land tile.\n"
+msgid_plural ""
+"To transform a water tile to a land tile, the water tile must have %d "
+"adjacent land tiles.\n"
+msgstr[0] ""
+"Pour transformer une case aquatique en case terrestre, la case aquatique "
+"doit avoir %d case terrestre adjacente.\n"
+msgstr[1] ""
+"Pour transformer une case aquatique en case terrestre, la case aquatique "
+"doit avoir %d cases terrestres adjacentes.\n"
+
+#: client/helpdata.c:249
+#, c-format
+msgid ""
+"To transform a land tile to a water tile, the land tile must have %d "
+"adjacent water tile.\n"
+msgid_plural ""
+"To transform a land tile to a water tile, the land tile must have %d "
+"adjacent water tiles.\n"
+msgstr[0] ""
+"Pour transformer une case terrestre en case aquatique, la case terrestre "
+"doit avoir %d case aquatique adjacente.\n"
+msgstr[1] ""
+"Pour transformer une case terrestre en case aquatique, la case terrestre "
+"doit avoir %d cases aquatiques adjacentes.\n"
+
+#. TRANS: First %s is an extra name.
+#: client/helpdata.c:693
+#, c-format
+msgid "?extra:Allows %s (with %s but no %s)."
+msgstr "Autorise %s (avec %s, mais sans %s)."
+
+#. TRANS: First %s is an extra name.
+#: client/helpdata.c:695
+#, c-format
+msgid "?extra:Allows %s (with %s)."
+msgstr "Autorise %s (avec %s)."
+
+#. TRANS: First %s is an extra name.
+#: client/helpdata.c:697
+#, c-format
+msgid "?extra:Allows %s (absent %s)."
+msgstr "Autorise %s (en l'absence de %s)."
+
+#. TRANS: %s is an extra name.
+#: client/helpdata.c:699
+#, c-format
+msgid "?extra:Allows %s."
+msgstr "Autorise %s."
+
+#. TRANS: %s is an extra name.
+#: client/helpdata.c:701
+#, c-format
+msgid "?extra:Prevents %s."
+msgstr "Empêche %s."
+
+#. TRANS: First %s is a good name.
+#: client/helpdata.c:711
+#, c-format
+msgid "?good:Allows %s (with %s but no %s)."
+msgstr "Autorise %s (avec %s, mais sans %s)."
+
+#. TRANS: First %s is a good name.
+#: client/helpdata.c:713
+#, c-format
+msgid "?good:Allows %s (with %s)."
+msgstr "Autorise %s (avec %s)."
+
+#. TRANS: First %s is a good name.
+#: client/helpdata.c:715
+#, c-format
+msgid "?good:Allows %s (absent %s)."
+msgstr "Autorise %s (en l'absence de %s)."
+
+#. TRANS: %s is a good name.
+#: client/helpdata.c:717
+#, c-format
+msgid "?good:Allows %s."
+msgstr "Autorise %s."
+
+#. TRANS: %s is a good name.
+#: client/helpdata.c:719
+#, c-format
+msgid "?good:Prevents %s."
+msgstr "Empêche %s."
+
+#: client/helpdata.c:1163
+msgid "Current musicset contains no summary."
+msgstr "Le jeu de musiques courant ne contient pas de résumé."
+
+#. TRANS: indented unit action property, preserve
+#. * leading spaces.
+#: client/helpdata.c:3179
+#, c-format
+msgid "  %s if a suitable hut is at the targeted tile it will be entered.\n"
+msgstr ""
+"  %s si une hutte convenable se trouve sur la case cible, elle sera "
+"découverte.\n"
+
+#. TRANS: indented unit action property, preserve
+#. * leading spaces.
+#: client/helpdata.c:3186
+#, c-format
+msgid "  %s if a suitable hut is at the targeted tile it will be frightened.\n"
+msgstr ""
+"  %s si une hutte convenable se trouve sur la case cible, elle sera "
+"effrayée.\n"
+
+#: client/helpdata.c:4333
+msgid ""
+"There's no bonuses paid when trade route gets established.\n"
+"\n"
+msgstr ""
+"Aucun bonus n'est payé quand une route commerciale est établie.\n"
+"\n"
+
+#: client/helpdata.c:4336
+#, c-format
+msgid "When trade route gets established, %d%% of the normal bonus is paid.\n"
+msgstr ""
+"Quand une route commerciale est établie, %d%% du bonus normal est payé.\n"
+
+#: client/music.c:158
+#, c-format
+msgid "Musicset from %s has no name defined!"
+msgstr "Le jeu de musiques de %s n'a pas de nom défini !"
+
+#: client/options.c:1925
+msgid "Send heartbeat messages to the server"
+msgstr "Envoyer des messages de pulsation au serveur"
+
+#: client/options.c:1933
+msgid "Followtag override"
+msgstr "Forcer le followtag"
+
+#. TRANS: Leave 'builtin' untranslated
+#: client/options.c:1935
+msgid ""
+"Followtag determines which kind of new freeciv versions' availability gets "
+"checked from the metaserver. Special value 'builtin' means that value "
+"builtin to the client gets used."
+msgstr ""
+"Le followtag détermine pour quel type de nouvelles versions de freeciv la "
+"disponibilité est vérifiée auprès du métaserveur. La valeur spéciale "
+"'builtin' signifie que la valeur intégrée au client est utilisée."
+
+#: client/options.c:1941
+msgid "Send desired settings to the server"
+msgstr "Envoyer les réglages souhaités au serveur"
+
+#: client/options.c:1942
+msgid ""
+"In single-player mode client usually sends user's desired server settings to "
+"the server it has launched internally. By disabling this option one can "
+"prevent such override of server settings from other sources, such as "
+"settings balanced for a custom ruleset."
+msgstr ""
+"En mode solo, le client envoie habituellement les réglages de serveur "
+"souhaités par l'utilisateur au serveur qu'il a lancé en interne. En "
+"désactivant cette option, on peut empêcher que les réglages du serveur "
+"provenant d'autres sources soient ainsi remplacés, comme des réglages "
+"équilibrés pour des règles du jeu personnalisées."
+
+#: client/options.c:2095
+msgid "Draw the paths"
+msgstr "Afficher les chemins"
+
+#: client/options.c:2096
+msgid "Setting this option will draw all kind of paths on the map."
+msgstr "Activer cette option affiche toutes sortes de chemins sur la carte."
+
+#: client/options.c:2393
+msgid "Silent when not in focus"
+msgstr "Muet quand la fenêtre n'a pas le focus"
+
+#: client/options.c:2394
+msgid ""
+"Fade all sound out when the client is not in focus. Not all clients support "
+"this."
+msgstr ""
+"Coupe progressivement tous les sons quand le client n'a pas le focus. Tous "
+"les clients ne le prennent pas en charge."
+
+#: client/options.c:2886 client/options.c:3107
+msgid ""
+"This font is used for any small font request. For example, it is used for "
+"display the building lists in the city dialog, the Economy report or the "
+"Units report."
+msgstr ""
+"Cette police est utilisée pour toutes les demandes de police de petite "
+"taille. Par exemple, pour afficher la liste de constructions dans la "
+"fenêtre des villes, le rapport économique ou le rapport sur les unités."
+
+#: client/options.c:3182 client/options.c:3221
+msgid "Use theme defined font size"
+msgstr "Utiliser la taille de police définie par le thème"
+
+#: client/options.c:3183 client/options.c:3222
+msgid ""
+"Disable this to override base font size set by theme by the setting below."
+msgstr ""
+"Désactivez ceci pour remplacer la taille de police de base fixée par le "
+"thème par le réglage ci-dessous."
+
+#: client/options.c:3186 client/options.c:3225
+msgid "Base Font Size"
+msgstr "Taille de police de base"
+
+#: client/options.c:3187 client/options.c:3226
+msgid ""
+"Base Font Size. All the fonts' sizes are defined relative to this. This "
+"option has effect only if theme font sizes option is disabled."
+msgstr ""
+"Taille de police de base. Les tailles de toutes les polices sont définies "
+"par rapport à celle-ci. Cette option n'a d'effet que si l'option des "
+"tailles de police du thème est désactivée."
+
+#: client/options.c:3302
+msgid "SVG flags features"
+msgstr "Fonctionnalités des drapeaux SVG"
+
+#: client/options.c:3304
+msgid ""
+"Enable svgflags features, such as bigger flags on the diplomacy dialog. "
+"Change to this comes to an effect on next client start."
+msgstr ""
+"Active les fonctionnalités svgflags, comme des drapeaux plus grands dans la "
+"fenêtre de diplomatie. Ce changement prend effet au prochain démarrage du "
+"client."
+
+#: client/options.c:3308
+msgid ""
+"Enable svgflags features, such as bigger flags on the diplomacy dialog. This "
+"has no effect on this freeciv build, as the svg support has not been built "
+"in."
+msgstr ""
+"Active les fonctionnalités svgflags, comme des drapeaux plus grands dans la "
+"fenêtre de diplomatie. Cela n'a aucun effet sur cette version de freeciv, "
+"car la prise en charge du SVG n'y a pas été compilée."
+
+#. TRANS: Type is version tag name like "stable", "S3_2",
+#. * "windows" (which can also be localised -- msgids start
+#. * '?vertag:')
+#: client/servers.c:153
+#, c-format
+msgid "There's no %s release yet."
+msgstr "Il n'y a pas encore de version %s."
+
+#. TRANS: on own line immediately following \n, from ...
+#: client/text.c:382
+#, c-format
+msgid "carrying %s"
+msgstr "transportant %s"
+
+#. TRANS: estimated one time bonus and recurring revenue for
+#. * the Establish Trade _Route action.
+#: client/text.c:1751
+#, c-format
+msgid "%d estimated one time bonus + %d trade"
+msgstr "%d de bonus ponctuel estimé + %d commerce"
+
+#. TRANS: estimated one time bonus for the Enter Marketplace
+#. * action.
+#: client/text.c:1786
+#, c-format
+msgid "%d estimated one time bonus"
+msgstr "%d de bonus ponctuel estimé"
+
+#: client/tilespec.c:3814
+#, c-format
+msgid ""
+"Missing %s unit sprite for tags \"%s\" and alternatives \"%s\" and \"%s\"."
+msgstr ""
+"Sprite d'unité %s manquant pour les tags \"%s\" et les alternatives \"%s\" "
+"et \"%s\"."
+
+#: client/tilespec.c:3993
+#, c-format
+msgid ""
+"Missing %s removal activity sprite for tags \"%s\" and alternatives \"%s\" "
+"and \"%s\"."
+msgstr ""
+"Sprite d'activité de suppression %s manquant pour les tags \"%s\" et les "
+"alternatives \"%s\" et \"%s\"."
+
+#: client/tilespec.c:4166
+#, c-format
+msgid "Terrain \"%s\": no graphic tile \"%s\", \"%s\", or \"%s\"."
+msgstr "Terrain \"%s\" : pas de case graphique \"%s\", \"%s\" ou \"%s\"."
+
+#: common/actions.c:553
+#, c-format
+msgid ""
+"All action enablers for %s must require that the target tile's terrain's "
+"road_time is above 0. (See \"TerrainAlter\"'s \"CanRoad\")"
+msgstr ""
+"Tous les activateurs d'action pour %s doivent nécessiter que le road_time "
+"du terrain de la case cible soit supérieur à 0. (Voir \"PeutRoute\" dans "
+"\"Altérations de Terrain\")"
+
+#: common/actions.c:564
+#, c-format
+msgid ""
+"All action enablers for %s must require that the target tile's terrain's "
+"base_time is above 0. (See \"TerrainAlter\"'s \"CanBase\")"
+msgstr ""
+"Tous les activateurs d'action pour %s doivent nécessiter que le base_time "
+"du terrain de la case cible soit supérieur à 0. (Voir \"PeutBase\" dans "
+"\"Altérations de Terrain\")"
+
+#: common/actions.c:578
+#, c-format
+msgid ""
+"All action enablers for %s must require that the target doesn't have the "
+"NoCities terrain flag."
+msgstr ""
+"Tous les activateurs d'action pour %s doivent nécessiter que la cible n'ait "
+"pas l'indicateur de terrain NoCities."
+
+#. TRANS: B_ombard 4 (100% chance of success).
+#: common/actions.c:6887
+#, c-format
+msgid "B%sombard 4%s"
+msgstr "%sBombarder 4%s"
+
+#. TRANS: Collect _Ransom (100% chance of success).
+#: common/actions.c:6959
+#, c-format
+msgid "Collect %sRansom%s"
+msgstr "%sCollecter la rançon%s"
+
+#. TRANS: _Teleport (100% chance of success).
+#: common/actions.c:7071 common/actions.c:7074 common/actions.c:7077
+#: common/actions.c:7080 common/actions.c:7083 common/actions.c:7086
+#, c-format
+msgid "%sTeleport%s"
+msgstr "%sTéléporter%s"
+
+#. TRANS: Worklist Cancelling behavior
+#. * (when something cannot be built right away)
+#: common/city.h:73
+msgid "?wlcb:Smart"
+msgstr "Intelligent"
+
+#: common/city.h:75
+msgid "?wlcb:Always Purge"
+msgstr "Toujours supprimer"
+
+#: common/city.h:77
+msgid "?wlcb:Always Postpone"
+msgstr "Toujours différer"
+
+#: common/events.c:157
+msgid "?event:Pollution"
+msgstr "Pollution"
+
+#: common/events.c:229
+msgid "Conquered"
+msgstr "Conquête"
+
+#: common/extras.h:64
+msgid "CauseZoC"
+msgstr "CauseZdC"
+
+#: common/reqtext.c:65
+#, c-format
+msgid "Requires counter %s to achieve at minimum %d value."
+msgstr "Nécessite que le compteur %s ait atteint au moins la valeur %d."
+
+#: common/reqtext.c:72
+#, c-format
+msgid "Requires counter %s to be less than %d value."
+msgstr "Nécessite que le compteur %s soit inférieur à la valeur %d."
+
+#: common/reqtext.c:379
+#, c-format
+msgid "Applies to players with \"%s\" flag."
+msgstr "S'applique aux joueurs ayant l'indicateur \"%s\"."
+
+#: common/reqtext.c:383
+#, c-format
+msgid "Doesn't apply to players with \"%s\" flag."
+msgstr "Ne s'applique pas aux joueurs ayant l'indicateur \"%s\"."
+
+#: common/reqtext.c:399
+#, c-format
+msgid "Applies to \"%s\" players."
+msgstr "S'applique aux joueurs \"%s\"."
+
+#: common/reqtext.c:402
+#, c-format
+msgid "Doesn't apply to \"%s\" players."
+msgstr "Ne s'applique pas aux joueurs \"%s\"."
+
+#: common/reqtext.c:986
+#, c-format
+msgid "?good:Requires import of %s."
+msgstr "Nécessite l'import de %s."
+
+#: common/reqtext.c:2898
+#, c-format
+msgid "Requires form age of %d turns."
+msgstr "Nécessite un âge de forme de %d tours."
+
+#: common/reqtext.c:2902
+#, c-format
+msgid "Prevented if form age is over %d turns."
+msgstr "Impossible si l'âge de forme dépasse %d tours."
+
+#: common/reqtext.c:3102
+msgid "transferred"
+msgstr "transférées"
+
+#. TRANS: city property ("owned by original", etc)
+#: common/reqtext.c:3114
+#, c-format
+msgid "?cityprop:Applies only to %s cities."
+msgstr "S'applique seulement aux villes %s."
+
+#. TRANS: city property ("owned by original", etc)
+#: common/reqtext.c:3118
+#, c-format
+msgid "?cityprop:Does not apply to %s cities."
+msgstr "Ne s'applique pas aux villes %s."
+
+#: common/requirements.c:6888
+#, c-format
+msgid "%s site"
+msgstr "Site de %s"
+
+#: common/requirements.c:7039
+#, c-format
+msgid "Form age %d"
+msgstr "Âge de forme %d"
+
+#. TRANS: CityStatus value - city has changed hands
+#: common/requirements.c:7177
+msgid "Transferred"
+msgstr "Transférée"
+
+#: common/networking/packets.c:414
+msgid "recursive jumbo packet"
+msgstr "paquet jumbo récursif"
+
+#: common/scriptcore/api_game_effects.c:146
+#, c-format
+msgid "Unknown output identifier \"%s\""
+msgstr "Identifiant de production \"%s\" inconnu"
+
+#: common/scriptcore/luascript.c:236
+msgid "Execution time limit exceeded in script"
+msgstr "Limite de temps d'exécution dépassée dans le script"
+
+#: data/civ2/buildings.ruleset:466 data/classic/buildings.ruleset:473
+#: data/multiplayer/buildings.ruleset:471
+msgid ""
+"Gives one extra food resource on all Oceanic tiles. The city needs to be "
+"coastal to build this improvement."
+msgstr ""
+"Offre une ressource de nourriture supplémentaire pour chaque case "
+"Océanique. La ville doit être côtière pour pouvoir construire ce bâtiment."
+
+#: data/default/default.lua:24
+#, c-format
+msgid "%s found %d gold."
+msgid_plural "%s found %d gold."
+msgstr[0] "%s a trouvé %d lingot."
+msgstr[1] "%s a trouvé %d lingots."
+
+#: data/default/default.lua:137
+#, c-format
+msgid "%s finds a map of the surrounding terrain."
+msgstr "%s trouve une carte des alentours."
+
+#: data/classic/buildings.ruleset:1196 data/multiplayer/buildings.ruleset:1171
+msgid ""
+"Makes one unhappy citizen content. The Mysticism advance doubles this "
+"effect. With both Mysticism and the Oracle, 4 citizens are made content. "
+"Does not affect citizens made unhappy by military activity."
+msgstr ""
+"Rend content un citoyen mécontent. La technologie Mysticisme double cet "
+"effet. Avec à la fois le Mysticisme et l'Oracle, 4 citoyens sont rendus "
+"contents. N'affecte pas les citoyens rendus mécontents par l'activité "
+"militaire."
+
+#: data/classic/buildings.ruleset:1968 data/sandbox/buildings.ruleset:2500
+#: data/civ2civ3/buildings.ruleset:2259 data/alien/buildings.ruleset:604
+#: data/multiplayer/buildings.ruleset:1953
+msgid ""
+"This is not a normal improvement. Instead, setting a city's production to "
+"Coinage means its shield production is converted to tax output (money, "
+"coins!)."
+msgstr ""
+"Ceci n'est pas un bâtiment normal. À la place, positionner la production "
+"d'une ville à Capitalisation signifie que ses points de production sont "
+"convertis en taxes générées (argent, pièces !)."
+
+#. TRANS: Suitcase Nuke ... San Francisco
+#: server/actiontools.c:228
+#, c-format
+msgid ""
+"You have caused an diplomatic incident getting caught trying to do %s to %s."
+msgstr ""
+"Vous avez provoqué un incident diplomatique en vous faisant prendre à "
+"tenter %s sur %s."
+
+#. TRANS: Bribe Enemy Unit ... American ... Partisan
+#: server/actiontools.c:238
+#, c-format
+msgid ""
+"You have caused an diplomatic incident getting caught trying to do %s to %s "
+"%s."
+msgstr ""
+"Vous avez provoqué un incident diplomatique en vous faisant prendre à "
+"tenter %1$s sur %3$s (%2$s)."
+
+#. TRANS: Explode Nuclear ... (54, 26)
+#: server/actiontools.c:249
+#, c-format
+msgid ""
+"You have caused an diplomatic incident getting caught trying to do %s at %s."
+msgstr ""
+"Vous avez provoqué un incident diplomatique en vous faisant prendre à "
+"tenter %s à %s."
+
+#. TRANS: Europeans ... Suitcase Nuke ... San Francisco
+#: server/actiontools.c:285
+#, c-format
+msgid ""
+"The %s have caused an diplomatic incident getting caught trying to do %s to "
+"%s."
+msgstr ""
+"Les %s ont provoqué un incident diplomatique en se faisant prendre à tenter "
+"%s sur %s."
+
+#. TRANS: Europeans ... Bribe Enemy Unit ... Partisan
+#: server/actiontools.c:296
+#, c-format
+msgid ""
+"The %s have caused an diplomatic incident getting caught trying to do %s to "
+"your %s."
+msgstr ""
+"Les %s ont provoqué un incident diplomatique en se faisant prendre à tenter "
+"%s sur votre %s."
+
+#. TRANS: Europeans ... Explode Nuclear ... (54, 26)
+#: server/actiontools.c:307
+#, c-format
+msgid ""
+"The %s have caused an diplomatic incident getting caught trying to do %s at "
+"%s."
+msgstr ""
+"Les %s ont provoqué un incident diplomatique en se faisant prendre à tenter "
+"%s à %s."
+
+#. TRANS: Suitcase Nuke ... San Francisco
+#: server/actiontools.c:411
+#, c-format
+msgid "You have caused an diplomatic incident doing %s to %s."
+msgstr "Vous avez provoqué un incident diplomatique en effectuant %s sur %s."
+
+#: server/actiontools.c:420
+#, c-format
+msgid "You have caused an diplomatic incident doing %s to %s %s."
+msgstr ""
+"Vous avez provoqué un incident diplomatique en effectuant %1$s sur %3$s "
+"(%2$s)."
+
+#. TRANS: Explode Nuclear ... (54, 26)
+#: server/actiontools.c:430
+#, c-format
+msgid "You have caused an diplomatic incident doing %s at %s."
+msgstr "Vous avez provoqué un incident diplomatique en effectuant %s à %s."
+
+#. TRANS: Europeans ... Suitcase Nuke ... San Francisco
+#: server/actiontools.c:465
+#, c-format
+msgid "The %s have caused an diplomatic incident doing %s to %s."
+msgstr "Les %s ont provoqué un incident diplomatique en effectuant %s sur %s."
+
+#. TRANS: Europeans ... Bribe Enemy Unit ... Partisan
+#: server/actiontools.c:475
+#, c-format
+msgid "The %s have caused an diplomatic incident doing %s to your %s."
+msgstr ""
+"Les %s ont provoqué un incident diplomatique en effectuant %s sur votre %s."
+
+#. TRANS: Europeans ... Explode Nuclear ... (54, 26)
+#: server/actiontools.c:486
+#, c-format
+msgid "The %s have caused an diplomatic incident doing %s at %s."
+msgstr "Les %s ont provoqué un incident diplomatique en effectuant %s à %s."
+
+#. TRANS: Reason that a building was added to the city.
+#. *        Building is given for free to player's first city.
+#: server/citytools.c:1473 server/citytools.c:1496
+#, c-format
+msgid "?initbldg:Free %s"
+msgstr "%s offert"
+
+#: server/cityturn.c:1202
+#, c-format
+msgid "%s can't build %s from the worklist. Postponing..."
+msgstr "%s ne peut pas construire %s de la liste de travail. Différé..."
+
+#: server/cityturn.c:2120
+#, c-format
+msgid ""
+"%s can't build %s from the worklist; only available once %d turns old form. "
+"Postponing..."
+msgstr ""
+"%s ne peut pas construire %s de la liste de travail ; seulement disponible "
+"quand la forme a %d tours. Différé..."
+
+#: server/cityturn.c:2589
+#, c-format
+msgid "Citizens in %s perish for their failure to upkeep units!"
+msgstr ""
+"Les citoyens à %s ont péri pour leur manquement à l'entretien des unités !"
+
+#. TRANS: <city> is finished building <unit>, carrying <goods>.
+#: server/cityturn.c:2913
+#, c-format
+msgid "%s is finished building %s, carrying %s."
+msgstr "%s a achevé la construction de %s, transportant %s."
+
+#: server/edithand.c:1133
+#, c-format
+msgid ""
+"Cannot set infrapoints for player %d (%s) because the value %d is outside "
+"the allowed range."
+msgstr ""
+"Impossible de définir les points d'infra du joueur %d (%s) car la valeur %d "
+"est en dehors de la plage autorisée."
+
+#: server/plrhand.c:420
+#, c-format
+msgid "You looted parts of %s map!"
+msgstr "Vous avez pillé des morceaux de la carte du peuple %s !"
+
+#: server/plrhand.c:429
+#, c-format
+msgid "You loot %d gold!"
+msgid_plural "You loot %d gold!"
+msgstr[0] "Vous pillez %d lingot !"
+msgstr[1] "Vous pillez %d lingots !"
+
+#. TRANS: Getting a city as loot
+#: server/plrhand.c:493
+#, c-format
+msgid "You conquer %s as loot!"
+msgstr "Vous prenez %s comme butin !"
+
+#: server/plrhand.c:3033
+#, c-format
+msgid "Could not throw %s into civil war - maxplayers (%d) reached"
+msgstr ""
+"Impossible de plonger %s dans une guerre civile - maxplayers (%d) atteint"
+
+#: server/savegame/savegame2.c:3091 server/savegame/savegame2.c:3097
+#: server/savegame/savegame3.c:4028 server/savegame/savegame3.c:4034
+#, c-format
+msgid "%s did not give shared vision to team member %s."
+msgstr "%s n'a pas donné la vue partagée au membre de l'équipe %s."
+
+#: server/savegame/savegame2.c:5706 server/savegame/savegame3.c:8129
+#, c-format
+msgid ""
+"%s inconsistency: Has never had their first city, but has cities this very "
+"moment. Fixing."
+msgstr ""
+"Incohérence de %s : n'a jamais eu sa première ville, mais a des villes en "
+"ce moment même. Correction."
+
+#: server/scripting/script_fcdb.c:311
+msgid "Database capabilities not compatible with server"
+msgstr "Capacités de la base de données incompatibles avec le serveur"
+
+#: server/scripting/script_fcdb.c:341
+#, c-format
+msgid "Database not compatible. Freeciv caps: %s, DB caps: %s"
+msgstr ""
+"Base de données incompatible. Capacités de Freeciv : %s, capacités de la "
+"base : %s"
+
+#: server/unittools.c:2559
+#, c-format
+msgid "%s %s collected ransom of %s."
+msgstr "%2$s (%1$s) a perçu la rançon de %3$s."
+
+#: server/unittools.c:2565
+#, c-format
+msgid "%s %s collected ransom of %s and %d other unit."
+msgid_plural "%s %s collected ransom of %s and %d other units."
+msgstr[0] "%2$s (%1$s) a perçu la rançon de %3$s et de %4$d autre unité."
+msgstr[1] "%2$s (%1$s) a perçu la rançon de %3$s et de %4$d autres unités."

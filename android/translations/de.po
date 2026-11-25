@@ -1,0 +1,98 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Alaska"
+msgstr "alaskisch"
+
+msgid "?plural:Alaskans"
+msgstr "Alaskaner"
+
+msgid "?plural:Animals"
+msgstr "Tiere"
+
+msgid "Conch"
+msgstr "conchisch"
+
+msgid "?plural:Conch"
+msgstr "Conch"
+
+msgid "Dagestan"
+msgstr "dagestanisch"
+
+msgid "?plural:Dagestani"
+msgstr "Dagestaner"
+
+msgid "Donetsk"
+msgstr "donezkisch"
+
+msgid "?plural:Donchyani"
+msgstr "Donezker"
+
+msgid "Floridian"
+msgstr "floridianisch"
+
+msgid "?plural:Floridians"
+msgstr "Floridianer"
+
+msgid "Louisianian"
+msgstr "louisianisch"
+
+msgid "?plural:Louisianians"
+msgstr "Louisianer"
+
+msgid "Luhansk"
+msgstr "luhanskisch"
+
+msgid "?plural:Luhansk"
+msgstr "Luhansker"
+
+msgid "Minnesotan"
+msgstr "minnesotisch"
+
+msgid "?plural:Minnesotans"
+msgstr "Minnesotaner"
+
+msgid "Northern Irish"
+msgstr "nordirisch"
+
+msgid "?plural:Northern Irish"
+msgstr "Nordiren"
+
+msgid "?plural:Polynesians"
+msgstr "Polynesier"
+
+msgid "Poyais"
+msgstr "poyaisch"
+
+msgid "Poyaisians"
+msgstr "Poyaiser"
+
+msgid "Toki Ponan"
+msgstr "toki-ponisch"
+
+msgid "?plural:Toki Ponans"
+msgstr "Toki-Poner"
+
+msgid "Tuvaluan"
+msgstr "tuvaluisch"
+
+msgid "?plural:I-Tuvaluan"
+msgstr "Tuvaluer"
+
+msgid "?nationgroup:Barbarian"
+msgstr "Barbaren"
+
+# Ruleset names the player sees that Freeciv has not translated
+
+msgid "?extra:Mine"
+msgstr "Mine"
+
+msgid "?extra:Pollution"
+msgstr "Verschmutzung"
+
+msgid "Goods"
+msgstr "Waren"
+
+msgid "Industrial Accident"
+msgstr "Industrieunfall"

@@ -1,0 +1,212 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Ålander"
+msgstr "Аландці"
+
+msgid "?plural:Ålanders"
+msgstr "Аландці"
+
+msgid "Alaska"
+msgstr "Аляскинці"
+
+msgid "?plural:Alaskans"
+msgstr "Аляскинці"
+
+msgid "Animal Kingdom"
+msgstr "Тваринний світ"
+
+msgid "?plural:Animals"
+msgstr "Тварини"
+
+msgid "Burkinabé"
+msgstr "Буркінійці"
+
+msgid "?plural:Burkinabés"
+msgstr "Буркінійці"
+
+msgid "Cañari"
+msgstr "Каньярі"
+
+msgid "?plural:Cañaris"
+msgstr "Каньярі"
+
+msgid "Chiapanec"
+msgstr "Чіапанеки"
+
+msgid "?plural:Chiapanecs"
+msgstr "Чіапанеки"
+
+msgid "Chickasaw"
+msgstr "Чикасо"
+
+msgid "?plural:Chickasaws"
+msgstr "Чикасо"
+
+msgid "Choctaw"
+msgstr "Чокто"
+
+msgid "?plural:Choctaws"
+msgstr "Чокто"
+
+msgid "Chumash"
+msgstr "Чумаші"
+
+msgid "Conch"
+msgstr "Конки"
+
+msgid "?plural:Conch"
+msgstr "Конки"
+
+msgid "Brazzaville-Congolese"
+msgstr "Конголезці (Браззавіль)"
+
+msgid "?plural:Brazzaville-Congolese"
+msgstr "Конголезці (Браззавіль)"
+
+msgid "Dagestan"
+msgstr "Дагестанці"
+
+msgid "?plural:Dagestani"
+msgstr "Дагестанці"
+
+msgid "Darfuri"
+msgstr "Дарфурці"
+
+msgid "?plural:Darfuris"
+msgstr "Дарфурці"
+
+msgid "Donetsk"
+msgstr "Донеччани"
+
+msgid "?plural:Donchyani"
+msgstr "Донеччани"
+
+msgid "Equatoguinean"
+msgstr "Екваторіальногвінейці"
+
+msgid "?plural:Equatoguineans"
+msgstr "Екваторіальногвінейці"
+
+msgid "Floridian"
+msgstr "Флоридці"
+
+msgid "?plural:Floridians"
+msgstr "Флоридці"
+
+msgid "Göktürk"
+msgstr "Кок-тюрки"
+
+msgid "?plural:Göktürks"
+msgstr "Кок-тюрки"
+
+msgid "Liegean"
+msgstr "Льєжці"
+
+msgid "?plural:Liegeans"
+msgstr "Льєжці"
+
+msgid "Louisianian"
+msgstr "Луїзіанці"
+
+msgid "?plural:Louisianians"
+msgstr "Луїзіанці"
+
+msgid "Luhansk"
+msgstr "Луганчани"
+
+msgid "?plural:Luhansk"
+msgstr "Луганчани"
+
+msgid "Métis"
+msgstr "Метиси"
+
+msgid "?plural:Métis"
+msgstr "Метиси"
+
+msgid "Mi'kmaq"
+msgstr "Мікмаки"
+
+msgid "Minnesotan"
+msgstr "Міннесотці"
+
+msgid "?plural:Minnesotans"
+msgstr "Міннесотці"
+
+msgid "Nimíipuu"
+msgstr "Нез-персе"
+
+msgid "?plural:Nimíipuu"
+msgstr "Нез-персе"
+
+msgid "Northern Irish"
+msgstr "Північні ірландці"
+
+msgid "?plural:Northern Irish"
+msgstr "Північні ірландці"
+
+msgid "Otomí"
+msgstr "Отомі"
+
+msgid "?plural:Otomíes"
+msgstr "Отомі"
+
+msgid "Palauan"
+msgstr "Палауанці"
+
+msgid "?plural:Palauans"
+msgstr "Палауанці"
+
+msgid "?plural:Polynesians"
+msgstr "Полінезійці"
+
+msgid "Poyais"
+msgstr "Пояйці"
+
+msgid "Poyaisians"
+msgstr "Пояйці"
+
+msgid "Rarámuri"
+msgstr "Тараумара"
+
+msgid "?plural:Rarámuris"
+msgstr "Тараумара"
+
+msgid "Toki Ponan"
+msgstr "Токіпонці"
+
+msgid "?plural:Toki Ponans"
+msgstr "Токіпонці"
+
+msgid "Tuvaluan"
+msgstr "Тувалуанці"
+
+msgid "?plural:I-Tuvaluan"
+msgstr "Тувалуанці"
+
+msgid "Volapükan"
+msgstr "Волапюкці"
+
+msgid "?plural:Volapükans"
+msgstr "Волапюкці"
+
+msgid "?nationgroup:Barbarian"
+msgstr "Варвари"
+
+# Ruleset names the player sees that Freeciv has not translated
+
+msgid "?extra:Mine"
+msgstr "Шахта"
+
+msgid "?extra:Pollution"
+msgstr "Забруднення"
+
+msgid "Goods"
+msgstr "Товари"
+
+msgid "Industrial Accident"
+msgstr "Промислова аварія"
+
+msgid "Oil Well"
+msgstr "Нафтова свердловина"

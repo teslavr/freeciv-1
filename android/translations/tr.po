@@ -1,0 +1,2768 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Abkhaz"
+msgstr "Abhaz"
+
+msgid "?plural:Abkhazians"
+msgstr "Abhazlar"
+
+msgid "Abyssinian"
+msgstr "Habeş"
+
+msgid "?plural:Abyssinians"
+msgstr "Habeşler"
+
+msgid "Acadian"
+msgstr "Akadyalı"
+
+msgid "?plural:Acadians"
+msgstr "Akadyalılar"
+
+msgid "Acehnese"
+msgstr "Açeli"
+
+msgid "?plural:Acehnese"
+msgstr "Açeliler"
+
+msgid "Acrean"
+msgstr "Acreli"
+
+msgid "?plural:Acreans"
+msgstr "Acreliler"
+
+msgid "African"
+msgstr "Afrikalı"
+
+msgid "?plural:Africans"
+msgstr "Afrikalılar"
+
+msgid "Ainu"
+msgstr "Aynu"
+
+msgid "?plural:Ainu"
+msgstr "Aynular"
+
+msgid "Akwe"
+msgstr "Akwe"
+
+msgid "?plural:Akwe"
+msgstr "Akweler"
+
+msgid "Andalusi"
+msgstr "Endülüslü"
+
+msgid "?plural:Andalusis"
+msgstr "Endülüslüler"
+
+msgid "Ålander"
+msgstr "Ålandlı"
+
+msgid "?plural:Ålanders"
+msgstr "Ålandlılar"
+
+msgid "Alaska"
+msgstr "Alaskalı"
+
+msgid "?plural:Alaskans"
+msgstr "Alaskalılar"
+
+msgid "Albanian"
+msgstr "Arnavut"
+
+msgid "?plural:Albanians"
+msgstr "Arnavutlar"
+
+msgid "Aleut"
+msgstr "Aleut"
+
+msgid "?plural:Aleuts"
+msgstr "Aleutlar"
+
+msgid "Alsatian"
+msgstr "Alsaslı"
+
+msgid "?plural:Alsatians"
+msgstr "Alsaslılar"
+
+msgid "Amazigh"
+msgstr "Amazig"
+
+msgid "?plural:Imazighen"
+msgstr "Amazigler"
+
+msgid "Amazonian"
+msgstr "Amazon"
+
+msgid "?plural:Amazons"
+msgstr "Amazonlar"
+
+msgid "Andorran"
+msgstr "Andorralı"
+
+msgid "?plural:Andorrans"
+msgstr "Andorralılar"
+
+msgid "Angolan"
+msgstr "Angolalı"
+
+msgid "?plural:Angolans"
+msgstr "Angolalılar"
+
+msgid "Anhaltian"
+msgstr "Anhaltlı"
+
+msgid "?plural:Anhaltians"
+msgstr "Anhaltlılar"
+
+msgid "Animal Kingdom"
+msgstr "Hayvanlar Âlemi"
+
+msgid "?plural:Animals"
+msgstr "Hayvanlar"
+
+msgid "Anishinaabe"
+msgstr "Anişinabe"
+
+msgid "?plural:Anishinaabeg"
+msgstr "Anişinabeler"
+
+msgid "Antiguan and Barbudan"
+msgstr "Antigua ve Barbudalı"
+
+msgid "?plural:Antiguans and Barbudans"
+msgstr "Antigua ve Barbudalılar"
+
+msgid "Antillean"
+msgstr "Antilli"
+
+msgid "?plural:Antilleans"
+msgstr "Antilliler"
+
+msgid "Apache"
+msgstr "Apaçi"
+
+msgid "?plural:Apaches"
+msgstr "Apaçiler"
+
+msgid "Aragonese"
+msgstr "Aragonlu"
+
+msgid "?plural:Aragonese"
+msgstr "Aragonlular"
+
+msgid "Ashanti"
+msgstr "Aşanti"
+
+msgid "?plural:Ashantis"
+msgstr "Aşantiler"
+
+msgid "Assamese"
+msgstr "Assamlı"
+
+msgid "?plural:Assamese"
+msgstr "Assamlılar"
+
+msgid "Asturian"
+msgstr "Asturyalı"
+
+msgid "?plural:Asturians"
+msgstr "Asturyalılar"
+
+msgid "Atlantean"
+msgstr "Atlantisli"
+
+msgid "?plural:Atlantean"
+msgstr "Atlantisliler"
+
+msgid "Avar"
+msgstr "Avar"
+
+msgid "?plural:Avars"
+msgstr "Avarlar"
+
+msgid "Aymara"
+msgstr "Aymara"
+
+msgid "?plural:Aymaras"
+msgstr "Aymaralar"
+
+msgid "Azeri"
+msgstr "Azeri"
+
+msgid "?plural:Azeris"
+msgstr "Azeriler"
+
+msgid "Badian"
+msgstr "Badenli"
+
+msgid "?plural:Badians"
+msgstr "Badenliler"
+
+msgid "Bahamian"
+msgstr "Bahamalı"
+
+msgid "?plural:Bahamians"
+msgstr "Bahamalılar"
+
+msgid "Bahraini"
+msgstr "Bahreynli"
+
+msgid "?plural:Bahrainis"
+msgstr "Bahreynliler"
+
+msgid "Bangladeshi"
+msgstr "Bangladeşli"
+
+msgid "?plural:Bangladeshis"
+msgstr "Bangladeşliler"
+
+msgid "Barbadian"
+msgstr "Barbadoslu"
+
+msgid "?plural:Barbadians"
+msgstr "Barbadoslular"
+
+msgid "Bashkir"
+msgstr "Başkurt"
+
+msgid "?plural:Bashkirs"
+msgstr "Başkurtlar"
+
+msgid "Basque"
+msgstr "Bask"
+
+msgid "?plural:Basques"
+msgstr "Basklar"
+
+msgid "Belarusian"
+msgstr "Belaruslu"
+
+msgid "?plural:Belarusians"
+msgstr "Belaruslular"
+
+msgid "Belgic"
+msgstr "Belg"
+
+msgid "?plural:Belgae"
+msgstr "Belgler"
+
+msgid "Belizean"
+msgstr "Belizeli"
+
+msgid "?plural:Belizeans"
+msgstr "Belizeliler"
+
+msgid "Benin"
+msgstr "Benin"
+
+msgid "?plural:Benin"
+msgstr "Beninler"
+
+msgid "Beninese"
+msgstr "Beninli"
+
+msgid "?plural:Beninese"
+msgstr "Beninliler"
+
+msgid "Bhutanese"
+msgstr "Butanlı"
+
+msgid "?plural:Bhutanese"
+msgstr "Butanlılar"
+
+msgid "Biafran"
+msgstr "Biafralı"
+
+msgid "?plural:Biafrans"
+msgstr "Biafralılar"
+
+msgid "Bissau-Guinean"
+msgstr "Gine-Bissaulu"
+
+msgid "?plural:Bissau-Guineans"
+msgstr "Gine-Bissaulular"
+
+msgid "Boian"
+msgstr "Boi"
+
+msgid "?plural:Boii"
+msgstr "Boiler"
+
+msgid "Bolivian"
+msgstr "Bolivyalı"
+
+msgid "?plural:Bolivians"
+msgstr "Bolivyalılar"
+
+msgid "Bosnian-Herzegovinian"
+msgstr "Bosna-Hersekli"
+
+msgid "Bosporan"
+msgstr "Bosporlu"
+
+msgid "?plural:Bosporans"
+msgstr "Bosporlular"
+
+msgid "Botswanan"
+msgstr "Botsvanalı"
+
+msgid "?plural:Botswanans"
+msgstr "Botsvanalılar"
+
+msgid "Brandenburgian"
+msgstr "Brandenburglu"
+
+msgid "?plural:Brandenburgians"
+msgstr "Brandenburglular"
+
+msgid "Breton"
+msgstr "Breton"
+
+msgid "?plural:Bretons"
+msgstr "Bretonlar"
+
+msgid "?plural:British"
+msgstr "Britanyalılar"
+
+msgid "Briton"
+msgstr "Briton"
+
+msgid "Bruneian"
+msgstr "Bruneyli"
+
+msgid "?plural:Bruneians"
+msgstr "Bruneyliler"
+
+msgid "Burgundian"
+msgstr "Burgonyalı"
+
+msgid "?plural:Burgundians"
+msgstr "Burgonyalılar"
+
+msgid "Burgundic"
+msgstr "Burgond"
+
+msgid "?plural:Burgunds"
+msgstr "Burgondlar"
+
+msgid "Burkinabé"
+msgstr "Burkinalı"
+
+msgid "?plural:Burkinabés"
+msgstr "Burkinalılar"
+
+msgid "Burundian"
+msgstr "Burundili"
+
+msgid "?plural:Burundians"
+msgstr "Burundililer"
+
+msgid "Buryat"
+msgstr "Buryat"
+
+msgid "?plural:Buryats"
+msgstr "Buryatlar"
+
+msgid "Californian"
+msgstr "Kaliforniyalı"
+
+msgid "?plural:Californians"
+msgstr "Kaliforniyalılar"
+
+msgid "Cambodian"
+msgstr "Kamboçyalı"
+
+msgid "?plural:Cambodians"
+msgstr "Kamboçyalılar"
+
+msgid "Cameroonian"
+msgstr "Kamerunlu"
+
+msgid "?plural:Cameroonians"
+msgstr "Kamerunlular"
+
+msgid "Cañari"
+msgstr "Cañari"
+
+msgid "?plural:Cañaris"
+msgstr "Cañariler"
+
+msgid "Cantonese"
+msgstr "Kantonlu"
+
+msgid "?plural:Cantonese"
+msgstr "Kantonlular"
+
+msgid "Cape Verdean"
+msgstr "Yeşil Burunlu"
+
+msgid "?plural:Cape Verdean"
+msgstr "Yeşil Burunlular"
+
+msgid "Carantanian"
+msgstr "Karantanyalı"
+
+msgid "?plural:Carantanians"
+msgstr "Karantanyalılar"
+
+msgid "Castilian"
+msgstr "Kastilyalı"
+
+msgid "?plural:Castilians"
+msgstr "Kastilyalılar"
+
+msgid "Celtiberian"
+msgstr "Keltiber"
+
+msgid "?plural:Celtiberians"
+msgstr "Keltiberler"
+
+msgid "Celtic"
+msgstr "Kelt"
+
+msgid "?plural:Celts"
+msgstr "Keltler"
+
+msgid "Central African"
+msgstr "Orta Afrikalı"
+
+msgid "?plural:Central Africans"
+msgstr "Orta Afrikalılar"
+
+msgid "Central American"
+msgstr "Orta Amerikalı"
+
+msgid "?plural:Central Americans"
+msgstr "Orta Amerikalılar"
+
+msgid "Central Lithuanian"
+msgstr "Orta Litvanyalı"
+
+msgid "?plural:Central Lithuanians"
+msgstr "Orta Litvanyalılar"
+
+msgid "Chadian"
+msgstr "Çadlı"
+
+msgid "?plural:Chadians"
+msgstr "Çadlılar"
+
+msgid "Cham"
+msgstr "Çam"
+
+msgid "?plural:Chams"
+msgstr "Çamlar"
+
+msgid "Chananean"
+msgstr "Kenanlı"
+
+msgid "?plural:Chananeans"
+msgstr "Kenanlılar"
+
+msgid "Chechen"
+msgstr "Çeçen"
+
+msgid "?plural:Chechens"
+msgstr "Çeçenler"
+
+msgid "Cherokee"
+msgstr "Çeroki"
+
+msgid "?plural:Cherokees"
+msgstr "Çerokiler"
+
+msgid "Chiapanec"
+msgstr "Çiyapanek"
+
+msgid "?plural:Chiapanecs"
+msgstr "Çiyapanekler"
+
+msgid "Chickasaw"
+msgstr "Çikaso"
+
+msgid "?plural:Chickasaws"
+msgstr "Çikasolar"
+
+msgid "Chimu"
+msgstr "Çimu"
+
+msgid "?plural:Chimu"
+msgstr "Çimular"
+
+msgid "Chinook"
+msgstr "Çinuk"
+
+msgid "?plural:Chinooks"
+msgstr "Çinuklar"
+
+msgid "Choctaw"
+msgstr "Çokto"
+
+msgid "?plural:Choctaws"
+msgstr "Çoktolar"
+
+msgid "Chola"
+msgstr "Çola"
+
+msgid "?plural:Cholas"
+msgstr "Çolalar"
+
+msgid "Chrobatian"
+msgstr "Beyaz Hırvat"
+
+msgid "?plural:Chrobatians"
+msgstr "Beyaz Hırvatlar"
+
+msgid "Chumash"
+msgstr "Çumaş"
+
+msgid "?plural:Chumash"
+msgstr "Çumaşlar"
+
+msgid "Chuvash"
+msgstr "Çuvaş"
+
+msgid "?plural:Chuvashes"
+msgstr "Çuvaşlar"
+
+msgid "Circassian"
+msgstr "Çerkez"
+
+msgid "?plural:Circassians"
+msgstr "Çerkezler"
+
+msgid "Comanche"
+msgstr "Komançi"
+
+msgid "?plural:Comanches"
+msgstr "Komançiler"
+
+msgid "Comorian"
+msgstr "Komorlu"
+
+msgid "?plural:Comorians"
+msgstr "Komorlular"
+
+msgid "Conch"
+msgstr "Konk"
+
+msgid "?plural:Conch"
+msgstr "Konklar"
+
+msgid "Congolese"
+msgstr "Kongolu"
+
+msgid "?plural:Congolese"
+msgstr "Kongolular"
+
+msgid "Brazzaville-Congolese"
+msgstr "Brazzaville Kongolu"
+
+msgid "?plural:Brazzaville-Congolese"
+msgstr "Brazzaville Kongolular"
+
+msgid "Corsican"
+msgstr "Korsikalı"
+
+msgid "?plural:Corsicans"
+msgstr "Korsikalılar"
+
+msgid "Cossack"
+msgstr "Kozak"
+
+msgid "?plural:Cossacks"
+msgstr "Kozaklar"
+
+msgid "Costa Rican"
+msgstr "Kosta Rikalı"
+
+msgid "?plural:Costa Ricans"
+msgstr "Kosta Rikalılar"
+
+msgid "Cree"
+msgstr "Kri"
+
+msgid "?plural:Cree"
+msgstr "Kriler"
+
+msgid "Cretan"
+msgstr "Giritli"
+
+msgid "?plural:Cretans"
+msgstr "Giritliler"
+
+msgid "Crimean Tatar"
+msgstr "Kırım Tatar"
+
+msgid "?plural:Crimean Tatars"
+msgstr "Kırım Tatarlar"
+
+msgid "Crusader"
+msgstr "Haçlı"
+
+msgid "?plural:Crusaders"
+msgstr "Haçlılar"
+
+msgid "Curonian"
+msgstr "Kurlandlı"
+
+msgid "?plural:Curonians"
+msgstr "Kurlandlılar"
+
+msgid "Cuyavian"
+msgstr "Kuyavyalı"
+
+msgid "?plural:Cuyavians"
+msgstr "Kuyavyalılar"
+
+msgid "Cypriot"
+msgstr "Kıbrıslı"
+
+msgid "?plural:Cypriots"
+msgstr "Kıbrıslılar"
+
+msgid "Cyrenaican"
+msgstr "Sirenayikalı"
+
+msgid "?plural:Cyrenaicans"
+msgstr "Sirenayikalılar"
+
+msgid "Czechoslovakian"
+msgstr "Çekoslovak"
+
+msgid "?plural:Czechoslovakians"
+msgstr "Çekoslovaklar"
+
+msgid "Dacian"
+msgstr "Dak"
+
+msgid "?plural:Dacians"
+msgstr "Daklar"
+
+msgid "Dagestan"
+msgstr "Dağıstanlı"
+
+msgid "?plural:Dagestani"
+msgstr "Dağıstanlılar"
+
+msgid "Dahomean"
+msgstr "Dahomeyli"
+
+msgid "?plural:Dahomeans"
+msgstr "Dahomeyliler"
+
+msgid "Darfuri"
+msgstr "Darfurlu"
+
+msgid "?plural:Darfuris"
+msgstr "Darfurlular"
+
+msgid "Djiboutian"
+msgstr "Cibutili"
+
+msgid "?plural:Djiboutians"
+msgstr "Cibutililer"
+
+msgid "Dominican"
+msgstr "Dominikli"
+
+msgid "?plural:Dominicans"
+msgstr "Dominikliler"
+
+msgid "Dominicano"
+msgstr "Dominikanlı"
+
+msgid "?plural:Dominicanos"
+msgstr "Dominikanlılar"
+
+msgid "Donetsk"
+msgstr "Donetskli"
+
+msgid "?plural:Donchyani"
+msgstr "Donetskliler"
+
+msgid "Dryad"
+msgstr "Orman Perisi"
+
+msgid "?plural:Dryads"
+msgstr "Orman Perileri"
+
+msgid "East German"
+msgstr "Doğu Alman"
+
+msgid "?plural:East Germans"
+msgstr "Doğu Almanlar"
+
+msgid "East Timorese"
+msgstr "Doğu Timorlu"
+
+msgid "?plural:East Timorese"
+msgstr "Doğu Timorlular"
+
+msgid "Ecuadorian"
+msgstr "Ekvadorlu"
+
+msgid "?plural:Ecuadorians"
+msgstr "Ekvadorlular"
+
+msgid "Egyptian Arab"
+msgstr "Mısırlı Arap"
+
+msgid "?plural:Egyptian Arabs"
+msgstr "Mısırlı Araplar"
+
+msgid "Elamite"
+msgstr "Elamlı"
+
+msgid "?plural:Elamites"
+msgstr "Elamlılar"
+
+msgid "Emirati"
+msgstr "Emirlikli"
+
+msgid "?plural:Emiratis"
+msgstr "Emirlikliler"
+
+msgid "Epirote"
+msgstr "Epirli"
+
+msgid "?plural:Epirotes"
+msgstr "Epirliler"
+
+msgid "Equatoguinean"
+msgstr "Ekvator Gineli"
+
+msgid "?plural:Equatoguineans"
+msgstr "Ekvator Gineliler"
+
+msgid "Eritrean"
+msgstr "Eritreli"
+
+msgid "?plural:Eritreans"
+msgstr "Eritreliler"
+
+msgid "Esperant"
+msgstr "Esperantolu"
+
+msgid "?plural:Esperants"
+msgstr "Esperantolular"
+
+msgid "Etruscan"
+msgstr "Etrüsk"
+
+msgid "?plural:Etruscans"
+msgstr "Etrüskler"
+
+msgid "European"
+msgstr "Avrupalı"
+
+msgid "?plural:Europeans"
+msgstr "Avrupalılar"
+
+msgid "Evenki"
+msgstr "Evenk"
+
+msgid "?plural:Evenks"
+msgstr "Evenkler"
+
+msgid "Faroese"
+msgstr "Faroeli"
+
+msgid "?plural:Faroese"
+msgstr "Faroeliler"
+
+msgid "Fijian"
+msgstr "Fijili"
+
+msgid "?plural:Fijians"
+msgstr "Fijililer"
+
+msgid "Flemish"
+msgstr "Flaman"
+
+msgid "?plural:Flemings"
+msgstr "Flamanlar"
+
+msgid "Florentine"
+msgstr "Floransalı"
+
+msgid "?plural:Florentines"
+msgstr "Floransalılar"
+
+msgid "Floridian"
+msgstr "Floridalı"
+
+msgid "?plural:Floridians"
+msgstr "Floridalılar"
+
+msgid "Formosan"
+msgstr "Formozalı"
+
+msgid "?plural:Formosans"
+msgstr "Formozalılar"
+
+msgid "Franconian"
+msgstr "Frankonyalı"
+
+msgid "?plural:Franconians"
+msgstr "Frankonyalılar"
+
+msgid "Frankish"
+msgstr "Frank"
+
+msgid "?plural:Franks"
+msgstr "Franklar"
+
+msgid "Frisian"
+msgstr "Frizyalı"
+
+msgid "?plural:Frisians"
+msgstr "Frizyalılar"
+
+msgid "Friulian"
+msgstr "Friulili"
+
+msgid "?plural:Friulian"
+msgstr "Friulililer"
+
+msgid "Fulani"
+msgstr "Fulani"
+
+msgid "?plural:Fulani"
+msgstr "Fulaniler"
+
+msgid "Gabonese"
+msgstr "Gabonlu"
+
+msgid "?plural:Gabonese"
+msgstr "Gabonlular"
+
+msgid "Gaelic"
+msgstr "Gael"
+
+msgid "?plural:Gaels"
+msgstr "Gaeller"
+
+msgid "Gambian"
+msgstr "Gambiyalı"
+
+msgid "?plural:Gambians"
+msgstr "Gambiyalılar"
+
+msgid "Genoese"
+msgstr "Cenevizli"
+
+msgid "?plural:Genoese"
+msgstr "Cenevizliler"
+
+msgid "Gepid"
+msgstr "Gepid"
+
+msgid "?plural:Gepids"
+msgstr "Gepidler"
+
+msgid "German Belgian"
+msgstr "Alman Belçikalı"
+
+msgid "?plural:German Belgians"
+msgstr "Alman Belçikalılar"
+
+msgid "Germanic"
+msgstr "Germen"
+
+msgid "?plural:Germanics"
+msgstr "Germenler"
+
+msgid "Ghana"
+msgstr "Gana"
+
+msgid "?plural:Ghana"
+msgstr "Ganalılar"
+
+msgid "Ghanaian"
+msgstr "Ganalı"
+
+msgid "?plural:Ghanaian"
+msgstr "Ganalılar"
+
+msgid "Ghaznavid"
+msgstr "Gazneli"
+
+msgid "?plural:Ghaznavids"
+msgstr "Gazneliler"
+
+msgid "Göktürk"
+msgstr "Göktürk"
+
+msgid "?plural:Göktürks"
+msgstr "Göktürkler"
+
+msgid "Golden Horde"
+msgstr "Altın Orda"
+
+msgid "?plural:Golden Horde"
+msgstr "Altın Orda"
+
+msgid "Gothic"
+msgstr "Got"
+
+msgid "?plural:Goths"
+msgstr "Gotlar"
+
+msgid "Greater Polish"
+msgstr "Büyük Polonyalı"
+
+msgid "?plural:Greater Poles"
+msgstr "Büyük Polonyalılar"
+
+msgid "Greenlander"
+msgstr "Grönlandlı"
+
+msgid "?plural:Greenlanders"
+msgstr "Grönlandlılar"
+
+msgid "Grenadian"
+msgstr "Grenadalı"
+
+msgid "?plural:Grenadians"
+msgstr "Grenadalılar"
+
+msgid "Guanche"
+msgstr "Guanş"
+
+msgid "?plural:Guanches"
+msgstr "Guanşlar"
+
+msgid "Guarani"
+msgstr "Guarani"
+
+msgid "?plural:Guarani"
+msgstr "Guaraniler"
+
+msgid "Guatemalan"
+msgstr "Guatemalalı"
+
+msgid "?plural:Guatemalans"
+msgstr "Guatemalalılar"
+
+msgid "Guinean"
+msgstr "Gineli"
+
+msgid "?plural:Guinean"
+msgstr "Gineliler"
+
+msgid "Gupta"
+msgstr "Gupta"
+
+msgid "?plural:Gupta"
+msgstr "Guptalar"
+
+msgid "Guyanese"
+msgstr "Guyanalı"
+
+msgid "?plural:Guyanese"
+msgstr "Guyanalılar"
+
+msgid "Hacker"
+msgstr "Hacker"
+
+msgid "?plural:Hackers"
+msgstr "Hackerlar"
+
+msgid "Haitian"
+msgstr "Haitili"
+
+msgid "?plural:Haitians"
+msgstr "Haitililer"
+
+msgid "Han"
+msgstr "Han"
+
+msgid "?plural:Han"
+msgstr "Hanlar"
+
+msgid "Hanoverian"
+msgstr "Hannoverli"
+
+msgid "?plural:Hanoverians"
+msgstr "Hannoverliler"
+
+msgid "Hanseatic"
+msgstr "Hansa"
+
+msgid "?plural:Hanseatic League"
+msgstr "Hansa Birliği"
+
+msgid "Hasinay"
+msgstr "Hasinay"
+
+msgid "?plural:Hasinay"
+msgstr "Hasinaylar"
+
+msgid "Hawaiian"
+msgstr "Havaili"
+
+msgid "?plural:Hawaiians"
+msgstr "Havaililer"
+
+msgid "Helvetian"
+msgstr "Helvet"
+
+msgid "?plural:Helvetians"
+msgstr "Helvetler"
+
+msgid "Hephthalite"
+msgstr "Akhun"
+
+msgid "?plural:Hephthalites"
+msgstr "Akhunlar"
+
+msgid "Hessian"
+msgstr "Hesseli"
+
+msgid "?plural:Hessians"
+msgstr "Hesseliler"
+
+msgid "Himyarite"
+msgstr "Himyeri"
+
+msgid "?plural:Himyar"
+msgstr "Himyeriler"
+
+msgid "Holy Roman"
+msgstr "Kutsal Roma"
+
+msgid "?plural:Holy Romans"
+msgstr "Kutsal Romalılar"
+
+msgid "Papal"
+msgstr "Papalık"
+
+msgid "?plural:Papal States"
+msgstr "Papalık Devletleri"
+
+msgid "Honduran"
+msgstr "Honduraslı"
+
+msgid "?plural:Hondurans"
+msgstr "Honduraslılar"
+
+msgid "Hopi"
+msgstr "Hopi"
+
+msgid "?plural:Hopis"
+msgstr "Hopiler"
+
+msgid "Hunnic"
+msgstr "Hun"
+
+msgid "?plural:Huns"
+msgstr "Hunlar"
+
+msgid "Iberian"
+msgstr "İber"
+
+msgid "?plural:Iberians"
+msgstr "İberler"
+
+msgid "Indo-European"
+msgstr "Hint-Avrupalı"
+
+msgid "?plural:Indo-Europeans"
+msgstr "Hint-Avrupalılar"
+
+msgid "Iranian"
+msgstr "İranlı"
+
+msgid "?plural:Iranians"
+msgstr "İranlılar"
+
+msgid "Israelite"
+msgstr "İsrail"
+
+msgid "?plural:Israelites"
+msgstr "İsrailoğulları"
+
+msgid "Italian Greek"
+msgstr "İtalyot Grek"
+
+msgid "?plural:Italian Greeks"
+msgstr "İtalyot Grekler"
+
+msgid "Ivoirian"
+msgstr "Fildişili"
+
+msgid "?plural:Ivoirian"
+msgstr "Fildişililer"
+
+msgid "Jaffna"
+msgstr "Jaffnalı"
+
+msgid "?plural:Jaffnas"
+msgstr "Jaffnalılar"
+
+msgid "Jamaican"
+msgstr "Jamaikalı"
+
+msgid "?plural:Jamaicans"
+msgstr "Jamaikalılar"
+
+msgid "Jolof"
+msgstr "Jolof"
+
+msgid "?plural:Jolof"
+msgstr "Joloflar"
+
+msgid "Jordanian"
+msgstr "Ürdünlü"
+
+msgid "?plural:Jordanian"
+msgstr "Ürdünlüler"
+
+msgid "Kalmyk"
+msgstr "Kalmuk"
+
+msgid "?plural:Kalmyks"
+msgstr "Kalmuklar"
+
+msgid "Kanem-Bornu"
+msgstr "Kanem-Bornu"
+
+msgid "?plural:Kanem-Bornu"
+msgstr "Kanem-Bornular"
+
+msgid "Karabakhi"
+msgstr "Karabağlı"
+
+msgid "?plural:Karabakhis"
+msgstr "Karabağlılar"
+
+msgid "Karelian"
+msgstr "Karel"
+
+msgid "?plural:Karelians"
+msgstr "Kareller"
+
+msgid "Karen"
+msgstr "Karen"
+
+msgid "?plural:Karens"
+msgstr "Karenler"
+
+msgid "Kashmiri"
+msgstr "Keşmirli"
+
+msgid "?plural:Kashmiris"
+msgstr "Keşmirliler"
+
+msgid "Kashubian"
+msgstr "Kaşub"
+
+msgid "?plural:Kashubians"
+msgstr "Kaşublar"
+
+msgid "Katangan"
+msgstr "Katangalı"
+
+msgid "?plural:Katangans"
+msgstr "Katangalılar"
+
+msgid "Kazakh"
+msgstr "Kazak"
+
+msgid "?plural:Kazakhs"
+msgstr "Kazaklar"
+
+msgid "Khazar"
+msgstr "Hazar"
+
+msgid "?plural:Khazars"
+msgstr "Hazarlar"
+
+msgid "Khmer"
+msgstr "Khmer"
+
+msgid "?plural:Khmers"
+msgstr "Khmerler"
+
+msgid "Khoisan"
+msgstr "Hoysan"
+
+msgid "?plural:Khoisan"
+msgstr "Hoysanlar"
+
+msgid "Khwarezmian"
+msgstr "Harezmli"
+
+msgid "?plural:Khwarezmians"
+msgstr "Harezmliler"
+
+msgid "Kiribati"
+msgstr "Kiribatili"
+
+msgid "?plural:I-Kiribati"
+msgstr "Kiribatililer"
+
+msgid "Kittitian and Nevisian"
+msgstr "Saint Kitts ve Nevisli"
+
+msgid "?plural:Kittitians and Nevisians"
+msgstr "Saint Kitts ve Nevisliler"
+
+msgid "Komi"
+msgstr "Komi"
+
+msgid "?plural:Komi"
+msgstr "Komiler"
+
+msgid "Kongo"
+msgstr "Kongo"
+
+msgid "?plural:Kongo"
+msgstr "Kongolular"
+
+msgid "Kosovar"
+msgstr "Kosovalı"
+
+msgid "?plural:Kosovars"
+msgstr "Kosovalılar"
+
+msgid "Kuna"
+msgstr "Kuna"
+
+msgid "?plural:Kunas"
+msgstr "Kunalar"
+
+msgid "Kurdish"
+msgstr "Kürt"
+
+msgid "?plural:Kurds"
+msgstr "Kürtler"
+
+msgid "Kushan"
+msgstr "Kuşan"
+
+msgid "?plural:Kushans"
+msgstr "Kuşanlar"
+
+msgid "Kuwaiti"
+msgstr "Kuveytli"
+
+msgid "?plural:Kuwaitis"
+msgstr "Kuveytliler"
+
+msgid "Kyrgyz"
+msgstr "Kırgız"
+
+msgid "?plural:Kyrgyzs"
+msgstr "Kırgızlar"
+
+msgid "Langobardic"
+msgstr "Lombard"
+
+msgid "?plural:Langobards"
+msgstr "Lombardlar"
+
+msgid "Laotian"
+msgstr "Laoslu"
+
+msgid "?plural:Laotians"
+msgstr "Laoslular"
+
+msgid "Latin"
+msgstr "Latin"
+
+msgid "?plural:Latins"
+msgstr "Latinler"
+
+msgid "Lebanese"
+msgstr "Lübnanlı"
+
+msgid "?plural:Lebanese"
+msgstr "Lübnanlılar"
+
+msgid "Lendian"
+msgstr "Lendiyalı"
+
+msgid "?plural:Lendians"
+msgstr "Lendiyalılar"
+
+msgid "Leonese"
+msgstr "Leonlu"
+
+msgid "?plural:Leonese"
+msgstr "Leonlular"
+
+msgid "Lesothoan"
+msgstr "Lesotholu"
+
+msgid "?plural:Lesothoans"
+msgstr "Lesotholular"
+
+msgid "Liberian"
+msgstr "Liberyalı"
+
+msgid "?plural:Liberians"
+msgstr "Liberyalılar"
+
+msgid "Liburnian"
+msgstr "Liburn"
+
+msgid "?plural:Liburnians"
+msgstr "Liburnlar"
+
+msgid "Liechtensteiner"
+msgstr "Lihtenştaynlı"
+
+msgid "?plural:Liechtensteiners"
+msgstr "Lihtenştaynlılar"
+
+msgid "Liegean"
+msgstr "Liègeli"
+
+msgid "?plural:Liegeans"
+msgstr "Liègeliler"
+
+msgid "Ligurian"
+msgstr "Ligur"
+
+msgid "?plural:Ligurians"
+msgstr "Ligurlar"
+
+msgid "Lipka Tatar"
+msgstr "Lipka Tatar"
+
+msgid "?plural:Lipka Tatars"
+msgstr "Lipka Tatarlar"
+
+msgid "Lippian"
+msgstr "Lippeli"
+
+msgid "?plural:Lippians"
+msgstr "Lippeliler"
+
+msgid "Lojbanistani"
+msgstr "Lojbanistanlı"
+
+msgid "?plural:Lojbanistanis"
+msgstr "Lojbanistanlılar"
+
+msgid "Lorrain"
+msgstr "Lorenli"
+
+msgid "?plural:Lorrains"
+msgstr "Lorenliler"
+
+msgid "Louisianian"
+msgstr "Louisianalı"
+
+msgid "?plural:Louisianians"
+msgstr "Louisianalılar"
+
+msgid "Luhansk"
+msgstr "Luhansklı"
+
+msgid "?plural:Luhansk"
+msgstr "Luhansklılar"
+
+msgid "Luwian"
+msgstr "Luvi"
+
+msgid "?plural:Luwians"
+msgstr "Luviler"
+
+msgid "Luxembourgish"
+msgstr "Lüksemburglu"
+
+msgid "?plural:Luxembourgians"
+msgstr "Lüksemburglular"
+
+msgid "Lycian"
+msgstr "Likyalı"
+
+msgid "?plural:Lycians"
+msgstr "Likyalılar"
+
+msgid "Maasai"
+msgstr "Masai"
+
+msgid "?plural:Maasais"
+msgstr "Masailer"
+
+msgid "Macedon"
+msgstr "Makedon"
+
+msgid "?plural:Macedons"
+msgstr "Makedonlar"
+
+msgid "Macedonian"
+msgstr "Makedonyalı"
+
+msgid "?plural:Macedonians"
+msgstr "Makedonyalılar"
+
+msgid "Majapahit"
+msgstr "Majapahit"
+
+msgid "?plural:Majapahit"
+msgstr "Majapahitler"
+
+msgid "Malawian"
+msgstr "Malavili"
+
+msgid "?plural:Malawians"
+msgstr "Malavililer"
+
+msgid "Maldivian"
+msgstr "Maldivli"
+
+msgid "?plural:Maldivians"
+msgstr "Maldivliler"
+
+msgid "Mali"
+msgstr "Mali"
+
+msgid "?plural:Malis"
+msgstr "Malililer"
+
+msgid "Maltese"
+msgstr "Maltalı"
+
+msgid "?plural:Maltese"
+msgstr "Maltalılar"
+
+msgid "Mamluk"
+msgstr "Memlük"
+
+msgid "?plural:Mamluks"
+msgstr "Memlükler"
+
+msgid "Manx"
+msgstr "Manli"
+
+msgid "?plural:Manx"
+msgstr "Manliler"
+
+msgid "Mapuche"
+msgstr "Mapuçe"
+
+msgid "?plural:Mapuche"
+msgstr "Mapuçeler"
+
+msgid "Marathi"
+msgstr "Marathi"
+
+msgid "?plural:Marathis"
+msgstr "Marathiler"
+
+msgid "Marshallese"
+msgstr "Marshall Adalı"
+
+msgid "?plural:Marshallese"
+msgstr "Marshall Adalılar"
+
+msgid "Mauritanian"
+msgstr "Moritanyalı"
+
+msgid "?plural:Mauritanians"
+msgstr "Moritanyalılar"
+
+msgid "Mauritian"
+msgstr "Morityuslu"
+
+msgid "?plural:Mauritians"
+msgstr "Morityuslular"
+
+msgid "Mazovian"
+msgstr "Mazovyalı"
+
+msgid "?plural:Mazovians"
+msgstr "Mazovyalılar"
+
+msgid "Mecklenburgian"
+msgstr "Mecklenburglu"
+
+msgid "?plural:Mecklenburgians"
+msgstr "Mecklenburglular"
+
+msgid "Median"
+msgstr "Med"
+
+msgid "?plural:Medians"
+msgstr "Medler"
+
+msgid "Messapian"
+msgstr "Mesap"
+
+msgid "?plural:Messapians"
+msgstr "Mesaplar"
+
+msgid "Métis"
+msgstr "Métis"
+
+msgid "?plural:Métis"
+msgstr "Métisler"
+
+msgid "Miao"
+msgstr "Miao"
+
+msgid "?plural:Miao"
+msgstr "Miaolar"
+
+msgid "Micronesian"
+msgstr "Mikronezyalı"
+
+msgid "?plural:Micronesian"
+msgstr "Mikronezyalılar"
+
+msgid "Mi'kmaq"
+msgstr "Mi'kmaq"
+
+msgid "?plural:Mi'kmaq"
+msgstr "Mi'kmaqlar"
+
+msgid "Milanese"
+msgstr "Milanolu"
+
+msgid "?plural:Milanese"
+msgstr "Milanolular"
+
+msgid "Minnesotan"
+msgstr "Minnesotalı"
+
+msgid "?plural:Minnesotans"
+msgstr "Minnesotalılar"
+
+msgid "Miskito"
+msgstr "Miskito"
+
+msgid "?plural:Miskito"
+msgstr "Miskitolar"
+
+msgid "Mitanni"
+msgstr "Mitanni"
+
+msgid "?plural:Mitanni"
+msgstr "Mitanniler"
+
+msgid "Mixtec"
+msgstr "Mixtek"
+
+msgid "?plural:Mixtecs"
+msgstr "Mixtekler"
+
+msgid "Moldovan"
+msgstr "Moldovalı"
+
+msgid "?plural:Moldovans"
+msgstr "Moldovalılar"
+
+msgid "Moluccan"
+msgstr "Molukalı"
+
+msgid "?plural:Moluccans"
+msgstr "Molukalılar"
+
+msgid "Mon"
+msgstr "Mon"
+
+msgid "?plural:Mons"
+msgstr "Monlar"
+
+msgid "Monegasque"
+msgstr "Monakolu"
+
+msgid "?plural:Monegasque"
+msgstr "Monakolular"
+
+msgid "Montenegrin"
+msgstr "Karadağlı"
+
+msgid "?plural:Montenegrins"
+msgstr "Karadağlılar"
+
+msgid "Moravian"
+msgstr "Moravyalı"
+
+msgid "?plural:Moravians"
+msgstr "Moravyalılar"
+
+msgid "Mordvin"
+msgstr "Mordvin"
+
+msgid "?plural:Mordvins"
+msgstr "Mordvinler"
+
+msgid "Moroccan"
+msgstr "Faslı"
+
+msgid "?plural:Moroccans"
+msgstr "Faslılar"
+
+msgid "Mozambican"
+msgstr "Mozambikli"
+
+msgid "?plural:Mozambicans"
+msgstr "Mozambikliler"
+
+msgid "Mughal"
+msgstr "Babürlü"
+
+msgid "?plural:Mughals"
+msgstr "Babürlüler"
+
+msgid "Muscovite"
+msgstr "Moskovalı"
+
+msgid "?plural:Muscovites"
+msgstr "Moskovalılar"
+
+msgid "Muskogee"
+msgstr "Muskogi"
+
+msgid "?plural:Muskogee"
+msgstr "Muskogiler"
+
+msgid "Mwiska"
+msgstr "Muiska"
+
+msgid "?plural:Mwiska"
+msgstr "Muiskalar"
+
+msgid "Namibian"
+msgstr "Namibyalı"
+
+msgid "?plural:Namibians"
+msgstr "Namibyalılar"
+
+msgid "Nauruan"
+msgstr "Naurulu"
+
+msgid "?plural:Nauruans"
+msgstr "Naurulular"
+
+msgid "Navajo"
+msgstr "Navaho"
+
+msgid "?plural:Navajo"
+msgstr "Navaholar"
+
+msgid "Neapolitan"
+msgstr "Napolili"
+
+msgid "?plural:Neapolitans"
+msgstr "Napolililer"
+
+msgid "Nenets"
+msgstr "Nenets"
+
+msgid "?plural:Nenets"
+msgstr "Nenetsler"
+
+msgid "Nepali"
+msgstr "Nepalli"
+
+msgid "?plural:Nepalis"
+msgstr "Nepalliler"
+
+msgid "Nestorian"
+msgstr "Nasturi"
+
+msgid "?plural:Nestorians"
+msgstr "Nasturiler"
+
+msgid "Newfoundland"
+msgstr "Newfoundlandlı"
+
+msgid "?plural:Newfoundlanders"
+msgstr "Newfoundlandlılar"
+
+msgid "Nicaraguan"
+msgstr "Nikaragualı"
+
+msgid "?plural:Nicaraguans"
+msgstr "Nikaragualılar"
+
+msgid "Nigerien"
+msgstr "Nijerli"
+
+msgid "?plural:Nigeriens"
+msgstr "Nijerliler"
+
+msgid "Nimíipuu"
+msgstr "Nimíipuu"
+
+msgid "?plural:Nimíipuu"
+msgstr "Nimíipuular"
+
+msgid "Norman"
+msgstr "Norman"
+
+msgid "?plural:Normans"
+msgstr "Normanlar"
+
+msgid "Northern Irish"
+msgstr "Kuzey İrlandalı"
+
+msgid "?plural:Northern Irish"
+msgstr "Kuzey İrlandalılar"
+
+msgid "North Korean"
+msgstr "Kuzey Koreli"
+
+msgid "?plural:North Koreans"
+msgstr "Kuzey Koreliler"
+
+msgid "Northumbrian"
+msgstr "Northumbrialı"
+
+msgid "?plural:Northumbrians"
+msgstr "Northumbrialılar"
+
+msgid "Novgorodian"
+msgstr "Novgorodlu"
+
+msgid "?plural:Novgorodians"
+msgstr "Novgorodlular"
+
+msgid "Nubian"
+msgstr "Nubyalı"
+
+msgid "?plural:Nubians"
+msgstr "Nubyalılar"
+
+msgid "Numidian"
+msgstr "Numidyalı"
+
+msgid "?plural:Numidians"
+msgstr "Numidyalılar"
+
+msgid "Nuu-chah-nulth"
+msgstr "Nuu-chah-nulth"
+
+msgid "?plural:Nuu-chah-nulth"
+msgstr "Nuu-chah-nulthlar"
+
+msgid "Occitan"
+msgstr "Oksitan"
+
+msgid "?plural:Occitans"
+msgstr "Oksitanlar"
+
+msgid "Ohlone"
+msgstr "Ohlone"
+
+msgid "?plural:Ohlone"
+msgstr "Ohloneler"
+
+msgid "Oldenburgian"
+msgstr "Oldenburglu"
+
+msgid "?plural:Oldenburgians"
+msgstr "Oldenburglular"
+
+msgid "Old Prussian"
+msgstr "Eski Prusyalı"
+
+msgid "?plural:Old Prussians"
+msgstr "Eski Prusyalılar"
+
+msgid "Omani"
+msgstr "Ummanlı"
+
+msgid "?plural:Omanis"
+msgstr "Ummanlılar"
+
+msgid "Ossetian"
+msgstr "Oset"
+
+msgid "?plural:Ossetians"
+msgstr "Osetler"
+
+msgid "Ostrogothic"
+msgstr "Ostrogot"
+
+msgid "?plural:Ostrogoths"
+msgstr "Ostrogotlar"
+
+msgid "Otomí"
+msgstr "Otomi"
+
+msgid "?plural:Otomíes"
+msgstr "Otomiler"
+
+msgid "Ozite"
+msgstr "Ozlu"
+
+msgid "?plural:Ozites"
+msgstr "Ozlular"
+
+msgid "Paeonian"
+msgstr "Peonyalı"
+
+msgid "?plural:Paeonians"
+msgstr "Peonyalılar"
+
+msgid "Pakistani"
+msgstr "Pakistanlı"
+
+msgid "?plural:Pakistanis"
+msgstr "Pakistanlılar"
+
+msgid "Palatinate"
+msgstr "Pfalzlı"
+
+msgid "?plural:Palatinate Germans"
+msgstr "Pfalz Almanları"
+
+msgid "Palauan"
+msgstr "Palaulu"
+
+msgid "?plural:Palauans"
+msgstr "Palaulular"
+
+msgid "Palestinian"
+msgstr "Filistinli"
+
+msgid "?plural:Palestinian"
+msgstr "Filistinliler"
+
+msgid "Palmyrene"
+msgstr "Palmiralı"
+
+msgid "?plural:Palmyrenes"
+msgstr "Palmiralılar"
+
+msgid "Panamanian"
+msgstr "Panamalı"
+
+msgid "?plural:Panamanians"
+msgstr "Panamalılar"
+
+msgid "Papua New Guinean"
+msgstr "Papua Yeni Gineli"
+
+msgid "?plural:Papua New Guineans"
+msgstr "Papua Yeni Gineliler"
+
+msgid "Paraguayan"
+msgstr "Paraguaylı"
+
+msgid "?plural:Paraguayans"
+msgstr "Paraguaylılar"
+
+msgid "Parthian"
+msgstr "Part"
+
+msgid "?plural:Parthians"
+msgstr "Partlar"
+
+msgid "Pashtun"
+msgstr "Peştun"
+
+msgid "?plural:Pashtuns"
+msgstr "Peştunlar"
+
+msgid "Pelasgian"
+msgstr "Pelasg"
+
+msgid "?plural:Pelasgians"
+msgstr "Pelasglar"
+
+msgid "Peruvian"
+msgstr "Perulu"
+
+msgid "?plural:Peruvians"
+msgstr "Perulular"
+
+msgid "Phrygian"
+msgstr "Frig"
+
+msgid "?plural:Phrygians"
+msgstr "Frigler"
+
+msgid "Pictish"
+msgstr "Pikt"
+
+msgid "?plural:Picts"
+msgstr "Piktler"
+
+msgid "Piedmontese"
+msgstr "Piyemonteli"
+
+msgid "?plural:Piedmontese"
+msgstr "Piyemonteliler"
+
+msgid "Pirate"
+msgstr "Korsan"
+
+msgid "?plural:Pirates"
+msgstr "Korsanlar"
+
+msgid "Polynesian"
+msgstr "Polinezyalı"
+
+msgid "?plural:Polynesians"
+msgstr "Polinezyalılar"
+
+msgid "Pontic"
+msgstr "Pontuslu"
+
+msgid "?plural:Pontians"
+msgstr "Pontuslular"
+
+msgid "Poyais"
+msgstr "Poyaisli"
+
+msgid "Poyaisians"
+msgstr "Poyaisliler"
+
+msgid "Prussian"
+msgstr "Prusyalı"
+
+msgid "?plural:Prussians"
+msgstr "Prusyalılar"
+
+msgid "Puerto Rican"
+msgstr "Porto Rikolu"
+
+msgid "?plural:Puerto Ricans"
+msgstr "Porto Rikolular"
+
+msgid "P'urhepecha"
+msgstr "P'urhepecha"
+
+msgid "?plural:P'urhepecha"
+msgstr "P'urhepechalar"
+
+msgid "Qatari"
+msgstr "Katarlı"
+
+msgid "?plural:Qataris"
+msgstr "Katarlılar"
+
+msgid "Rapa Nui"
+msgstr "Rapa Nui"
+
+msgid "?plural:Rapa Nui"
+msgstr "Rapa Nuiler"
+
+msgid "Rarámuri"
+msgstr "Rarámuri"
+
+msgid "?plural:Rarámuris"
+msgstr "Rarámuriler"
+
+msgid "Rhenish"
+msgstr "Renli"
+
+msgid "?plural:Rhenish"
+msgstr "Renliler"
+
+msgid "Riffian"
+msgstr "Rifli"
+
+msgid "?plural:Riffians"
+msgstr "Rifliler"
+
+msgid "Rio-Grandense"
+msgstr "Rio Grandeli"
+
+msgid "?plural:Rio-Grandenses"
+msgstr "Rio Grandeliler"
+
+msgid "Romansh"
+msgstr "Romanş"
+
+msgid "?plural:Romansh"
+msgstr "Romanşlar"
+
+msgid "Rusyn"
+msgstr "Rusin"
+
+msgid "?plural:Rusyns"
+msgstr "Rusinler"
+
+msgid "Kievan Rus'"
+msgstr "Kiev Rus"
+
+msgid "?plural:Kievan Rus'"
+msgstr "Kiev Rusları"
+
+msgid "Rwandan"
+msgstr "Ruandalı"
+
+msgid "?plural:Rwandans"
+msgstr "Ruandalılar"
+
+msgid "Sabine"
+msgstr "Sabin"
+
+msgid "?plural:Sabines"
+msgstr "Sabinler"
+
+msgid "Sahrawi"
+msgstr "Sahravi"
+
+msgid "?plural:Sahrawis"
+msgstr "Sahraviler"
+
+msgid "Saint Lucian"
+msgstr "Saint Lucialı"
+
+msgid "?plural:Saint Lucian"
+msgstr "Saint Lucialılar"
+
+msgid "Saka"
+msgstr "Saka"
+
+msgid "?plural:Saka"
+msgstr "Sakalar"
+
+msgid "Salishan"
+msgstr "Seliş"
+
+msgid "?plural:Salishans"
+msgstr "Selişler"
+
+msgid "Salvadoran"
+msgstr "Salvadorlu"
+
+msgid "?plural:Salvadorans"
+msgstr "Salvadorlular"
+
+msgid "Sammarinese"
+msgstr "San Marinolu"
+
+msgid "?plural:Sammarinese"
+msgstr "San Marinolular"
+
+msgid "Samnite"
+msgstr "Samnit"
+
+msgid "?plural:Samnites"
+msgstr "Samnitler"
+
+msgid "Samoan"
+msgstr "Samoalı"
+
+msgid "?plural:Samoans"
+msgstr "Samoalılar"
+
+msgid "Samogitian"
+msgstr "Jemaytiyalı"
+
+msgid "?plural:Samogitians"
+msgstr "Jemaytiyalılar"
+
+msgid "Santomean"
+msgstr "São Toméli"
+
+msgid "?plural:Santomeans"
+msgstr "São Toméliler"
+
+msgid "Sardinian"
+msgstr "Sardinyalı"
+
+msgid "?plural:Sardinians"
+msgstr "Sardinyalılar"
+
+msgid "Sarmatian"
+msgstr "Sarmat"
+
+msgid "?plural:Sarmatians"
+msgstr "Sarmatlar"
+
+msgid "Saudi"
+msgstr "Suudi"
+
+msgid "?plural:Saudis"
+msgstr "Suudiler"
+
+msgid "Savoyard"
+msgstr "Savoyalı"
+
+msgid "?plural:Savoyards"
+msgstr "Savoyalılar"
+
+msgid "Saxon"
+msgstr "Sakson"
+
+msgid "?plural:Saxons"
+msgstr "Saksonlar"
+
+msgid "Scanian"
+msgstr "Skånelı"
+
+msgid "?plural:Scanians"
+msgstr "Skånelılar"
+
+msgid "Schleswig-Holsteinian"
+msgstr "Schleswig-Holsteinlı"
+
+msgid "?plural:Schleswig-Holsteinians"
+msgstr "Schleswig-Holsteinlılar"
+
+msgid "Scottish Gaelic"
+msgstr "İskoç Gael"
+
+msgid "?plural:Scottish Gaels"
+msgstr "İskoç Gaeller"
+
+msgid "Scythian"
+msgstr "İskit"
+
+msgid "?plural:Scythians"
+msgstr "İskitler"
+
+msgid "Seleucid"
+msgstr "Selevkos"
+
+msgid "?plural:Seleucids"
+msgstr "Selevkoslar"
+
+msgid "Seljuk"
+msgstr "Selçuklu"
+
+msgid "?plural:Seljuks"
+msgstr "Selçuklular"
+
+msgid "Seminole"
+msgstr "Seminol"
+
+msgid "?plural:Seminoles"
+msgstr "Seminollar"
+
+msgid "Senegalese"
+msgstr "Senegalli"
+
+msgid "?plural:Senegalese"
+msgstr "Senegalliler"
+
+msgid "Seychellois"
+msgstr "Seyşelli"
+
+msgid "?plural:Seychellois"
+msgstr "Seyşelliler"
+
+msgid "Shan"
+msgstr "Şan"
+
+msgid "?plural:Shans"
+msgstr "Şanlar"
+
+msgid "Shawnee"
+msgstr "Şoni"
+
+msgid "?plural:Shawnee"
+msgstr "Şoniler"
+
+msgid "Sherpa"
+msgstr "Şerpa"
+
+msgid "?plural:Sherpas"
+msgstr "Şerpalar"
+
+msgid "Siberian"
+msgstr "Sibiryalı"
+
+msgid "?plural:Siberians"
+msgstr "Sibiryalılar"
+
+msgid "Sicilian"
+msgstr "Sicilyalı"
+
+msgid "?plural:Sicilians"
+msgstr "Sicilyalılar"
+
+msgid "Sierra Leonean"
+msgstr "Sierra Leoneli"
+
+msgid "?plural:Sierra Leoneans"
+msgstr "Sierra Leoneliler"
+
+msgid "Sikh"
+msgstr "Sih"
+
+msgid "?plural:Sikhs"
+msgstr "Sihler"
+
+msgid "Sikkimese"
+msgstr "Sikkimli"
+
+msgid "?plural:Sikkimese"
+msgstr "Sikkimliler"
+
+msgid "Sinhalese"
+msgstr "Sinhali"
+
+msgid "?plural:Sinhalese"
+msgstr "Sinhaliler"
+
+msgid "Slavic"
+msgstr "Slav"
+
+msgid "?plural:Slavs"
+msgstr "Slavlar"
+
+msgid "Solomon Islander"
+msgstr "Solomon Adalı"
+
+msgid "?plural:Solomon Islanders"
+msgstr "Solomon Adalılar"
+
+msgid "Somali"
+msgstr "Somalili"
+
+msgid "?plural:Somalis"
+msgstr "Somalililer"
+
+msgid "Somaliland"
+msgstr "Somaliland"
+
+msgid "?plural:Somalilanders"
+msgstr "Somalilandlar"
+
+msgid "Songhai"
+msgstr "Songay"
+
+msgid "?plural:Songhai"
+msgstr "Songaylar"
+
+msgid "Sorbian"
+msgstr "Sorb"
+
+msgid "?plural:Sorbs"
+msgstr "Sorblar"
+
+msgid "Sotho"
+msgstr "Sotho"
+
+msgid "?plural:Basotho"
+msgstr "Sotholar"
+
+msgid "South American"
+msgstr "Güney Amerikalı"
+
+msgid "?plural:South Americans"
+msgstr "Güney Amerikalılar"
+
+msgid "South Korean"
+msgstr "Güney Koreli"
+
+msgid "?plural:South Koreans"
+msgstr "Güney Koreliler"
+
+msgid "South Sudanese"
+msgstr "Güney Sudanlı"
+
+msgid "?plural:South Sudanese"
+msgstr "Güney Sudanlılar"
+
+msgid "South Vietnamese"
+msgstr "Güney Vietnamlı"
+
+msgid "?plural:South Vietnamese"
+msgstr "Güney Vietnamlılar"
+
+msgid "South Yemeni"
+msgstr "Güney Yemenli"
+
+msgid "?plural:South Yemenis"
+msgstr "Güney Yemenliler"
+
+msgid "Sri Vijaya"
+msgstr "Sriwijaya"
+
+msgid "?plural:Sri Vijaya"
+msgstr "Sriwijayalar"
+
+msgid "Suebian"
+msgstr "Süev"
+
+msgid "?plural:Suebians"
+msgstr "Süevler"
+
+msgid "Surinamese"
+msgstr "Surinamlı"
+
+msgid "?plural:Surinamese"
+msgstr "Surinamlılar"
+
+msgid "Swahili"
+msgstr "Svahili"
+
+msgid "?plural:Swahili"
+msgstr "Svahililer"
+
+msgid "Syrian"
+msgstr "Suriyeli"
+
+msgid "?plural:Syrians"
+msgstr "Suriyeliler"
+
+msgid "Tahitian"
+msgstr "Tahitili"
+
+msgid "?plural:Tahitians"
+msgstr "Tahitililer"
+
+msgid "Taino"
+msgstr "Taino"
+
+msgid "?plural:Taino"
+msgstr "Tainolar"
+
+msgid "Tairona"
+msgstr "Tairona"
+
+msgid "?plural:Tairona"
+msgstr "Taironalar"
+
+msgid "Tajik"
+msgstr "Tacik"
+
+msgid "?plural:Tajiks"
+msgstr "Tacikler"
+
+msgid "Tanganyikan"
+msgstr "Tanganikalı"
+
+msgid "?plural:Tanganyikans"
+msgstr "Tanganikalılar"
+
+msgid "Tanzanian"
+msgstr "Tanzanyalı"
+
+msgid "?plural:Tanzanians"
+msgstr "Tanzanyalılar"
+
+msgid "Tatar"
+msgstr "Tatar"
+
+msgid "?plural:Tatars"
+msgstr "Tatarlar"
+
+msgid "Knights Templar"
+msgstr "Tapınak Şövalyeleri"
+
+msgid "?plural:Templars"
+msgstr "Tapınakçılar"
+
+msgid "Teutonic"
+msgstr "Töton"
+
+msgid "?plural:Teutonic Order"
+msgstr "Töton Şövalyeleri"
+
+msgid "Thracian"
+msgstr "Trak"
+
+msgid "?plural:Thracians"
+msgstr "Traklar"
+
+msgid "Thuringian"
+msgstr "Thüringenli"
+
+msgid "?plural:Thuringians"
+msgstr "Thüringenliler"
+
+msgid "Timurid"
+msgstr "Timurlu"
+
+msgid "?plural:Timurids"
+msgstr "Timurlular"
+
+msgid "Tocharian"
+msgstr "Tohar"
+
+msgid "?plural:Tocharians"
+msgstr "Toharlar"
+
+msgid "Togolese"
+msgstr "Togolu"
+
+msgid "?plural:Togolese"
+msgstr "Togolular"
+
+msgid "Toki Ponan"
+msgstr "Toki Ponalı"
+
+msgid "?plural:Toki Ponans"
+msgstr "Toki Ponalılar"
+
+msgid "Toltec"
+msgstr "Toltek"
+
+msgid "?plural:Toltecs"
+msgstr "Toltekler"
+
+msgid "Tongan"
+msgstr "Tongalı"
+
+msgid "?plural:Tongans"
+msgstr "Tongalılar"
+
+msgid "Transnistrian"
+msgstr "Transdinyesterli"
+
+msgid "?plural:Transnistrians"
+msgstr "Transdinyesterliler"
+
+msgid "Transylvanian"
+msgstr "Transilvanyalı"
+
+msgid "?plural:Transylvanians"
+msgstr "Transilvanyalılar"
+
+msgid "Trinidadian and Tobagonian"
+msgstr "Trinidad ve Tobagolu"
+
+msgid "?plural:Trinidadians and Tobagonians"
+msgstr "Trinidad ve Tobagolular"
+
+msgid "Tswana"
+msgstr "Tsvana"
+
+msgid "?plural:Batswana"
+msgstr "Tsvanalar"
+
+msgid "Tuareg"
+msgstr "Tuareg"
+
+msgid "?plural:Tuaregs"
+msgstr "Tuaregler"
+
+msgid "Tupi"
+msgstr "Tupi"
+
+msgid "?plural:Tupi"
+msgstr "Tupiler"
+
+msgid "Turkish"
+msgstr "Türk"
+
+msgid "Turkish Cypriot"
+msgstr "Kıbrıslı Türk"
+
+msgid "?plural:Turkish Cypriots"
+msgstr "Kıbrıslı Türkler"
+
+msgid "Turkmen"
+msgstr "Türkmen"
+
+msgid "?plural:Turkmens"
+msgstr "Türkmenler"
+
+msgid "Tuvaluan"
+msgstr "Tuvalulu"
+
+msgid "?plural:I-Tuvaluan"
+msgstr "Tuvalulular"
+
+msgid "Tuvan"
+msgstr "Tuva"
+
+msgid "?plural:Tuvans"
+msgstr "Tuvalar"
+
+msgid "Tyrolian"
+msgstr "Tirollü"
+
+msgid "?plural:Tyrolians"
+msgstr "Tirollüler"
+
+msgid "Ugandan"
+msgstr "Ugandalı"
+
+msgid "?plural:Ugandans"
+msgstr "Ugandalılar"
+
+msgid "UN"
+msgstr "BM"
+
+msgid "?plural:UN"
+msgstr "BM"
+
+msgid "Urartian"
+msgstr "Urartulu"
+
+msgid "?plural:Urartians"
+msgstr "Urartulular"
+
+msgid "Uruguayan"
+msgstr "Uruguaylı"
+
+msgid "?plural:Uruguayans"
+msgstr "Uruguaylılar"
+
+msgid "Uzbek"
+msgstr "Özbek"
+
+msgid "?plural:Uzbeks"
+msgstr "Özbekler"
+
+msgid "Vampire"
+msgstr "Vampir"
+
+msgid "?plural:Vampires"
+msgstr "Vampirler"
+
+msgid "Vandalic"
+msgstr "Vandal"
+
+msgid "?plural:Vandals"
+msgstr "Vandallar"
+
+msgid "Vanuatuan"
+msgstr "Vanuatulu"
+
+msgid "?plural:Ni-Vanuatu"
+msgstr "Vanuatulular"
+
+msgid "Vedic"
+msgstr "Vedalı"
+
+msgid "?plural:Vedics"
+msgstr "Vedalılar"
+
+msgid "Veletian"
+msgstr "Velet"
+
+msgid "?plural:Veletians"
+msgstr "Veletler"
+
+msgid "Venda"
+msgstr "Venda"
+
+msgid "?plural:Vhavenda"
+msgstr "Vendalar"
+
+msgid "Venetian"
+msgstr "Venedikli"
+
+msgid "?plural:Venetians"
+msgstr "Venedikliler"
+
+msgid "Venetic"
+msgstr "Venet"
+
+msgid "?plural:Veneti"
+msgstr "Venetler"
+
+msgid "Venezuelan"
+msgstr "Venezuelalı"
+
+msgid "Vermont"
+msgstr "Vermontlu"
+
+msgid "?plural:Vermonters"
+msgstr "Vermontlular"
+
+msgid "Vincentian"
+msgstr "Saint Vincentli"
+
+msgid "?plural:Vincentians"
+msgstr "Saint Vincentliler"
+
+msgid "Visigothic"
+msgstr "Vizigot"
+
+msgid "?plural:Visigoths"
+msgstr "Vizigotlar"
+
+msgid "Vistulan"
+msgstr "Vislalı"
+
+msgid "?plural:Vistulans"
+msgstr "Vislalılar"
+
+msgid "Volapükan"
+msgstr "Volapüklü"
+
+msgid "?plural:Volapükans"
+msgstr "Volapüklüler"
+
+msgid "Volga Bulgar"
+msgstr "İdil Bulgar"
+
+msgid "?plural:Volga Bulgars"
+msgstr "İdil Bulgarlar"
+
+msgid "Volga German"
+msgstr "Volga Alman"
+
+msgid "?plural:Volga Germans"
+msgstr "Volga Almanlar"
+
+msgid "Walloon"
+msgstr "Valon"
+
+msgid "?plural:Walloons"
+msgstr "Valonlar"
+
+msgid "Werewolf"
+msgstr "Kurt Adam"
+
+msgid "?plural:Werewolves"
+msgstr "Kurt Adamlar"
+
+msgid "Western Pomeranian"
+msgstr "Batı Pomeranyalı"
+
+msgid "?plural:Western Pomeranians"
+msgstr "Batı Pomeranyalılar"
+
+msgid "Western Roman"
+msgstr "Batı Roma"
+
+msgid "?plural:West Romans"
+msgstr "Batı Romalılar"
+
+msgid "West Indian"
+msgstr "Batı Hint Adalı"
+
+msgid "?plural:West Indians"
+msgstr "Batı Hint Adalılar"
+
+msgid "Wuerttembergian"
+msgstr "Württembergli"
+
+msgid "?plural:Wuerttembergians"
+msgstr "Württembergliler"
+
+msgid "Xhosa"
+msgstr "Xhosa"
+
+msgid "?plural:amaXhosa"
+msgstr "Xhosalar"
+
+msgid "Xiongnu"
+msgstr "Xiongnu"
+
+msgid "?plural:Xiongnu"
+msgstr "Xiongnular"
+
+msgid "Yakut"
+msgstr "Yakut"
+
+msgid "?plural:Yakuts"
+msgstr "Yakutlar"
+
+msgid "Yemeni"
+msgstr "Yemenli"
+
+msgid "?plural:Yemenis"
+msgstr "Yemenliler"
+
+msgid "Yucatecan"
+msgstr "Yukatanlı"
+
+msgid "?plural:Yucatecans"
+msgstr "Yukatanlılar"
+
+msgid "Yugoslav"
+msgstr "Yugoslav"
+
+msgid "?plural:Yugoslavs"
+msgstr "Yugoslavlar"
+
+msgid "Zambian"
+msgstr "Zambiyalı"
+
+msgid "?plural:Zambians"
+msgstr "Zambiyalılar"
+
+msgid "Zanzibari"
+msgstr "Zanzibarlı"
+
+msgid "?plural:Zanzibaris"
+msgstr "Zanzibarlılar"
+
+msgid "Zapotec"
+msgstr "Zapotek"
+
+msgid "?plural:Zapotecs"
+msgstr "Zapotekler"
+
+msgid "Zhuang"
+msgstr "Zhuang"
+
+msgid "?plural:Zhuang"
+msgstr "Zhuanglar"
+
+msgid "Zimbabwean"
+msgstr "Zimbabveli"
+
+msgid "?plural:Zimbabweans"
+msgstr "Zimbabveliler"
+
+msgid "?nationset:Core"
+msgstr "Çekirdek"
+
+msgid "?nationset:Extended"
+msgstr "Genişletilmiş"
+
+msgid "?nationgroup:Early Modern"
+msgstr "Erken Modern"
+
+msgid "?nationgroup:Imaginary"
+msgstr "Hayali"
+
+msgid "?nationgroup:Barbarian"
+msgstr "Barbar"
+
+# Ruleset names the player sees that Freeciv has not translated
+
+msgid "?extra:Mine"
+msgstr "Maden"
+
+msgid "?extra:Pollution"
+msgstr "Kirlilik"
+
+msgid "?tech:Railroad"
+msgstr "Demiryolu"
+
+msgid "?unit:Leader"
+msgstr "Lider"
+
+msgid "?unit:Workers"
+msgstr "İşçiler"
+
+msgid "Buoy"
+msgstr "Şamandıra"
+
+msgid "Deep Ocean"
+msgstr "Derin Okyanus"
+
+msgid "Earthquake"
+msgstr "Deprem"
+
+msgid "Fire"
+msgstr "Yangın"
+
+msgid "Goods"
+msgstr "Mallar"
+
+msgid "Inaccessible"
+msgstr "Erişilemez"
+
+msgid "Industrial Accident"
+msgstr "Endüstriyel kaza"
+
+msgid "Lake"
+msgstr "Göl"
+
+msgid "Nuclear Accident"
+msgstr "Nükleer kaza"
+
+msgid "Oil Well"
+msgstr "Petrol Kuyusu"
+
+msgid "Pestilence"
+msgstr "Salgın"
+
+msgid "Ruins"
+msgstr "Harabeler"

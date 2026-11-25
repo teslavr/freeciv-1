@@ -1,0 +1,119 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Alaska"
+msgstr "アラスカ人"
+
+msgid "?plural:Alaskans"
+msgstr "アラスカ人"
+
+msgid "Animal Kingdom"
+msgstr "動物王国"
+
+msgid "?plural:Animals"
+msgstr "動物"
+
+msgid "Conch"
+msgstr "コンク人"
+
+msgid "?plural:Conch"
+msgstr "コンク人"
+
+msgid "Dagestan"
+msgstr "ダゲスタン人"
+
+msgid "?plural:Dagestani"
+msgstr "ダゲスタン人"
+
+msgid "Donetsk"
+msgstr "ドネツク人"
+
+msgid "?plural:Donchyani"
+msgstr "ドネツク人"
+
+msgid "Floridian"
+msgstr "フロリダ人"
+
+msgid "?plural:Floridians"
+msgstr "フロリダ人"
+
+msgid "Ghana"
+msgstr "ガーナ帝国人"
+
+msgid "?plural:Ghana"
+msgstr "ガーナ帝国人"
+
+msgid "Italian Greek"
+msgstr "イタリア系ギリシア人"
+
+msgid "?plural:Italian Greeks"
+msgstr "イタリア系ギリシア人"
+
+msgid "Liegean"
+msgstr "リエージュ人"
+
+msgid "?plural:Liegeans"
+msgstr "リエージュ人"
+
+msgid "Louisianian"
+msgstr "ルイジアナ人"
+
+msgid "?plural:Louisianians"
+msgstr "ルイジアナ人"
+
+msgid "Luhansk"
+msgstr "ルハンスク人"
+
+msgid "?plural:Luhansk"
+msgstr "ルハンスク人"
+
+msgid "Minnesotan"
+msgstr "ミネソタ人"
+
+msgid "?plural:Minnesotans"
+msgstr "ミネソタ人"
+
+msgid "Northern Irish"
+msgstr "北アイルランド人"
+
+msgid "?plural:Northern Irish"
+msgstr "北アイルランド人"
+
+msgid "Palauan"
+msgstr "パラオ人"
+
+msgid "?plural:Palauans"
+msgstr "パラオ人"
+
+msgid "Poyais"
+msgstr "ポヤイス人"
+
+msgid "Poyaisians"
+msgstr "ポヤイス人"
+
+msgid "Toki Ponan"
+msgstr "トキポナ人"
+
+msgid "?plural:Toki Ponans"
+msgstr "トキポナ人"
+
+msgid "Tuvaluan"
+msgstr "ツバル人"
+
+msgid "?plural:I-Tuvaluan"
+msgstr "ツバル人"
+
+msgid "?nationgroup:Barbarian"
+msgstr "バーバリアン"
+
+# Ruleset names the player sees that Freeciv has not translated
+
+msgid "?extra:Mine"
+msgstr "鉱山"
+
+msgid "?extra:Pollution"
+msgstr "汚染"
+
+msgid "Goods"
+msgstr "物資"

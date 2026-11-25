@@ -1,0 +1,128 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Animal Kingdom"
+msgstr "동물 왕국"
+
+msgid "?plural:Animals"
+msgstr "동물"
+
+msgid "Celtic"
+msgstr "켈트인"
+
+msgid "?plural:Celts"
+msgstr "켈트인"
+
+msgid "Cherokee"
+msgstr "체로키인"
+
+msgid "?plural:Cherokees"
+msgstr "체로키인"
+
+msgid "Hunnic"
+msgstr "훈족"
+
+msgid "?plural:Huns"
+msgstr "훈족"
+
+msgid "Khmer"
+msgstr "크메르인"
+
+msgid "?plural:Khmers"
+msgstr "크메르인"
+
+msgid "Mali"
+msgstr "말리인"
+
+msgid "?plural:Malis"
+msgstr "말리인"
+
+msgid "Pirate"
+msgstr "해적"
+
+msgid "?plural:Pirates"
+msgstr "해적"
+
+msgid "Polynesian"
+msgstr "폴리네시아인"
+
+msgid "?plural:Polynesians"
+msgstr "폴리네시아인"
+
+msgid "Songhai"
+msgstr "송가이인"
+
+msgid "?plural:Songhai"
+msgstr "송가이인"
+
+msgid "Taino"
+msgstr "타이노인"
+
+msgid "?plural:Taino"
+msgstr "타이노인"
+
+msgid "Tupi"
+msgstr "투피인"
+
+msgid "?plural:Tupi"
+msgstr "투피인"
+
+msgid "Turkish"
+msgstr "터키인"
+
+msgid "?nationset:Core"
+msgstr "핵심"
+
+msgid "?nationset:Extended"
+msgstr "확장"
+
+msgid "?nationgroup:Early Modern"
+msgstr "근세"
+
+msgid "?nationgroup:Imaginary"
+msgstr "가상"
+
+msgid "?nationgroup:Barbarian"
+msgstr "야만인"
+
+# Ruleset names the player sees that Freeciv has not translated
+
+msgid "?extra:Mine"
+msgstr "광산"
+
+msgid "?extra:Pollution"
+msgstr "오염"
+
+msgid "?tech:Railroad"
+msgstr "철도"
+
+msgid "Deep Ocean"
+msgstr "깊은 바다"
+
+msgid "Earthquake"
+msgstr "지진"
+
+msgid "Fire"
+msgstr "화재"
+
+msgid "Goods"
+msgstr "상품"
+
+msgid "Inaccessible"
+msgstr "접근 불가"
+
+msgid "Industrial Accident"
+msgstr "산업 재해"
+
+msgid "Minor Tribe Village"
+msgstr "부족 마을"
+
+msgid "Nuclear Accident"
+msgstr "원자력 사고"
+
+msgid "Oil Well"
+msgstr "유정"
+
+msgid "Pestilence"
+msgstr "역병"

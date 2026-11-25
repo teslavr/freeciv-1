@@ -7,6 +7,11 @@ rm -rf "$ROOT/android/app/src/main/java/org/libsdl"
 mkdir -p "$ROOT/android/app/src/main/assets/ui"
 sed 's#^</html>#<script src="native.js"></script>\n</html>#' "$ROOT/design/prototype.html" > "$ROOT/android/app/src/main/assets/ui/index.html"
 cp "$ROOT/design/native.js" "$ROOT/android/app/src/main/assets/ui/native.js"
+# Interface languages: the switch and one dictionary per language
+cp "$ROOT/design/i18n.js" "$ROOT/android/app/src/main/assets/ui/i18n.js"
+rm -rf "$ROOT/android/app/src/main/assets/ui/lang"
+mkdir -p "$ROOT/android/app/src/main/assets/ui/lang"
+cp "$ROOT"/design/lang/*.js "$ROOT/android/app/src/main/assets/ui/lang/" 2>/dev/null || true
 # The font ships with the app instead of coming from the network
 mkdir -p "$ROOT/android/app/src/main/assets/ui/fonts"
 cp "$ROOT"/design/fonts/*.woff2 "$ROOT/android/app/src/main/assets/ui/fonts/"

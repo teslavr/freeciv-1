@@ -1,11 +1,19 @@
 package org.freeciv.android;
 
 import android.app.Activity;
+import android.app.AlarmManager;
+import android.app.PendingIntent;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
 import android.content.MutableContextWrapper;
+import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageInfo;
 import android.content.res.Configuration;
 import android.os.Bundle;
+import android.os.Process;
+import android.os.SystemClock;
 import android.system.ErrnoException;
 import android.system.Os;
 import android.util.Log;
@@ -24,6 +32,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
@@ -36,11 +47,20 @@ public class FreecivActivity extends Activity {
     // and client_main can only run once per process, so both outlive the activity.
     private static WebView web;
     private static boolean clientStarted;
+    // The interface languages; Russian is the source of the page, English the source of Freeciv
+    private static final List<String> LANGS = Arrays.asList("ru", "en", "de", "fr", "es", "pt", "it", "pl", "uk", "tr", "id", "ja", "ko", "zh");
+    private static final String PREFS = "settings";
+    private static final String PREF_LANG = "lang";
+    // Chosen once per process: the page and the client cannot change language while they run
+    private static String lang;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         pickOrientation();
+        if (lang == null) {
+            lang = pickLang(this);
+        }
         if (web == null) {
             web = createWebView();
         } else {
@@ -84,7 +104,7 @@ public class FreecivActivity extends Activity {
         settings.setMediaPlaybackRequiresUserGesture(true);
         web.setBackgroundColor(0xFF16242E);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        web.addJavascriptInterface(new Bridge(), "FreecivBridge");
+        web.addJavascriptInterface(new Bridge(getApplicationContext()), "FreecivBridge");
         web.setWebViewClient(new WebViewClient() {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -92,7 +112,7 @@ public class FreecivActivity extends Activity {
             }
         });
         Native.onReady = FreecivActivity::pump;
-        web.loadUrl("file:///android_asset/ui/index.html");
+        web.loadUrl("file:///android_asset/ui/index.html?lang=" + lang);
         return web;
     }
 
@@ -122,8 +142,68 @@ public class FreecivActivity extends Activity {
         });
     }
 
+    /** The stored choice, or else the system language when the game speaks it, or else English. */
+    private static String pickLang(Context context) {
+        String stored = context.getSharedPreferences(PREFS, MODE_PRIVATE).getString(PREF_LANG, null);
+        if (stored != null && LANGS.contains(stored)) {
+            return stored;
+        }
+        return systemLang(context.getResources().getConfiguration().getLocales().get(0));
+    }
+
+    private static String systemLang(Locale locale) {
+        if (locale == null) {
+            return "en";
+        }
+        String code = locale.getLanguage();
+        // Android still reports Indonesian by its old code
+        if ("in".equals(code)) {
+            return "id";
+        }
+        if ("zh".equals(code)) {
+            // Only Simplified Chinese: zh-Hans, zh-CN or zh-SG, or Chinese with no region at all
+            String script = locale.getScript(), country = locale.getCountry();
+            if ("Hans".equals(script)) {
+                return "zh";
+            }
+            if (script.isEmpty() && (country.isEmpty() || "CN".equals(country) || "SG".equals(country))) {
+                return "zh";
+            }
+            return "en";
+        }
+        // Portuguese is always Brazilian here
+        return LANGS.contains(code) ? code : "en";
+    }
+
+    /** What Freeciv's gettext needs for a language: LANGUAGE and the locale for LANG. */
+    private static String[] freecivLocale(String code) {
+        switch (code) {
+            case "ru": return new String[] {"ru", "ru_RU"};
+            case "de": return new String[] {"de", "de_DE"};
+            case "fr": return new String[] {"fr", "fr_FR"};
+            case "es": return new String[] {"es", "es_ES"};
+            case "pt": return new String[] {"pt_BR", "pt_BR"};
+            case "it": return new String[] {"it", "it_IT"};
+            case "pl": return new String[] {"pl", "pl_PL"};
+            case "uk": return new String[] {"uk", "uk_UA"};
+            case "tr": return new String[] {"tr", "tr_TR"};
+            case "id": return new String[] {"id", "id_ID"};
+            case "ja": return new String[] {"ja", "ja_JP"};
+            case "ko": return new String[] {"ko", "ko_KR"};
+            case "zh": return new String[] {"zh_CN", "zh_CN"};
+            // Freeciv's own strings are English, so English needs no catalog
+            default: return new String[] {"en", "en_US"};
+        }
+    }
+
     /** Called from the page. */
     private static final class Bridge {
+        private final Context app;
+
+        Bridge(Context app) {
+            this.app = app;
+        }
+
         @JavascriptInterface
         public void send(String line) {
             Native.send(line.getBytes(StandardCharsets.UTF_8));
@@ -132,6 +212,38 @@ public class FreecivActivity extends Activity {
         @JavascriptInterface
         public String take() {
             return Native.take();
+        }
+
+        @JavascriptInterface
+        public String lang() {
+            return lang;
+        }
+
+        /** Stores the language and starts the app again: the client can run only once per process. */
+        @JavascriptInterface
+        public void setLang(String code) {
+            if (code == null || !LANGS.contains(code)) {
+                Log.w(TAG, "Unknown language " + code);
+                return;
+            }
+            SharedPreferences prefs = app.getSharedPreferences(PREFS, MODE_PRIVATE);
+            prefs.edit().putString(PREF_LANG, code).commit();
+            if (code.equals(lang)) {
+                return;
+            }
+            ComponentName main = new ComponentName(app, FreecivActivity.class);
+            // A fallback in case the system does not bring the task back by itself after the process ends
+            Intent later = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setComponent(main)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            PendingIntent pending = PendingIntent.getActivity(app, 1, later,
+                    PendingIntent.FLAG_CANCEL_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            AlarmManager alarms = (AlarmManager) app.getSystemService(Context.ALARM_SERVICE);
+            if (alarms != null) {
+                alarms.set(AlarmManager.ELAPSED_REALTIME, SystemClock.elapsedRealtime() + 500, pending);
+            }
+            // The task starts over with a new activity, which the system launches in a new process
+            app.startActivity(Intent.makeRestartActivityTask(main));
+            Process.killProcess(Process.myPid());
         }
     }
 
@@ -143,8 +255,9 @@ public class FreecivActivity extends Activity {
         Os.setenv("TMPDIR", getCacheDir().getPath(), true);
         Os.setenv("FREECIV_DATA_PATH", dataDir.getPath(), true);
         Os.setenv("FREECIV_SERVER_BIN", nativeDir + "/libfreeciv-server.so", true);
-        Os.setenv("LANG", "ru_RU.UTF-8", true);
-        Os.setenv("LANGUAGE", "ru", true);
+        String[] locale = freecivLocale(lang);
+        Os.setenv("LANGUAGE", locale[0], true);
+        Os.setenv("LANG", locale[1] + ".UTF-8", true);
     }
 
     /** Unpacks fcdata.zip once per app version. */

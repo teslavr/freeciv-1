@@ -38,6 +38,7 @@ h1, h2, p { margin: 0; }
 .c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .span2 { grid-column: span 2; }
 .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; flex: none; }
 .chips::-webkit-scrollbar { display: none; }
@@ -284,7 +285,7 @@ const NATIONS = [
 /* ---------- State ---------- */
 let G = null;                       // the saved game
 const ui = { screen: 'menu', from: [], sel: null, aim: null, open: false, city: null, cityTab: 'main', prodTab: 'units', sort: 'size', filter: 'all', nationQ: '', region: N_('Все'), pick: null,
-  setup: { hard: 1, size: 0, rivals: 1, land: 1, tips: 1 } };
+  setup: { hard: 1, size: 0, rivals: 4, land: 1, tips: 1 } };
 const settings = { grid: false, warn: true, autosave: true, follow: true, askBuild: true };
 let memorySaves = [];
 const cam = { x: 0, y: 0, z: 1 };
@@ -333,7 +334,7 @@ function newGame(opts) {
     if (x > 2 && y > 2 && x < n - 3 && y < n - 3 && (map[y][x] === 'g' || map[y][x] === 'p')) { sx = x; sy = y; found = true; }
   }
   if (!found) map[sy] = map[sy].slice(0, sx) + 'g' + map[sy].slice(sx + 1);
-  const rivalPool = NATIONS.map((_, i) => i).filter(i => i !== opts.nation).slice(0, [3, 5, 7][opts.rivals]);
+  const rivalPool = NATIONS.map((_, i) => i).filter(i => i !== opts.nation).slice(0, opts.rivals + 1);
   G = { n, map, seen: new Array(n * n).fill(0), units: [], cities: [], imp: {}, turn: 1, year: -4000, gold: 50, rates: { tax: 40, lux: 0, sci: 60 }, gov: 'despotism', techs: [],
     research: { cur: 'pottery', goal: 'monarchy', bulbs: 0 }, journal: [], nation: opts.nation, nextId: 1, nextCity: 0, offer: null,
     rivals: rivalPool.map(i => ({ n: i, met: false, state: N_('Нет контакта'), techs: ['horse', 'masonry', 'alphabet', 'bronze'].sort(() => 0.5 - rngPick()), gold: 80, embassy: false })) };
@@ -2631,11 +2632,11 @@ const SCREENS = {
   },
   newgame() {
     const s = ui.setup, n = NATIONS[ui.pick];
-    const grp = (title, key, opts) => `<div class="label" style="margin-top:8px">${title}</div><div class="row ${opts.length === 4 ? 'c2' : 'c3'}">${opts.map((o, i) => `<button class="opt ${s[key] === i ? 'on' : ''}" aria-pressed="${s[key] === i}" data-act="setup" data-arg="${key}:${i}">${o}</button>`).join('')}</div>`;
+    const grp = (title, key, opts) => `<div class="label" style="margin-top:8px">${title}</div><div class="row ${opts.length === 8 ? 'c4' : opts.length === 4 ? 'c2' : 'c3'}">${opts.map((o, i) => `<button class="opt ${s[key] === i ? 'on' : ''}" aria-pressed="${s[key] === i}" data-act="setup" data-arg="${key}:${i}">${o}</button>`).join('')}</div>`;
     return `${bar(L('Новая игра'))}<div class="scroll">
       <button class="item" data-act="go" data-arg="nations">${n ? flag(n) : ''}<span class="t"><span class="sub">${L('Нация')}</span><b>${n ? n[0] : L('Не выбрана')}</b></span><span class="v" style="color:var(--gold)">${L('Выбрать')}</span></button>
       ${grp(L('Сложность'), 'hard', [L('Лёгкая'), L('Обычная'), L('Сложная')])}${grp(L('Размер мира'), 'size', [L('Малый'), L('Средний'), L('Большой'), L('Огромный')])}
-      ${grp(L('Соперники'), 'rivals', ['3', '5', '7'])}${grp(L('Суша'), 'land', [L('Острова'), L('Смешанная'), L('Континенты')])}
+      ${grp(L('Соперники'), 'rivals', ['1', '2', '3', '4', '5', '6', '7', '8'])}${grp(L('Суша'), 'land', [L('Острова'), L('Смешанная'), L('Континенты')])}
       <div class="label" style="margin-top:8px">${L('Обучение')}</div>
       <button class="item" id="tipsSwitch" style="flex:none" role="switch" aria-checked="${!!s.tips}" data-act="setup" data-arg="tips:${s.tips ? 0 : 1}"><span class="t"><b>${L('Подсказки для новичка')}</b><span class="sub">${L('Советы о первых шагах. Можно закрыть или отключить')}</span></span><span class="switch ${s.tips ? 'on' : ''}"><i></i></span></button>
       </div><div class="foot"><button class="btn tall main" id="start" data-act="startGame">${L('Начать')}</button></div>`;
@@ -3040,7 +3041,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(invalidate
 /* A sample game, so the first screen is ready to play */
 tipsLoad();
 resize();
-newGame({ size: 0, land: 1, rivals: 1, nation: 0, seed: 20261103 });
+newGame({ size: 0, land: 1, rivals: 4, nation: 0, seed: 20261103 });
 render();
 
 /* Hook used by the automated UI check */

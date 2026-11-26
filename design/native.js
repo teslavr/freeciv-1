@@ -729,7 +729,7 @@ const mapSide = (size, players) => Math.min(160, Math.round(Math.sqrt(ROOM[size]
 const LEVELS = ['/novice', '/hard', '/cheating'];
 const isLive = () => !!G && S.game.state === 3;
 function startNewGame() {
-  const s = ui.setup, players = [3, 5, 7][s.rivals] + 1, size = mapSide(s.size, players);
+  const s = ui.setup, players = s.rivals + 2, size = mapSide(s.size, players);
   const n = NATIONS[ui.pick];
   // The ruleset goes first: choosing one resets the server settings to their defaults.
   // Classic keeps the first two Civilizations as the reference: Settlers cost 1 population, no Migrants.

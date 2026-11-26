@@ -382,6 +382,14 @@ PATCHES = [
      "\n"
      "/**********************************************************************//**\n"
      "  Is it ok for advisor code to consider given city as wonder city?\n"),
+    # The phone has no spaceship plan to place the parts on, so each part takes its place when built.
+    # Stock Freeciv leaves a human player's parts aside until a whole turn passed without placing them.
+    ("server/cityturn.c",
+     "#include \"advdata.h\"\n",
+     "#include \"advdata.h\"\n#include \"advspace.h\"\n"),
+    ("server/cityturn.c",
+     "    if (space_part) {\n      /* space ship part build */\n",
+     "    if (space_part) {\n      if (is_human(pplayer)) {\n        adv_spaceship_autoplace(pplayer, &pplayer->spaceship);\n      }\n      /* space ship part build */\n"),
     ("server/cityturn.c",
      "#include \"achievements.h\"\n",
      "#include \"achievements.h\"\n"
@@ -929,6 +937,7 @@ body(H + "diplodlg.c", "void gui_gui_recv_create_clause(struct Treaty *ptreaty, 
 body(H + "diplodlg.c", "void gui_gui_recv_remove_clause(struct Treaty *ptreaty, struct player *they)", "  bridge_treaty(ptreaty, they);\n")
 body(H + "diplodlg.c", "void gui_gui_recv_cancel_meeting(struct Treaty *ptreaty, struct player *they,", "  bridge_treaty_closed(they);\n")
 body(H + "dialogs.c", "void gui_request_action_confirmation(const char *expl,", "  action_confirmation(data, TRUE);\n")
+body(H + "repodlgs.c", "void endgame_report_dialog_player(const struct packet_endgame_player *packet)", "  bridge_endgame(packet->player_id, packet->score, packet->winner);\n")
 body(H + "mapctrl.c", "void popup_newcity_dialog(struct unit *punit, const char *suggestname)", "  bridge_city_name(punit, suggestname);\n")
 
 for rel, old, new in PATCHES:

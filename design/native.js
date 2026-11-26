@@ -69,6 +69,7 @@ artOf = rule => {
 
 /* ---------- Game state ---------- */
 function freshGame(w, h) {
+  S.final = [];
   G = { n: Math.max(w, h), w, h, map: Array.from({ length: Math.max(w, h) }, () => new Array(Math.max(w, h)).fill('X')), seen: new Array(Math.max(w, h) ** 2).fill(0), output: {}, owners: new Map(), imp: {}, ex: {}, units: [], cities: [], others: [], turn: S.game.turn || 1, year: S.game.year || '', gold: 0, rates: { tax: 40, lux: 0, sci: 60 }, gov: 0, techs: [], research: { cur: null, goal: null, bulbs: 0 }, journal: [], rivals: [], offer: null, nation: 0 };
   if (S.game.state) applyGame(S.game);
   if (S.research) applyResearch(S.research);
@@ -170,7 +171,16 @@ function applyGone(m) {
   else { G.cities = G.cities.filter(c => !m.ids.includes(c.id)); G.others = G.others.filter(c => !m.ids.includes(c.id)); if (m.ids.includes(ui.city) && ['city', 'production', 'governor'].includes(ui.screen)) { ui.screen = 'game'; ui.from = []; render(); } }
   ping();
 }
-function applyPlayers(d) { d.forEach(p => { if (!S.players.has(p.id)) sprites.clear(); S.players.set(p.id, p); }); if (G) { G.rivals = [...S.players.values()].filter(p => p.id !== S.game.me && !p.barb); } ping(); }
+function applyPlayers(d) {
+  d.forEach(p => { if (!S.players.has(p.id)) sprites.clear(); S.players.set(p.id, p); });
+  if (G) {
+    G.rivals = [...S.players.values()].filter(p => p.id !== S.game.me && !p.barb);
+    // The rivals play on after the player's people are gone; for the player the game is over
+    const me = S.players.get(S.game.me);
+    if (me && !me.alive && !S.game.over && !G.fallen) { G.fallen = true; showGameOver(); }
+  }
+  ping();
+}
 function applyGame(m) {
   const prev = S.game; S.game = m;
   if (G) {
@@ -182,7 +192,7 @@ function applyGame(m) {
     G.waiting = !!m.done;
   }
   if (m.state === 3 && ui.screen === 'loading') { ui.screen = 'game'; ui.from = []; render(); }
-  if (m.over && !prev.over) notice(L('Игра окончена'), L('Партия завершена.'));
+  if (m.over && !prev.over && G) showGameOver();
   ping();
 }
 function applyResearch(m) {
@@ -453,6 +463,7 @@ const HANDLERS = {
     send('server'); send('saves');
     toast(L('Связь с игрой прервалась. Продолжи с последнего сохранения.'));
   },
+  endgame(m) { S.final = (S.final || []).filter(e => e.id !== m.id).concat(m); if (ui.screen === 'gameover') render(); },
   pickable(m) { S.pickable = new Set(m.ids); if (ui.screen === 'nations') render(); },
   error(m) { notice(L('Ошибка'), m.what === 'server' ? L('Не удалось запустить игровой сервер.') : m.what); if (ui.screen === 'loading') { ui.screen = 'menu'; render(); } }
 };
@@ -468,6 +479,7 @@ window.FCback = () => {
   if (ui.screen === 'game') { goTo('menu'); return true; }
   if (ui.screen === 'menu') { if (G && S.game.state === 3) { ACT.resume(); return true; } return false; }
   if (ui.screen === 'loading') return true;
+  if (ui.screen === 'gameover') { ACT.gameOverDone(); return true; }
   back(); return true;
 };
 function autosaveList() { setTimeout(() => send('saves'), 1500); }
@@ -677,9 +689,11 @@ ACT.setGov = a => {
 /* ---------- Diplomacy ---------- */
 SCREENS.diplomacy = () => {
   const list = G.rivals.filter(p => p.alive && p.ds !== undefined && p.ds !== 5);
+  const me = S.players.get(S.game.me);
   return `${bar(L('Страны'), L`Встречено ${list.length} из ${G.rivals.length}`)}<div class="scroll">
+    ${me && me.ss ? shipBox(me) : ''}
     ${list.length ? list.map(p => { const n = R.natById.get(p.nation); return `<div class="box"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:17px">${n ? esc(n[0]) : esc(p.name)}</b><b style="font-size:13px;color:${dsColor[p.ds] || 'var(--muted)'}">${DS[p.ds] ? L(DS[p.ds]) : ''}</b></div>
-      <div class="sub">${L`Лидер: ${esc(p.name)}`}${p.embassy ? ` · ${L`Посольство есть · Золото: ${p.gold}`}` : ''}<br>${L`Городов: ${p.cities}, очки: ${Math.max(0, p.score)}`}</div>
+      <div class="sub">${L`Лидер: ${esc(p.name)}`}${p.embassy ? ` · ${L`Посольство есть · Золото: ${p.gold}`}` : ''}<br>${L`Городов: ${p.cities}, очки: ${Math.max(0, p.score)}`}${rivalShip(p)}</div>
       <div class="row c2" style="margin-top:10px"><button class="btn" data-act="talk" data-arg="${p.id}">${L('Переговоры')}</button>
       ${p.ds === 1 ? '' : `<button class="btn danger" data-act="warAsk" data-arg="${p.id}">${p.ds === 3 || p.ds === 4 ? L('Разорвать договор') : L('Объявить войну')}</button>`}</div></div>`; }).join('') : `<div class="box"><b>${L('Пока никого не встретили')}</b><div class="sub">${L('Отправь разведчика исследовать карту.')}</div></div>`}
     </div>`;
@@ -703,6 +717,47 @@ ACT.clauseAdd = a => { const [g, t, v] = a.split(':'); send('clause', S.deal.pid
 ACT.clauseDel = a => { const [g, t, v] = a.split(':'); send('unclause', S.deal.pid, g, t, v); };
 ACT.treatyAccept = () => send('accept', S.deal.pid);
 ACT.treatyCancel = () => { const d = S.deal; S.deal = null; closeModal(); send('meetcancel', d.pid); };
+
+/* ---------- Spaceship ---------- */
+// Freeciv's space race: after the Apollo Program, cities build structurals, components and modules;
+// the parts take their places as they are built (scripts/apply-patches.py) and the player launches.
+const SS = { building: 1, flying: 2, arrived: 3 };
+function shipBox(p) {
+  const [state, structurals, components, modules, chance, years] = p.ss;
+  const parts = L`Каркас: ${structurals} · двигатели и топливо: ${components} · модули: ${modules}`;
+  if (state === SS.flying) return `<div class="box"><b style="font-size:17px">${L('Твой корабль в пути')}</b><div class="sub">${L`Прибудет к Альфе Центавра: ${esc(p.arrival || '')}`}<br>${L`Шанс долететь: ${chance}%`}</div></div>`;
+  if (state === SS.arrived) return `<div class="box"><b style="font-size:17px">${L('Корабль долетел')}</b></div>`;
+  return `<div class="box"><b style="font-size:17px">${L('Космический корабль')}</b><div class="sub">${parts}<br>${chance > 0 ? L`Шанс долететь: ${chance}% · полёт: ${years} ${plural(years, 'год', 'года', 'лет')}` : L('Чтобы лететь, нужны двигатель, топливо и по модулю каждого вида, и всё должно держаться на каркасе. Достраивай каркас, пока шанс не станет больше нуля.')}</div>
+    <div class="sub" style="margin-top:4px">${L('Кто первым долетит до Альфы Центавра, тот победил. После запуска достраивать корабль нельзя.')}</div>
+    <button class="btn tall main ${chance > 0 ? '' : 'off'}" style="margin-top:10px;width:100%" data-act="launchAsk">${L('Запустить корабль')}</button></div>`;
+}
+const rivalShip = p => !p.ss ? '' : p.ss[0] === SS.flying ? `<br><b style="color:var(--gold)">${L`Корабль в пути, прибудет: ${esc(p.arrival || '')}`}</b>` : p.ss[0] === SS.building ? `<br>${L('Строит космический корабль')}` : '';
+ACT.launchAsk = () => {
+  const me = S.players.get(S.game.me);
+  if (!me || !me.ss || me.ss[4] <= 0) { toast(L('Корабль ещё не готов к полёту.')); return; }
+  confirmBox(L('Запустить корабль?'), L`Шанс долететь: ${me.ss[4]}%, полёт: ${me.ss[5]} ${plural(me.ss[5], 'год', 'года', 'лет')}. Если враг захватит столицу, корабль погибнет.`, L('Запустить'), () => send('launch'));
+};
+
+/* ---------- End of the game ---------- */
+function showGameOver() { closeModal(); ui.from = []; ui.screen = 'gameover'; render(); }
+SCREENS.gameover = () => {
+  const me = S.game.me, final = S.final || [], winners = final.filter(e => e.winner).map(e => S.players.get(e.id)).filter(Boolean);
+  const natName = p => { const n = p && R.natById.get(p.nation); return n ? n[0] : p ? p.name : ''; };
+  const mine = S.players.get(me), won = winners.some(p => p.id === me), byShip = winners.some(p => p.ss && p.ss[0] >= SS.flying);  // the server marks the ship arrived without sending it again
+  let title, text;
+  if (won) { title = L('Победа'); text = byShip ? L('Твой корабль первым долетел до Альфы Центавра.') : winners.length > 1 ? L('Все, кто остался, — твои союзники. Победа общая.') : L('Соперников не осталось. Мир твой.'); }
+  else if (mine && !mine.alive) { title = L('Поражение'); text = L('Твоя цивилизация погибла.'); }
+  else if (winners.length) { title = L('Поражение'); text = byShip ? L`Корабль: ${esc(winners.map(natName).join(', '))} первым долетел до Альфы Центавра.` : L`Победитель: ${esc(winners.map(natName).join(', '))}.`; }
+  else { title = L('Игра окончена'); text = L('Партия завершена.'); }
+  const score = p => { const e = final.find(x => x.id === p.id); return e ? e.score : Math.max(0, p.score); };
+  const rows = [...S.players.values()].filter(p => !p.barb).sort((a, b) => score(b) - score(a));
+  return `<div class="scroll" style="padding-top:calc(24px + env(safe-area-inset-top,0px))">
+    <div class="box" style="text-align:center"><b style="font-size:28px;color:${won ? 'var(--gold)' : 'inherit'}">${title}</b><div class="sub" style="margin-top:6px;font-size:15px">${text}</div><div class="sub" style="margin-top:4px">${L`${esc(yearText(G ? G.year : ''))} · ход ${G ? G.turn : ''}`}</div></div>
+    <div class="label" style="margin-top:8px">${L('Очки')}</div>
+    ${rows.map(p => { const n = R.natById.get(p.nation); return `<div class="item" style="flex:none">${n ? flag(n) : ''}<span class="t"><b>${esc(natName(p))}${p.id === me ? ` · ${L('ты')}` : ''}</b><span class="sub">${p.alive ? esc(p.name) : L('Погибла')}</span></span><span class="v" style="color:${winners.includes(p) ? 'var(--gold)' : 'inherit'}">${score(p)}</span></div>`; }).join('')}
+    </div><div class="foot"><button class="btn tall main" data-act="gameOverDone">${L('В меню')}</button></div>`;
+};
+ACT.gameOverDone = () => { ui.from = []; ui.screen = 'menu'; render(); };
 
 /* ---------- Menu, new game, saves ---------- */
 SCREENS.loading = () => `<div class="box" style="margin:auto 20px;text-align:center"><b style="font-size:19px">${L('Мир создаётся…')}</b><div class="sub" style="margin-top:6px">${L('Настоящий генератор Freeciv готовит карту и соперников.')}</div></div>`;

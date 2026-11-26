@@ -26,5 +26,6 @@ void bridge_combat(int attacker, int defender, int attacker_hp, int defender_hp,
 void bridge_pillage(struct unit *punit, bv_extras may_pillage);
 void bridge_treaty(struct Treaty *pt, struct player *they);
 void bridge_treaty_closed(struct player *they);
+void bridge_endgame(int player, int score, bool winner);
 
 #endif /* FC__BRIDGE_H */

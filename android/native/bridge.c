@@ -730,6 +730,16 @@ static void sync_players(void)
     if (pp->rgb != NULL) {
       sb_add(&one, "\"rgb\":[%d,%d,%d],", pp->rgb->r, pp->rgb->g, pp->rgb->b);
     }
+    if (pp->spaceship.state != SSHIP_NONE) {
+      const struct player_spaceship *ship = &pp->spaceship;
+
+      /* state (1 building, 2 on its way, 3 arrived), parts built, chance of success in %, flight in years */
+      sb_add(&one, "\"ss\":[%d,%d,%d,%d,%d,%d],", ship->state, ship->structurals, ship->components,
+             ship->modules, (int) (ship->success_rate * 100.0), (int) ship->travel_time);
+      if (ship->state >= SSHIP_LAUNCHED) {
+        kv(&one, "arrival", textyear(ship->launch_year + (int) ship->travel_time));
+      }
+    }
     if (me != NULL && pp != me) {
       struct player_diplstate *ds = player_diplstate_get(me, pp);
 
@@ -1660,6 +1670,8 @@ static void run_command(char *line)
     dsend_packet_diplomacy_cancel_pact(&client.conn, atoi(f[1]), atoi(f[2]));
   } else if (strcmp(c, "actionlist") == 0) {
     key_unit_action_select_tgt();
+  } else if (strcmp(c, "launch") == 0) {
+    send_packet_spaceship_launch(&client.conn);
   } else {
     log_error("bridge: unknown command %s", c);
   }
@@ -1881,6 +1893,12 @@ void bridge_treaty(struct Treaty *pt, struct player *they)
   close_obj(&a, "]}");
   emit(sb_str(&a));
   sb_free(&a);
+}
+
+/* The final scores the server sends when a game is over: one line per player */
+void bridge_endgame(int player, int score, bool winner)
+{
+  emitf("{\"t\":\"endgame\",\"id\":%d,\"score\":%d,\"winner\":%d}", player, score, winner ? 1 : 0);
 }
 
 void bridge_treaty_closed(struct player *they)

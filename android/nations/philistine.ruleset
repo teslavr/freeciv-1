@@ -1,0 +1,42 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_philistine]
+
+name   = _("Philistine")
+plural = _("?plural:Philistines")
+groups = "Ancient", "Asian"
+
+leaders = {
+ "name", "sex"
+ "Achish", "Male"
+ "Goliath", "Male"
+ "Padi", "Male"
+ "Sidqa", "Male"
+ "Mitinti", "Male"
+ "Delilah", "Female"
+}
+
+flag = "anc_philistine"
+flag_alt = "-"
+style = "Classical"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Gaza (ocean)",
+ "Ashkelon (ocean)",
+ "Ashdod (ocean)",
+ "Ekron",
+ "Gath",
+ "Ziklag",
+ "Timnah",
+ "Yavne",
+ "Tel Qasile (river)",
+ "Jaffa (ocean)",
+ "Dor (ocean)",
+ "Sharuhen",
+ "Gerar",
+ "Tell Jemmeh",
+ "Beth Shemesh",
+ "Aphek"

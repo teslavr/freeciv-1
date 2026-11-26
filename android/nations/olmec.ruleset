@@ -1,0 +1,40 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_olmec]
+
+name   = _("Olmec")
+plural = _("?plural:Olmecs")
+groups = "Ancient", "American"
+
+leaders = {
+ "name", "sex"
+ "Thunder Jaguar", "Male"
+ "Feathered Serpent", "Male"
+ "Lady of La Venta", "Female"
+ "King of Chalcatzingo", "Male"
+ "Rain Lord", "Male"
+}
+
+flag = "anc_olmec"
+flag_alt = "-"
+style = "Tropical"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "San Lorenzo (river)",
+ "La Venta (river)",
+ "Tres Zapotes",
+ "Laguna de los Cerros",
+ "Chalcatzingo (mountains)",
+ "Teopantecuanitlan",
+ "El Manatí",
+ "Tenochtitlan Rio Chiquito (river)",
+ "Las Limas",
+ "Arroyo Pesquero",
+ "Cascajal",
+ "San Andrés",
+ "Loma del Zapote",
+ "Oxtotitlán (mountains)",
+ "Juxtlahuaca"

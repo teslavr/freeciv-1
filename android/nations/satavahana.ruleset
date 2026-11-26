@@ -1,0 +1,43 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_satavahana]
+
+name   = _("Satavahana")
+plural = _("?plural:Satavahanas")
+groups = "Ancient", "Asian"
+
+leaders = {
+ "name", "sex"
+ "Simuka", "Male"
+ "Satakarni", "Male"
+ "Gautamiputra", "Male"
+ "Naganika", "Female"
+ "Vasishthiputra Pulumavi", "Male"
+ "Yajna Sri", "Male"
+ "Gautami Balashri", "Female"
+}
+
+flag = "anc_satavahana"
+flag_alt = "-"
+style = "Asian"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Pratishthana (river)",
+ "Amaravati (river)",
+ "Dhanyakataka (river)",
+ "Nashik",
+ "Junnar",
+ "Karle (mountains)",
+ "Kalyan (ocean)",
+ "Sopara (ocean)",
+ "Ter",
+ "Kondapur",
+ "Nagarjunakonda (river)",
+ "Bhattiprolu",
+ "Kotalingala",
+ "Banavasi",
+ "Paithan",
+ "Brahmapuri"

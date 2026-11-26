@@ -1,0 +1,315 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Minoan"
+msgstr "Minoslu"
+
+msgid "?plural:Minoans"
+msgstr "Minoslular"
+
+msgid "Mycenaean"
+msgstr "Miken"
+
+msgid "?plural:Mycenaeans"
+msgstr "Mikenler"
+
+msgid "Spartan"
+msgstr "Spartalı"
+
+msgid "?plural:Spartans"
+msgstr "Spartalılar"
+
+msgid "Athenian"
+msgstr "Atinalı"
+
+msgid "?plural:Athenians"
+msgstr "Atinalılar"
+
+msgid "Nuragic"
+msgstr "Nurag"
+
+msgid "?plural:Nuragic Sards"
+msgstr "Nurag Sardları"
+
+msgid "Lusitanian"
+msgstr "Lusitanyalı"
+
+msgid "?plural:Lusitanians"
+msgstr "Lusitanyalılar"
+
+msgid "Cimbrian"
+msgstr "Kimber"
+
+msgid "?plural:Cimbri"
+msgstr "Kimberler"
+
+msgid "Alamannic"
+msgstr "Alaman"
+
+msgid "?plural:Alamanni"
+msgstr "Alamanlar"
+
+msgid "Marcomannic"
+msgstr "Markoman"
+
+msgid "?plural:Marcomanni"
+msgstr "Markomanlar"
+
+msgid "Antean"
+msgstr "Ant"
+
+msgid "?plural:Antes"
+msgstr "Antlar"
+
+msgid "Aestian"
+msgstr "Aesti"
+
+msgid "?plural:Aestii"
+msgstr "Aestiler"
+
+msgid "Cimmerian"
+msgstr "Kimmer"
+
+msgid "?plural:Cimmerians"
+msgstr "Kimmerler"
+
+msgid "Alanic"
+msgstr "Alan"
+
+msgid "?plural:Alans"
+msgstr "Alanlar"
+
+msgid "Akkadian"
+msgstr "Akad"
+
+msgid "?plural:Akkadians"
+msgstr "Akadlar"
+
+msgid "Lydian"
+msgstr "Lidyalı"
+
+msgid "?plural:Lydians"
+msgstr "Lidyalılar"
+
+msgid "Philistine"
+msgstr "Filisti"
+
+msgid "?plural:Philistines"
+msgstr "Filistiler"
+
+msgid "Nabataean"
+msgstr "Nebati"
+
+msgid "?plural:Nabataeans"
+msgstr "Nebatiler"
+
+msgid "Sabaean"
+msgstr "Sebeli"
+
+msgid "?plural:Sabaeans"
+msgstr "Sebeliler"
+
+msgid "Ptolemaic"
+msgstr "Ptolemaios"
+
+msgid "?plural:Ptolemaic Egyptians"
+msgstr "Ptolemaios Mısırlıları"
+
+msgid "Garamantean"
+msgstr "Garamant"
+
+msgid "?plural:Garamantes"
+msgstr "Garamantlar"
+
+msgid "Nok"
+msgstr "Nok"
+
+msgid "?plural:Nok"
+msgstr "Noklar"
+
+msgid "Sogdian"
+msgstr "Soğd"
+
+msgid "?plural:Sogdians"
+msgstr "Soğdlar"
+
+msgid "Bactrian"
+msgstr "Baktriyalı"
+
+msgid "?plural:Bactrians"
+msgstr "Baktriyalılar"
+
+msgid "Massagetan"
+msgstr "Masaget"
+
+msgid "?plural:Massagetae"
+msgstr "Masagetler"
+
+msgid "Shang"
+msgstr "Shang"
+
+msgid "?plural:Shang"
+msgstr "Shanglar"
+
+msgid "Zhou"
+msgstr "Zhou"
+
+msgid "?plural:Zhou"
+msgstr "Zhoular"
+
+msgid "Qin"
+msgstr "Qin"
+
+msgid "?plural:Qin"
+msgstr "Qinler"
+
+msgid "Chu"
+msgstr "Chu"
+
+msgid "?plural:Chu"
+msgstr "Chular"
+
+msgid "Nanyue"
+msgstr "Nanyue"
+
+msgid "?plural:Nanyue"
+msgstr "Nanyueler"
+
+msgid "Mauryan"
+msgstr "Maurya"
+
+msgid "?plural:Mauryans"
+msgstr "Mauryalar"
+
+msgid "Satavahana"
+msgstr "Satavahana"
+
+msgid "?plural:Satavahanas"
+msgstr "Satavahanalar"
+
+msgid "Pandyan"
+msgstr "Pandya"
+
+msgid "?plural:Pandyas"
+msgstr "Pandyalar"
+
+msgid "Kalingan"
+msgstr "Kalinga"
+
+msgid "?plural:Kalingas"
+msgstr "Kalingalar"
+
+msgid "Gojoseon"
+msgstr "Gojoseon"
+
+msgid "?plural:Gojoseon"
+msgstr "Gojoseonlar"
+
+msgid "Goguryeo"
+msgstr "Goguryeo"
+
+msgid "?plural:Goguryeo"
+msgstr "Goguryeolar"
+
+msgid "Baekje"
+msgstr "Baekje"
+
+msgid "?plural:Baekje"
+msgstr "Baekjeler"
+
+msgid "Silla"
+msgstr "Silla"
+
+msgid "?plural:Silla"
+msgstr "Sillalar"
+
+msgid "Yamato"
+msgstr "Yamato"
+
+msgid "?plural:Yamato"
+msgstr "Yamatolar"
+
+msgid "Funanese"
+msgstr "Funanlı"
+
+msgid "?plural:Funanese"
+msgstr "Funanlılar"
+
+msgid "Pyu"
+msgstr "Pyu"
+
+msgid "?plural:Pyu"
+msgstr "Pyular"
+
+msgid "Yuezhi"
+msgstr "Yuezhi"
+
+msgid "?plural:Yuezhi"
+msgstr "Yuezhiler"
+
+msgid "Xianbei"
+msgstr "Xianbei"
+
+msgid "?plural:Xianbei"
+msgstr "Xianbeiler"
+
+msgid "Rouran"
+msgstr "Rouran"
+
+msgid "?plural:Rouran"
+msgstr "Rouranlar"
+
+msgid "Zhangzhung"
+msgstr "Zhangzhung"
+
+msgid "?plural:Zhangzhung"
+msgstr "Zhangzhunglar"
+
+msgid "Olmec"
+msgstr "Olmek"
+
+msgid "?plural:Olmecs"
+msgstr "Olmekler"
+
+msgid "Teotihuacano"
+msgstr "Teotihuacanlı"
+
+msgid "?plural:Teotihuacanos"
+msgstr "Teotihuacanlılar"
+
+msgid "Moche"
+msgstr "Moche"
+
+msgid "?plural:Moche"
+msgstr "Mocheler"
+
+msgid "Nazca"
+msgstr "Nazca"
+
+msgid "?plural:Nazca"
+msgstr "Nazcalar"
+
+msgid "Chavín"
+msgstr "Chavín"
+
+msgid "?plural:Chavín"
+msgstr "Chavínler"
+
+msgid "Tiwanaku"
+msgstr "Tiwanaku"
+
+msgid "?plural:Tiwanaku"
+msgstr "Tiwanakular"
+
+msgid "Ancestral Puebloan"
+msgstr "Anasazi"
+
+msgid "?plural:Ancestral Puebloans"
+msgstr "Anasaziler"
+
+msgid "Hopewell"
+msgstr "Hopewell"
+
+msgid "?plural:Hopewell"
+msgstr "Hopeweller"

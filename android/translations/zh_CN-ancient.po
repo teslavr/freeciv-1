@@ -1,0 +1,315 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Minoan"
+msgstr "米诺斯人"
+
+msgid "?plural:Minoans"
+msgstr "米诺斯人"
+
+msgid "Mycenaean"
+msgstr "迈锡尼人"
+
+msgid "?plural:Mycenaeans"
+msgstr "迈锡尼人"
+
+msgid "Spartan"
+msgstr "斯巴达人"
+
+msgid "?plural:Spartans"
+msgstr "斯巴达人"
+
+msgid "Athenian"
+msgstr "雅典人"
+
+msgid "?plural:Athenians"
+msgstr "雅典人"
+
+msgid "Nuragic"
+msgstr "努拉吉人"
+
+msgid "?plural:Nuragic Sards"
+msgstr "努拉吉人"
+
+msgid "Lusitanian"
+msgstr "卢西塔尼亚人"
+
+msgid "?plural:Lusitanians"
+msgstr "卢西塔尼亚人"
+
+msgid "Cimbrian"
+msgstr "辛布里人"
+
+msgid "?plural:Cimbri"
+msgstr "辛布里人"
+
+msgid "Alamannic"
+msgstr "阿勒曼尼人"
+
+msgid "?plural:Alamanni"
+msgstr "阿勒曼尼人"
+
+msgid "Marcomannic"
+msgstr "马科曼尼人"
+
+msgid "?plural:Marcomanni"
+msgstr "马科曼尼人"
+
+msgid "Antean"
+msgstr "安特人"
+
+msgid "?plural:Antes"
+msgstr "安特人"
+
+msgid "Aestian"
+msgstr "艾斯蒂人"
+
+msgid "?plural:Aestii"
+msgstr "艾斯蒂人"
+
+msgid "Cimmerian"
+msgstr "辛梅里安人"
+
+msgid "?plural:Cimmerians"
+msgstr "辛梅里安人"
+
+msgid "Alanic"
+msgstr "阿兰人"
+
+msgid "?plural:Alans"
+msgstr "阿兰人"
+
+msgid "Akkadian"
+msgstr "阿卡德人"
+
+msgid "?plural:Akkadians"
+msgstr "阿卡德人"
+
+msgid "Lydian"
+msgstr "吕底亚人"
+
+msgid "?plural:Lydians"
+msgstr "吕底亚人"
+
+msgid "Philistine"
+msgstr "非利士人"
+
+msgid "?plural:Philistines"
+msgstr "非利士人"
+
+msgid "Nabataean"
+msgstr "纳巴泰人"
+
+msgid "?plural:Nabataeans"
+msgstr "纳巴泰人"
+
+msgid "Sabaean"
+msgstr "萨巴人"
+
+msgid "?plural:Sabaeans"
+msgstr "萨巴人"
+
+msgid "Ptolemaic"
+msgstr "托勒密埃及人"
+
+msgid "?plural:Ptolemaic Egyptians"
+msgstr "托勒密埃及人"
+
+msgid "Garamantean"
+msgstr "加拉曼特人"
+
+msgid "?plural:Garamantes"
+msgstr "加拉曼特人"
+
+msgid "Nok"
+msgstr "诺克人"
+
+msgid "?plural:Nok"
+msgstr "诺克人"
+
+msgid "Sogdian"
+msgstr "粟特人"
+
+msgid "?plural:Sogdians"
+msgstr "粟特人"
+
+msgid "Bactrian"
+msgstr "巴克特里亚人"
+
+msgid "?plural:Bactrians"
+msgstr "巴克特里亚人"
+
+msgid "Massagetan"
+msgstr "马萨革泰人"
+
+msgid "?plural:Massagetae"
+msgstr "马萨革泰人"
+
+msgid "Shang"
+msgstr "商"
+
+msgid "?plural:Shang"
+msgstr "商"
+
+msgid "Zhou"
+msgstr "周"
+
+msgid "?plural:Zhou"
+msgstr "周"
+
+msgid "Qin"
+msgstr "秦"
+
+msgid "?plural:Qin"
+msgstr "秦"
+
+msgid "Chu"
+msgstr "楚"
+
+msgid "?plural:Chu"
+msgstr "楚"
+
+msgid "Nanyue"
+msgstr "南越"
+
+msgid "?plural:Nanyue"
+msgstr "南越"
+
+msgid "Mauryan"
+msgstr "孔雀王朝"
+
+msgid "?plural:Mauryans"
+msgstr "孔雀王朝"
+
+msgid "Satavahana"
+msgstr "百乘王朝"
+
+msgid "?plural:Satavahanas"
+msgstr "百乘王朝"
+
+msgid "Pandyan"
+msgstr "潘地亚王朝"
+
+msgid "?plural:Pandyas"
+msgstr "潘地亚王朝"
+
+msgid "Kalingan"
+msgstr "羯陵伽人"
+
+msgid "?plural:Kalingas"
+msgstr "羯陵伽人"
+
+msgid "Gojoseon"
+msgstr "古朝鲜"
+
+msgid "?plural:Gojoseon"
+msgstr "古朝鲜"
+
+msgid "Goguryeo"
+msgstr "高句丽"
+
+msgid "?plural:Goguryeo"
+msgstr "高句丽"
+
+msgid "Baekje"
+msgstr "百济"
+
+msgid "?plural:Baekje"
+msgstr "百济"
+
+msgid "Silla"
+msgstr "新罗"
+
+msgid "?plural:Silla"
+msgstr "新罗"
+
+msgid "Yamato"
+msgstr "大和"
+
+msgid "?plural:Yamato"
+msgstr "大和"
+
+msgid "Funanese"
+msgstr "扶南人"
+
+msgid "?plural:Funanese"
+msgstr "扶南人"
+
+msgid "Pyu"
+msgstr "骠人"
+
+msgid "?plural:Pyu"
+msgstr "骠人"
+
+msgid "Yuezhi"
+msgstr "月氏"
+
+msgid "?plural:Yuezhi"
+msgstr "月氏"
+
+msgid "Xianbei"
+msgstr "鲜卑"
+
+msgid "?plural:Xianbei"
+msgstr "鲜卑"
+
+msgid "Rouran"
+msgstr "柔然"
+
+msgid "?plural:Rouran"
+msgstr "柔然"
+
+msgid "Zhangzhung"
+msgstr "象雄人"
+
+msgid "?plural:Zhangzhung"
+msgstr "象雄人"
+
+msgid "Olmec"
+msgstr "奥尔梅克人"
+
+msgid "?plural:Olmecs"
+msgstr "奥尔梅克人"
+
+msgid "Teotihuacano"
+msgstr "特奥蒂瓦坎人"
+
+msgid "?plural:Teotihuacanos"
+msgstr "特奥蒂瓦坎人"
+
+msgid "Moche"
+msgstr "莫切人"
+
+msgid "?plural:Moche"
+msgstr "莫切人"
+
+msgid "Nazca"
+msgstr "纳斯卡人"
+
+msgid "?plural:Nazca"
+msgstr "纳斯卡人"
+
+msgid "Chavín"
+msgstr "查文人"
+
+msgid "?plural:Chavín"
+msgstr "查文人"
+
+msgid "Tiwanaku"
+msgstr "蒂瓦纳库人"
+
+msgid "?plural:Tiwanaku"
+msgstr "蒂瓦纳库人"
+
+msgid "Ancestral Puebloan"
+msgstr "古普韦布洛人"
+
+msgid "?plural:Ancestral Puebloans"
+msgstr "古普韦布洛人"
+
+msgid "Hopewell"
+msgstr "霍普韦尔人"
+
+msgid "?plural:Hopewell"
+msgstr "霍普韦尔人"

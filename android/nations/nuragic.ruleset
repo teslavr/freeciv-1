@@ -1,0 +1,46 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_nuragic]
+
+name   = _("Nuragic")
+plural = _("?plural:Nuragic Sards")
+groups = "Ancient", "European"
+
+leaders = {
+ "name", "sex"
+ "Sardus", "Male"
+ "Iolaos", "Male"
+ "Norax", "Male"
+ "Hospito", "Male"
+ "Tharros", "Male"
+ "Barumini", "Female"
+}
+
+flag = "anc_nuragic"
+flag_alt = "-"
+style = "Classical"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Barumini",
+ "Tharros (ocean)",
+ "Nora (ocean)",
+ "Karalis (ocean)",
+ "Sulci (ocean)",
+ "Bithia (ocean)",
+ "Olbia (ocean)",
+ "Losa",
+ "Santu Antine",
+ "Serra Orrios",
+ "Su Romanzesu",
+ "Arrubiu",
+ "Anghelu Ruju",
+ "Palmavera (ocean)",
+ "Tiscali (mountains)",
+ "Monte Prama",
+ "Genna Maria",
+ "Santa Cristina",
+ "Nuraxi",
+ "Is Paras"

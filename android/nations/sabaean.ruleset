@@ -1,0 +1,44 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_sabaean]
+
+name   = _("Sabaean")
+plural = _("?plural:Sabaeans")
+groups = "Ancient", "Asian"
+
+leaders = {
+ "name", "sex"
+ "Karib'il Watar", "Male"
+ "Yatha'amar", "Male"
+ "Ilsharah Yahdib", "Male"
+ "Bilqis", "Female"
+ "Sumhu'ali", "Male"
+ "Shamir Yuhar'ish", "Male"
+}
+
+flag = "anc_sabaean"
+flag_alt = "-"
+style = "Babylonian"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Marib",
+ "Sirwah",
+ "Zafar",
+ "Nashq",
+ "Haram",
+ "Qarnaw",
+ "Timna",
+ "Shabwa",
+ "Najran",
+ "Saba",
+ "Aden (ocean)",
+ "Muza (ocean)",
+ "Kana (ocean)",
+ "Sana'a (mountains)",
+ "Baraqish",
+ "Yeha",
+ "Ma'in",
+ "Hajar Bin Humeid"

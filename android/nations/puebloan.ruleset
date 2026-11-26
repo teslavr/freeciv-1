@@ -1,0 +1,43 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_puebloan]
+
+name   = _("Ancestral Puebloan")
+plural = _("?plural:Ancestral Puebloans")
+groups = "Ancient", "Medieval", "American"
+
+leaders = {
+ "name", "sex"
+ "Sun Watcher", "Male"
+ "Corn Mother", "Female"
+ "Kokopelli", "Male"
+ "Spider Woman", "Female"
+ "Bow Priest", "Male"
+}
+
+flag = "anc_puebloan"
+flag_alt = "-"
+style = "Tropical"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Pueblo Bonito",
+ "Chetro Ketl",
+ "Mesa Verde (mountains)",
+ "Aztec",
+ "Salmon",
+ "Kin Kletso",
+ "Pueblo Alto",
+ "Una Vida",
+ "Peñasco Blanco",
+ "Wupatki",
+ "Betatakin",
+ "Keet Seel",
+ "Hovenweep",
+ "Lowry",
+ "Yellow Jacket",
+ "Bandelier",
+ "Puye",
+ "Taos (mountains)"

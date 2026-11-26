@@ -1,0 +1,315 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Minoan"
+msgstr "Minoico"
+
+msgid "?plural:Minoans"
+msgstr "Minoicos"
+
+msgid "Mycenaean"
+msgstr "Micénico"
+
+msgid "?plural:Mycenaeans"
+msgstr "Micénicos"
+
+msgid "Spartan"
+msgstr "Espartano"
+
+msgid "?plural:Spartans"
+msgstr "Espartanos"
+
+msgid "Athenian"
+msgstr "Ateniense"
+
+msgid "?plural:Athenians"
+msgstr "Atenienses"
+
+msgid "Nuragic"
+msgstr "Nurágico"
+
+msgid "?plural:Nuragic Sards"
+msgstr "Nurágicos"
+
+msgid "Lusitanian"
+msgstr "Lusitano"
+
+msgid "?plural:Lusitanians"
+msgstr "Lusitanos"
+
+msgid "Cimbrian"
+msgstr "Cimbrio"
+
+msgid "?plural:Cimbri"
+msgstr "Cimbrios"
+
+msgid "Alamannic"
+msgstr "Alamán"
+
+msgid "?plural:Alamanni"
+msgstr "Alamanes"
+
+msgid "Marcomannic"
+msgstr "Marcomano"
+
+msgid "?plural:Marcomanni"
+msgstr "Marcomanos"
+
+msgid "Antean"
+msgstr "Anta"
+
+msgid "?plural:Antes"
+msgstr "Antas"
+
+msgid "Aestian"
+msgstr "Estio"
+
+msgid "?plural:Aestii"
+msgstr "Estios"
+
+msgid "Cimmerian"
+msgstr "Cimerio"
+
+msgid "?plural:Cimmerians"
+msgstr "Cimerios"
+
+msgid "Alanic"
+msgstr "Alano"
+
+msgid "?plural:Alans"
+msgstr "Alanos"
+
+msgid "Akkadian"
+msgstr "Acadio"
+
+msgid "?plural:Akkadians"
+msgstr "Acadios"
+
+msgid "Lydian"
+msgstr "Lidio"
+
+msgid "?plural:Lydians"
+msgstr "Lidios"
+
+msgid "Philistine"
+msgstr "Filisteo"
+
+msgid "?plural:Philistines"
+msgstr "Filisteos"
+
+msgid "Nabataean"
+msgstr "Nabateo"
+
+msgid "?plural:Nabataeans"
+msgstr "Nabateos"
+
+msgid "Sabaean"
+msgstr "Sabeo"
+
+msgid "?plural:Sabaeans"
+msgstr "Sabeos"
+
+msgid "Ptolemaic"
+msgstr "Ptolemaico"
+
+msgid "?plural:Ptolemaic Egyptians"
+msgstr "Egipcios ptolemaicos"
+
+msgid "Garamantean"
+msgstr "Garamante"
+
+msgid "?plural:Garamantes"
+msgstr "Garamantes"
+
+msgid "Nok"
+msgstr "Nok"
+
+msgid "?plural:Nok"
+msgstr "Nok"
+
+msgid "Sogdian"
+msgstr "Sogdiano"
+
+msgid "?plural:Sogdians"
+msgstr "Sogdianos"
+
+msgid "Bactrian"
+msgstr "Bactriano"
+
+msgid "?plural:Bactrians"
+msgstr "Bactrianos"
+
+msgid "Massagetan"
+msgstr "Maságeta"
+
+msgid "?plural:Massagetae"
+msgstr "Maságetas"
+
+msgid "Shang"
+msgstr "Shang"
+
+msgid "?plural:Shang"
+msgstr "Shang"
+
+msgid "Zhou"
+msgstr "Zhou"
+
+msgid "?plural:Zhou"
+msgstr "Zhou"
+
+msgid "Qin"
+msgstr "Qin"
+
+msgid "?plural:Qin"
+msgstr "Qin"
+
+msgid "Chu"
+msgstr "Chu"
+
+msgid "?plural:Chu"
+msgstr "Chu"
+
+msgid "Nanyue"
+msgstr "Nanyue"
+
+msgid "?plural:Nanyue"
+msgstr "Nanyue"
+
+msgid "Mauryan"
+msgstr "Maurya"
+
+msgid "?plural:Mauryans"
+msgstr "Mauryas"
+
+msgid "Satavahana"
+msgstr "Satavahana"
+
+msgid "?plural:Satavahanas"
+msgstr "Satavahanas"
+
+msgid "Pandyan"
+msgstr "Pandya"
+
+msgid "?plural:Pandyas"
+msgstr "Pandyas"
+
+msgid "Kalingan"
+msgstr "Kalinga"
+
+msgid "?plural:Kalingas"
+msgstr "Kalingas"
+
+msgid "Gojoseon"
+msgstr "Gojoseon"
+
+msgid "?plural:Gojoseon"
+msgstr "Gojoseon"
+
+msgid "Goguryeo"
+msgstr "Goguryeo"
+
+msgid "?plural:Goguryeo"
+msgstr "Goguryeo"
+
+msgid "Baekje"
+msgstr "Baekje"
+
+msgid "?plural:Baekje"
+msgstr "Baekje"
+
+msgid "Silla"
+msgstr "Silla"
+
+msgid "?plural:Silla"
+msgstr "Silla"
+
+msgid "Yamato"
+msgstr "Yamato"
+
+msgid "?plural:Yamato"
+msgstr "Yamato"
+
+msgid "Funanese"
+msgstr "Funanés"
+
+msgid "?plural:Funanese"
+msgstr "Funaneses"
+
+msgid "Pyu"
+msgstr "Pyu"
+
+msgid "?plural:Pyu"
+msgstr "Pyu"
+
+msgid "Yuezhi"
+msgstr "Yuezhi"
+
+msgid "?plural:Yuezhi"
+msgstr "Yuezhi"
+
+msgid "Xianbei"
+msgstr "Xianbei"
+
+msgid "?plural:Xianbei"
+msgstr "Xianbei"
+
+msgid "Rouran"
+msgstr "Rouran"
+
+msgid "?plural:Rouran"
+msgstr "Rouran"
+
+msgid "Zhangzhung"
+msgstr "Zhangzhung"
+
+msgid "?plural:Zhangzhung"
+msgstr "Zhangzhung"
+
+msgid "Olmec"
+msgstr "Olmeca"
+
+msgid "?plural:Olmecs"
+msgstr "Olmecas"
+
+msgid "Teotihuacano"
+msgstr "Teotihuacano"
+
+msgid "?plural:Teotihuacanos"
+msgstr "Teotihuacanos"
+
+msgid "Moche"
+msgstr "Moche"
+
+msgid "?plural:Moche"
+msgstr "Moches"
+
+msgid "Nazca"
+msgstr "Nazca"
+
+msgid "?plural:Nazca"
+msgstr "Nazcas"
+
+msgid "Chavín"
+msgstr "Chavín"
+
+msgid "?plural:Chavín"
+msgstr "Chavín"
+
+msgid "Tiwanaku"
+msgstr "Tiahuanaco"
+
+msgid "?plural:Tiwanaku"
+msgstr "Tiahuanacos"
+
+msgid "Ancestral Puebloan"
+msgstr "Anasazi"
+
+msgid "?plural:Ancestral Puebloans"
+msgstr "Anasazis"
+
+msgid "Hopewell"
+msgstr "Hopewell"
+
+msgid "?plural:Hopewell"
+msgstr "Hopewell"

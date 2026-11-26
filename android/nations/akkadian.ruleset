@@ -1,0 +1,47 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_akkadian]
+
+name   = _("Akkadian")
+plural = _("?plural:Akkadians")
+groups = "Ancient", "Asian"
+
+leaders = {
+ "name", "sex"
+ "Sargon", "Male"
+ "Rimush", "Male"
+ "Manishtushu", "Male"
+ "Naram-Sin", "Male"
+ "Shar-Kali-Sharri", "Male"
+ "Enheduanna", "Female"
+ "Tashlultum", "Female"
+}
+
+flag = "anc_akkadian"
+flag_alt = "-"
+style = "Babylonian"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Akkad (river)",
+ "Kish (river)",
+ "Sippar (river)",
+ "Nippur",
+ "Eshnunna",
+ "Tutub",
+ "Marad",
+ "Kazallu",
+ "Dur-Kurigalzu",
+ "Tell Brak",
+ "Nagar",
+ "Assur (river)",
+ "Nineveh (river)",
+ "Mari (river)",
+ "Ebla",
+ "Susa",
+ "Agade",
+ "Adab",
+ "Umma",
+ "Shuruppak"

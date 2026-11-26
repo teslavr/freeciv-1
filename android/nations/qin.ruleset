@@ -1,0 +1,45 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_qin]
+
+name   = _("Qin")
+plural = _("?plural:Qin")
+groups = "Ancient", "Asian"
+
+leaders = {
+ "name", "sex"
+ "Qin Shi Huang", "Male"
+ "Mu", "Male"
+ "Xiao", "Male"
+ "Zhaoxiang", "Male"
+ "Ziying", "Male"
+ "Xuan", "Female"
+ "Huiwen", "Male"
+}
+
+flag = "anc_qin"
+flag_alt = "-"
+style = "Asian"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Xianyang (river)",
+ "Yong",
+ "Yueyang",
+ "Pingyang",
+ "Lintao",
+ "Chengdu (river)",
+ "Hanzhong",
+ "Nanzheng",
+ "Shanggui",
+ "Yan'an",
+ "Jiuyuan",
+ "Langya (ocean)",
+ "Kuaiji",
+ "Panyu (ocean)",
+ "Handan",
+ "Yingchuan",
+ "Nanyang",
+ "Dunhuang (desert)"

@@ -1,0 +1,44 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_nabataean]
+
+name   = _("Nabataean")
+plural = _("?plural:Nabataeans")
+groups = "Ancient", "Asian"
+
+leaders = {
+ "name", "sex"
+ "Aretas", "Male"
+ "Obodas", "Male"
+ "Malichus", "Male"
+ "Rabbel", "Male"
+ "Shaqilath", "Female"
+ "Huldu", "Female"
+}
+
+flag = "anc_nabataean"
+flag_alt = "-"
+style = "Babylonian"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Petra (mountains)",
+ "Bosra",
+ "Hegra",
+ "Avdat",
+ "Mampsis",
+ "Humayma",
+ "Elusa",
+ "Dumat al-Jandal",
+ "Aila (ocean)",
+ "Leuke Kome (ocean)",
+ "Khirbet et-Tannur",
+ "Wadi Rum",
+ "Tayma",
+ "Dedan",
+ "Rehovot",
+ "Nessana",
+ "Qasrawet",
+ "Sobota"

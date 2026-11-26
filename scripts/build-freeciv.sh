@@ -89,6 +89,16 @@ find flags -name "*.svg" -delete
 find flags -name "*-large.png" -delete
 find flags -name "*-shield*" -delete
 find amplio2 misc buildings wonders nation -name "*.png" -delete 2>/dev/null || true
+# Ancient peoples Freeciv lacks (android/nations, see nations.py) come in through Freeciv's override files
+NAT="$ROOT/android/nations"
+: > override/nation.ruleset; : > override/flags.spec
+for F in "$NAT"/*.ruleset; do
+  R=$(basename "$F"); cp "$F" nation/; echo "*include \"nation/$R\"" >> override/nation.ruleset
+done
+for F in "$NAT"/flags/*.svg; do
+  T=$(basename "$F" .svg); sips -s format png "$F" --out "flags/$T.png" >/dev/null
+  echo "		\"f.$T\", \"flags/$T\"" >> override/flags.spec
+done
 cd "$ROOT"
 # Freeciv's own translations for every interface language (English is Freeciv's source and needs none)
 for LNG in ru de fr es pt_BR it pl uk tr id ja ko zh_CN; do

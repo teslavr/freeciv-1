@@ -1,0 +1,40 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_rouran]
+
+name   = _("Rouran")
+plural = _("?plural:Rouran")
+groups = "Ancient", "Medieval", "Asian"
+
+leaders = {
+ "name", "sex"
+ "Yujiulü Mugulü", "Male"
+ "Shelun", "Male"
+ "Datan", "Male"
+ "Anagui", "Male"
+ "Chounu", "Male"
+ "Linhe", "Female"
+}
+
+flag = "anc_rouran"
+flag_alt = "-"
+style = "Asian"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Mumo (river)",
+ "Orkhon (river)",
+ "Tula (river)",
+ "Kherlen (river)",
+ "Ötüken (mountains)",
+ "Gobi (desert)",
+ "Khangai (mountains)",
+ "Selenga (river)",
+ "Ongi (river)",
+ "Altai (mountains)",
+ "Tamir (river)",
+ "Onon (river)",
+ "Yeniseia (river)",
+ "Dunhuang (desert)"

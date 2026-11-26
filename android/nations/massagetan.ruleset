@@ -1,0 +1,42 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_massagetan]
+
+name   = _("Massagetan")
+plural = _("?plural:Massagetae")
+groups = "Ancient", "Asian"
+
+leaders = {
+ "name", "sex"
+ "Tomyris", "Female"
+ "Spargapises", "Male"
+ "Skunkha", "Male"
+ "Amorges", "Male"
+ "Sparethra", "Female"
+ "Saurmag", "Male"
+}
+
+flag = "anc_massagetan"
+flag_alt = "-"
+style = "Babylonian"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Chirik-Rabat",
+ "Babish-Mulla",
+ "Balandy",
+ "Tagisken",
+ "Uygarak",
+ "Kyuzeli-Gyr",
+ "Kalaly-Gyr",
+ "Koy-Krylgan-Kala",
+ "Toprak-Kala",
+ "Djanbas-Kala",
+ "Sakar-Chaga",
+ "Kuruk-Kala",
+ "Akcha-Gelin",
+ "Amudarya (river)",
+ "Syr Darya (river)",
+ "Aral (ocean)"

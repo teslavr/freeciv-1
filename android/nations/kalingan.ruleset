@@ -1,0 +1,42 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_kalingan]
+
+name   = _("Kalingan")
+plural = _("?plural:Kalingas")
+groups = "Ancient", "Asian"
+
+leaders = {
+ "name", "sex"
+ "Kharavela", "Male"
+ "Mahameghavahana", "Male"
+ "Vakradeva", "Male"
+ "Sindhula", "Female"
+ "Kudepasiri", "Male"
+ "Shrutayu", "Male"
+}
+
+flag = "anc_kalingan"
+flag_alt = "-"
+style = "Tropical"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Kalinganagara",
+ "Tosali",
+ "Sisupalgarh",
+ "Dantapura",
+ "Pithunda (ocean)",
+ "Palur (ocean)",
+ "Samapa",
+ "Udayagiri (mountains)",
+ "Khandagiri (mountains)",
+ "Jaugada",
+ "Dhauli",
+ "Manikapatna (ocean)",
+ "Radhanagari",
+ "Lalitgiri",
+ "Ratnagiri",
+ "Kalingapatnam (ocean)"

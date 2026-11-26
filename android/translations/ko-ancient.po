@@ -1,0 +1,315 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Minoan"
+msgstr "미노스인"
+
+msgid "?plural:Minoans"
+msgstr "미노스인"
+
+msgid "Mycenaean"
+msgstr "미케네인"
+
+msgid "?plural:Mycenaeans"
+msgstr "미케네인"
+
+msgid "Spartan"
+msgstr "스파르타인"
+
+msgid "?plural:Spartans"
+msgstr "스파르타인"
+
+msgid "Athenian"
+msgstr "아테네인"
+
+msgid "?plural:Athenians"
+msgstr "아테네인"
+
+msgid "Nuragic"
+msgstr "누라게인"
+
+msgid "?plural:Nuragic Sards"
+msgstr "누라게인"
+
+msgid "Lusitanian"
+msgstr "루시타니아인"
+
+msgid "?plural:Lusitanians"
+msgstr "루시타니아인"
+
+msgid "Cimbrian"
+msgstr "킴브리인"
+
+msgid "?plural:Cimbri"
+msgstr "킴브리인"
+
+msgid "Alamannic"
+msgstr "알레만니인"
+
+msgid "?plural:Alamanni"
+msgstr "알레만니인"
+
+msgid "Marcomannic"
+msgstr "마르코만니인"
+
+msgid "?plural:Marcomanni"
+msgstr "마르코만니인"
+
+msgid "Antean"
+msgstr "안테스인"
+
+msgid "?plural:Antes"
+msgstr "안테스인"
+
+msgid "Aestian"
+msgstr "아이스티인"
+
+msgid "?plural:Aestii"
+msgstr "아이스티인"
+
+msgid "Cimmerian"
+msgstr "킴메르인"
+
+msgid "?plural:Cimmerians"
+msgstr "킴메르인"
+
+msgid "Alanic"
+msgstr "알란인"
+
+msgid "?plural:Alans"
+msgstr "알란인"
+
+msgid "Akkadian"
+msgstr "아카드인"
+
+msgid "?plural:Akkadians"
+msgstr "아카드인"
+
+msgid "Lydian"
+msgstr "리디아인"
+
+msgid "?plural:Lydians"
+msgstr "리디아인"
+
+msgid "Philistine"
+msgstr "블레셋인"
+
+msgid "?plural:Philistines"
+msgstr "블레셋인"
+
+msgid "Nabataean"
+msgstr "나바테아인"
+
+msgid "?plural:Nabataeans"
+msgstr "나바테아인"
+
+msgid "Sabaean"
+msgstr "사바인"
+
+msgid "?plural:Sabaeans"
+msgstr "사바인"
+
+msgid "Ptolemaic"
+msgstr "프톨레마이오스 이집트인"
+
+msgid "?plural:Ptolemaic Egyptians"
+msgstr "프톨레마이오스 이집트인"
+
+msgid "Garamantean"
+msgstr "가라만테스인"
+
+msgid "?plural:Garamantes"
+msgstr "가라만테스인"
+
+msgid "Nok"
+msgstr "노크인"
+
+msgid "?plural:Nok"
+msgstr "노크인"
+
+msgid "Sogdian"
+msgstr "소그드인"
+
+msgid "?plural:Sogdians"
+msgstr "소그드인"
+
+msgid "Bactrian"
+msgstr "박트리아인"
+
+msgid "?plural:Bactrians"
+msgstr "박트리아인"
+
+msgid "Massagetan"
+msgstr "마사게타이인"
+
+msgid "?plural:Massagetae"
+msgstr "마사게타이인"
+
+msgid "Shang"
+msgstr "상나라"
+
+msgid "?plural:Shang"
+msgstr "상나라"
+
+msgid "Zhou"
+msgstr "주나라"
+
+msgid "?plural:Zhou"
+msgstr "주나라"
+
+msgid "Qin"
+msgstr "진나라"
+
+msgid "?plural:Qin"
+msgstr "진나라"
+
+msgid "Chu"
+msgstr "초나라"
+
+msgid "?plural:Chu"
+msgstr "초나라"
+
+msgid "Nanyue"
+msgstr "남월"
+
+msgid "?plural:Nanyue"
+msgstr "남월"
+
+msgid "Mauryan"
+msgstr "마우리아인"
+
+msgid "?plural:Mauryans"
+msgstr "마우리아인"
+
+msgid "Satavahana"
+msgstr "사타바하나인"
+
+msgid "?plural:Satavahanas"
+msgstr "사타바하나인"
+
+msgid "Pandyan"
+msgstr "판디아인"
+
+msgid "?plural:Pandyas"
+msgstr "판디아인"
+
+msgid "Kalingan"
+msgstr "칼링가인"
+
+msgid "?plural:Kalingas"
+msgstr "칼링가인"
+
+msgid "Gojoseon"
+msgstr "고조선"
+
+msgid "?plural:Gojoseon"
+msgstr "고조선"
+
+msgid "Goguryeo"
+msgstr "고구려"
+
+msgid "?plural:Goguryeo"
+msgstr "고구려"
+
+msgid "Baekje"
+msgstr "백제"
+
+msgid "?plural:Baekje"
+msgstr "백제"
+
+msgid "Silla"
+msgstr "신라"
+
+msgid "?plural:Silla"
+msgstr "신라"
+
+msgid "Yamato"
+msgstr "야마토"
+
+msgid "?plural:Yamato"
+msgstr "야마토"
+
+msgid "Funanese"
+msgstr "부남인"
+
+msgid "?plural:Funanese"
+msgstr "부남인"
+
+msgid "Pyu"
+msgstr "퓨인"
+
+msgid "?plural:Pyu"
+msgstr "퓨인"
+
+msgid "Yuezhi"
+msgstr "월지족"
+
+msgid "?plural:Yuezhi"
+msgstr "월지족"
+
+msgid "Xianbei"
+msgstr "선비족"
+
+msgid "?plural:Xianbei"
+msgstr "선비족"
+
+msgid "Rouran"
+msgstr "유연족"
+
+msgid "?plural:Rouran"
+msgstr "유연족"
+
+msgid "Zhangzhung"
+msgstr "샹슝인"
+
+msgid "?plural:Zhangzhung"
+msgstr "샹슝인"
+
+msgid "Olmec"
+msgstr "올멕인"
+
+msgid "?plural:Olmecs"
+msgstr "올멕인"
+
+msgid "Teotihuacano"
+msgstr "테오티우아칸인"
+
+msgid "?plural:Teotihuacanos"
+msgstr "테오티우아칸인"
+
+msgid "Moche"
+msgstr "모체인"
+
+msgid "?plural:Moche"
+msgstr "모체인"
+
+msgid "Nazca"
+msgstr "나스카인"
+
+msgid "?plural:Nazca"
+msgstr "나스카인"
+
+msgid "Chavín"
+msgstr "차빈인"
+
+msgid "?plural:Chavín"
+msgstr "차빈인"
+
+msgid "Tiwanaku"
+msgstr "티와나쿠인"
+
+msgid "?plural:Tiwanaku"
+msgstr "티와나쿠인"
+
+msgid "Ancestral Puebloan"
+msgstr "고대 푸에블로인"
+
+msgid "?plural:Ancestral Puebloans"
+msgstr "고대 푸에블로인"
+
+msgid "Hopewell"
+msgstr "호프웰인"
+
+msgid "?plural:Hopewell"
+msgstr "호프웰인"

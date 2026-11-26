@@ -1,0 +1,315 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Minoan"
+msgstr "ミノア人"
+
+msgid "?plural:Minoans"
+msgstr "ミノア人"
+
+msgid "Mycenaean"
+msgstr "ミケーネ人"
+
+msgid "?plural:Mycenaeans"
+msgstr "ミケーネ人"
+
+msgid "Spartan"
+msgstr "スパルタ人"
+
+msgid "?plural:Spartans"
+msgstr "スパルタ人"
+
+msgid "Athenian"
+msgstr "アテナイ人"
+
+msgid "?plural:Athenians"
+msgstr "アテナイ人"
+
+msgid "Nuragic"
+msgstr "ヌラーゲ人"
+
+msgid "?plural:Nuragic Sards"
+msgstr "ヌラーゲ人"
+
+msgid "Lusitanian"
+msgstr "ルシタニア人"
+
+msgid "?plural:Lusitanians"
+msgstr "ルシタニア人"
+
+msgid "Cimbrian"
+msgstr "キンブリ人"
+
+msgid "?plural:Cimbri"
+msgstr "キンブリ人"
+
+msgid "Alamannic"
+msgstr "アレマン人"
+
+msgid "?plural:Alamanni"
+msgstr "アレマン人"
+
+msgid "Marcomannic"
+msgstr "マルコマンニ人"
+
+msgid "?plural:Marcomanni"
+msgstr "マルコマンニ人"
+
+msgid "Antean"
+msgstr "アンテス人"
+
+msgid "?plural:Antes"
+msgstr "アンテス人"
+
+msgid "Aestian"
+msgstr "アエスティ人"
+
+msgid "?plural:Aestii"
+msgstr "アエスティ人"
+
+msgid "Cimmerian"
+msgstr "キンメリア人"
+
+msgid "?plural:Cimmerians"
+msgstr "キンメリア人"
+
+msgid "Alanic"
+msgstr "アラン人"
+
+msgid "?plural:Alans"
+msgstr "アラン人"
+
+msgid "Akkadian"
+msgstr "アッカド人"
+
+msgid "?plural:Akkadians"
+msgstr "アッカド人"
+
+msgid "Lydian"
+msgstr "リュディア人"
+
+msgid "?plural:Lydians"
+msgstr "リュディア人"
+
+msgid "Philistine"
+msgstr "ペリシテ人"
+
+msgid "?plural:Philistines"
+msgstr "ペリシテ人"
+
+msgid "Nabataean"
+msgstr "ナバテア人"
+
+msgid "?plural:Nabataeans"
+msgstr "ナバテア人"
+
+msgid "Sabaean"
+msgstr "サバ人"
+
+msgid "?plural:Sabaeans"
+msgstr "サバ人"
+
+msgid "Ptolemaic"
+msgstr "プトレマイオス朝エジプト人"
+
+msgid "?plural:Ptolemaic Egyptians"
+msgstr "プトレマイオス朝エジプト人"
+
+msgid "Garamantean"
+msgstr "ガラマンテス人"
+
+msgid "?plural:Garamantes"
+msgstr "ガラマンテス人"
+
+msgid "Nok"
+msgstr "ノク人"
+
+msgid "?plural:Nok"
+msgstr "ノク人"
+
+msgid "Sogdian"
+msgstr "ソグド人"
+
+msgid "?plural:Sogdians"
+msgstr "ソグド人"
+
+msgid "Bactrian"
+msgstr "バクトリア人"
+
+msgid "?plural:Bactrians"
+msgstr "バクトリア人"
+
+msgid "Massagetan"
+msgstr "マッサゲタイ人"
+
+msgid "?plural:Massagetae"
+msgstr "マッサゲタイ人"
+
+msgid "Shang"
+msgstr "商"
+
+msgid "?plural:Shang"
+msgstr "商"
+
+msgid "Zhou"
+msgstr "周"
+
+msgid "?plural:Zhou"
+msgstr "周"
+
+msgid "Qin"
+msgstr "秦"
+
+msgid "?plural:Qin"
+msgstr "秦"
+
+msgid "Chu"
+msgstr "楚"
+
+msgid "?plural:Chu"
+msgstr "楚"
+
+msgid "Nanyue"
+msgstr "南越"
+
+msgid "?plural:Nanyue"
+msgstr "南越"
+
+msgid "Mauryan"
+msgstr "マウリヤ人"
+
+msgid "?plural:Mauryans"
+msgstr "マウリヤ人"
+
+msgid "Satavahana"
+msgstr "サータヴァーハナ人"
+
+msgid "?plural:Satavahanas"
+msgstr "サータヴァーハナ人"
+
+msgid "Pandyan"
+msgstr "パーンディヤ人"
+
+msgid "?plural:Pandyas"
+msgstr "パーンディヤ人"
+
+msgid "Kalingan"
+msgstr "カリンガ人"
+
+msgid "?plural:Kalingas"
+msgstr "カリンガ人"
+
+msgid "Gojoseon"
+msgstr "古朝鮮"
+
+msgid "?plural:Gojoseon"
+msgstr "古朝鮮"
+
+msgid "Goguryeo"
+msgstr "高句麗"
+
+msgid "?plural:Goguryeo"
+msgstr "高句麗"
+
+msgid "Baekje"
+msgstr "百済"
+
+msgid "?plural:Baekje"
+msgstr "百済"
+
+msgid "Silla"
+msgstr "新羅"
+
+msgid "?plural:Silla"
+msgstr "新羅"
+
+msgid "Yamato"
+msgstr "大和"
+
+msgid "?plural:Yamato"
+msgstr "大和"
+
+msgid "Funanese"
+msgstr "扶南人"
+
+msgid "?plural:Funanese"
+msgstr "扶南人"
+
+msgid "Pyu"
+msgstr "ピュー人"
+
+msgid "?plural:Pyu"
+msgstr "ピュー人"
+
+msgid "Yuezhi"
+msgstr "月氏"
+
+msgid "?plural:Yuezhi"
+msgstr "月氏"
+
+msgid "Xianbei"
+msgstr "鮮卑"
+
+msgid "?plural:Xianbei"
+msgstr "鮮卑"
+
+msgid "Rouran"
+msgstr "柔然"
+
+msgid "?plural:Rouran"
+msgstr "柔然"
+
+msgid "Zhangzhung"
+msgstr "シャンシュン人"
+
+msgid "?plural:Zhangzhung"
+msgstr "シャンシュン人"
+
+msgid "Olmec"
+msgstr "オルメカ人"
+
+msgid "?plural:Olmecs"
+msgstr "オルメカ人"
+
+msgid "Teotihuacano"
+msgstr "テオティワカン人"
+
+msgid "?plural:Teotihuacanos"
+msgstr "テオティワカン人"
+
+msgid "Moche"
+msgstr "モチェ人"
+
+msgid "?plural:Moche"
+msgstr "モチェ人"
+
+msgid "Nazca"
+msgstr "ナスカ人"
+
+msgid "?plural:Nazca"
+msgstr "ナスカ人"
+
+msgid "Chavín"
+msgstr "チャビン人"
+
+msgid "?plural:Chavín"
+msgstr "チャビン人"
+
+msgid "Tiwanaku"
+msgstr "ティワナク人"
+
+msgid "?plural:Tiwanaku"
+msgstr "ティワナク人"
+
+msgid "Ancestral Puebloan"
+msgstr "古代プエブロ人"
+
+msgid "?plural:Ancestral Puebloans"
+msgstr "古代プエブロ人"
+
+msgid "Hopewell"
+msgstr "ホープウェル人"
+
+msgid "?plural:Hopewell"
+msgstr "ホープウェル人"

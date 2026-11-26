@@ -1,0 +1,42 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_nok]
+
+name   = _("Nok")
+plural = _("?plural:Nok")
+groups = "Ancient", "African"
+
+leaders = {
+ "name", "sex"
+ "Ajere", "Male"
+ "Baku", "Male"
+ "Danjuma", "Male"
+ "Kubura", "Female"
+ "Taruga", "Male"
+ "Samun", "Male"
+}
+
+flag = "anc_nok"
+flag_alt = "-"
+style = "Tropical"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Nok",
+ "Taruga",
+ "Samun Dukiya",
+ "Katsina Ala (river)",
+ "Jemaa",
+ "Kwatakwashi",
+ "Sokoto",
+ "Bauchi",
+ "Kagoro (mountains)",
+ "Kafanchan",
+ "Abuja",
+ "Ungwar Kura",
+ "Akura",
+ "Janjala",
+ "Puntun Dutse",
+ "Ido"

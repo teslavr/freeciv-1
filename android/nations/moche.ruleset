@@ -1,0 +1,40 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_moche]
+
+name   = _("Moche")
+plural = _("?plural:Moche")
+groups = "Ancient", "American"
+
+leaders = {
+ "name", "sex"
+ "Lord of Sipán", "Male"
+ "Señora de Cao", "Female"
+ "Old Lord of Sipán", "Male"
+ "Priestess of San José", "Female"
+ "Ai Apaec", "Male"
+}
+
+flag = "anc_moche"
+flag_alt = "-"
+style = "Tropical"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Huacas de Moche (river)",
+ "Sipán",
+ "Pampa Grande",
+ "Galindo",
+ "El Brujo (ocean)",
+ "Huancaco",
+ "Pañamarca",
+ "Dos Cabezas (ocean)",
+ "San José de Moro",
+ "Licapa",
+ "Mocollope",
+ "Chotuna",
+ "Úcupe",
+ "Pacatnamú (ocean)",
+ "Guadalupito"

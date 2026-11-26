@@ -1,0 +1,42 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_sogdian]
+
+name   = _("Sogdian")
+plural = _("?plural:Sogdians")
+groups = "Ancient", "Asian"
+
+leaders = {
+ "name", "sex"
+ "Spitamenes", "Male"
+ "Oxyartes", "Male"
+ "Dewashtich", "Male"
+ "Gurak", "Male"
+ "Roxana", "Female"
+ "Tarkhun", "Male"
+}
+
+flag = "anc_sogdian"
+flag_alt = "-"
+style = "Babylonian"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Marakanda (river)",
+ "Panjikent (river)",
+ "Bukhara",
+ "Kesh",
+ "Nakhshab",
+ "Ustrushana",
+ "Kushaniya",
+ "Ishtikhan",
+ "Paykand",
+ "Varakhsha",
+ "Afrasiab",
+ "Kurkath",
+ "Mug (mountains)",
+ "Chach",
+ "Suyab (river)",
+ "Ferghana"

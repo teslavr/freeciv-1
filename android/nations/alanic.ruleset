@@ -1,0 +1,42 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_alanic]
+
+name   = _("Alanic")
+plural = _("?plural:Alans")
+groups = "Ancient", "Medieval", "European", "Asian"
+
+leaders = {
+ "name", "sex"
+ "Respendial", "Male"
+ "Goar", "Male"
+ "Sangiban", "Male"
+ "Addac", "Male"
+ "Sarosius", "Male"
+ "Satinik", "Female"
+}
+
+flag = "anc_alanic"
+flag_alt = "-"
+style = "Babylonian"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Magas",
+ "Tana (river)",
+ "Arkhyz (mountains)",
+ "Alania",
+ "Dedyakov",
+ "Humara (mountains)",
+ "Tatartup",
+ "Nizhny Dzhulat",
+ "Shoana (mountains)",
+ "Senty",
+ "Alkhan-Kala",
+ "Zayukovo",
+ "Upper Kuban (river)",
+ "Daryal (mountains)",
+ "Mozdok",
+ "Ilori"

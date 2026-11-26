@@ -1,0 +1,44 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_aestian]
+
+name   = _("Aestian")
+plural = _("?plural:Aestii")
+groups = "Ancient", "European"
+
+leaders = {
+ "name", "sex"
+ "Videvutis", "Male"
+ "Bruteni", "Male"
+ "Herkus", "Male"
+ "Milda", "Female"
+ "Glabbo", "Male"
+ "Skomantas", "Male"
+}
+
+flag = "anc_aestian"
+flag_alt = "-"
+style = "European"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Truso (ocean)",
+ "Kaup (ocean)",
+ "Romuva",
+ "Tuvangste",
+ "Wiskiauten",
+ "Sambia (ocean)",
+ "Nadruva",
+ "Skalva (river)",
+ "Galindia",
+ "Sudovia",
+ "Pagude",
+ "Apuole",
+ "Kernavė (river)",
+ "Impiltis",
+ "Jersika (river)",
+ "Tervete",
+ "Daugmale (river)",
+ "Palanga (ocean)"

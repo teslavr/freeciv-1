@@ -1,0 +1,43 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_bactrian]
+
+name   = _("Bactrian")
+plural = _("?plural:Bactrians")
+groups = "Ancient", "Asian"
+
+leaders = {
+ "name", "sex"
+ "Diodotus", "Male"
+ "Euthydemus", "Male"
+ "Demetrius", "Male"
+ "Eucratides", "Male"
+ "Menander", "Male"
+ "Agathocleia", "Female"
+ "Laodice", "Female"
+}
+
+flag = "anc_bactrian"
+flag_alt = "-"
+style = "Classical"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Bactra (river)",
+ "Ai-Khanoum (river)",
+ "Alexandria Oxiana (river)",
+ "Termez (river)",
+ "Dilbarjin",
+ "Kampyr Tepe (river)",
+ "Maracanda",
+ "Alexandria Arachosia",
+ "Taxila",
+ "Sagala",
+ "Pushkalavati (river)",
+ "Bagram",
+ "Kapisa",
+ "Drapsaka",
+ "Aornos (mountains)",
+ "Eucratidia"

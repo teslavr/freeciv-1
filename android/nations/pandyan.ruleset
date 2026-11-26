@@ -1,0 +1,42 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_pandyan]
+
+name   = _("Pandyan")
+plural = _("?plural:Pandyas")
+groups = "Ancient", "Asian"
+
+leaders = {
+ "name", "sex"
+ "Nedunjeliyan", "Male"
+ "Mudukudumi", "Male"
+ "Kadungon", "Male"
+ "Meenakshi", "Female"
+ "Maravarman", "Male"
+ "Jatavarman", "Male"
+}
+
+flag = "anc_pandyan"
+flag_alt = "-"
+style = "Tropical"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Madurai (river)",
+ "Korkai (ocean)",
+ "Kayal (ocean)",
+ "Alagankulam (ocean)",
+ "Tirunelveli (river)",
+ "Kanyakumari (ocean)",
+ "Rameswaram (ocean)",
+ "Keezhadi",
+ "Kudal",
+ "Tenkasi",
+ "Sivakasi",
+ "Virudhunagar",
+ "Thoothukudi (ocean)",
+ "Periyapattinam (ocean)",
+ "Manalur",
+ "Arikamedu (ocean)"

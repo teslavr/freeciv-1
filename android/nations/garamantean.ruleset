@@ -1,0 +1,42 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_garamantean]
+
+name   = _("Garamantean")
+plural = _("?plural:Garamantes")
+groups = "Ancient", "African"
+
+leaders = {
+ "name", "sex"
+ "Garamas", "Male"
+ "Tin Hinan", "Female"
+ "Masinissa", "Male"
+ "Tacfarinas", "Male"
+ "Iarbas", "Male"
+ "Dihya", "Female"
+}
+
+flag = "anc_garamantean"
+flag_alt = "-"
+style = "Babylonian"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Garama",
+ "Zinkekra",
+ "Cydamus",
+ "Ghat",
+ "Murzuk",
+ "Taghit",
+ "Germa",
+ "Sabha",
+ "Wadi al-Ajal",
+ "Idri",
+ "Tasawa",
+ "Ubari",
+ "Brak",
+ "Fezzan",
+ "Zuwila",
+ "Traghen"

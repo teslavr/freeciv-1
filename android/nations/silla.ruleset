@@ -1,0 +1,43 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_silla]
+
+name   = _("Silla")
+plural = _("?plural:Silla")
+groups = "Ancient", "Medieval", "Asian"
+
+leaders = {
+ "name", "sex"
+ "Hyeokgeose", "Male"
+ "Beopheung", "Male"
+ "Jinheung", "Male"
+ "Seondeok", "Female"
+ "Jindeok", "Female"
+ "Muyeol", "Male"
+ "Kim Yu-sin", "Male"
+}
+
+flag = "anc_silla"
+flag_alt = "-"
+style = "Asian"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Seorabeol (river)",
+ "Gyeongju",
+ "Ulsan (ocean)",
+ "Busan (ocean)",
+ "Sangju",
+ "Gangneung (ocean)",
+ "Andong",
+ "Jinju",
+ "Gimhae (ocean)",
+ "Daegu",
+ "Yangju",
+ "Hanju",
+ "Muju",
+ "Sakju",
+ "Myeongju (ocean)",
+ "Ganggye"

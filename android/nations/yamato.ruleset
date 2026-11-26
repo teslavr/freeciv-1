@@ -1,0 +1,43 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_yamato]
+
+name   = _("Yamato")
+plural = _("?plural:Yamato")
+groups = "Ancient", "Asian"
+
+leaders = {
+ "name", "sex"
+ "Jimmu", "Male"
+ "Himiko", "Female"
+ "Ojin", "Male"
+ "Nintoku", "Male"
+ "Yuryaku", "Male"
+ "Suiko", "Female"
+ "Shotoku", "Male"
+}
+
+flag = "anc_yamato"
+flag_alt = "-"
+style = "Asian"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Asuka",
+ "Kashihara",
+ "Makimuku",
+ "Naniwa (ocean)",
+ "Fujiwara",
+ "Iware",
+ "Ikaruga",
+ "Ise (ocean)",
+ "Izumo (ocean)",
+ "Tsukushi (ocean)",
+ "Kibi",
+ "Yoshinogari",
+ "Dazaifu",
+ "Otsu (lake)",
+ "Sakai (ocean)",
+ "Hashihaka"

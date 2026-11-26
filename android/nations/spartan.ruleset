@@ -1,0 +1,47 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_spartan]
+
+name   = _("Spartan")
+plural = _("?plural:Spartans")
+groups = "Ancient", "European"
+
+leaders = {
+ "name", "sex"
+ "Leonidas", "Male"
+ "Lycurgus", "Male"
+ "Agesilaus", "Male"
+ "Cleomenes", "Male"
+ "Gorgo", "Female"
+ "Archidamus", "Male"
+ "Lysander", "Male"
+}
+
+flag = "anc_spartan"
+flag_alt = "-"
+style = "Classical"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Sparta (river)",
+ "Amyclae",
+ "Gytheion (ocean)",
+ "Pellana",
+ "Sellasia",
+ "Messene",
+ "Pylos (ocean)",
+ "Helos (ocean)",
+ "Boiai (ocean)",
+ "Epidauros Limera (ocean)",
+ "Kythera (ocean)",
+ "Thouria",
+ "Kardamyle (ocean)",
+ "Leuktra",
+ "Geronthrai",
+ "Asine (ocean)",
+ "Methone (ocean)",
+ "Korone (ocean)",
+ "Prasiai (ocean)",
+ "Tainaron (ocean)"

@@ -1,0 +1,45 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_lydian]
+
+name   = _("Lydian")
+plural = _("?plural:Lydians")
+groups = "Ancient", "Asian"
+
+leaders = {
+ "name", "sex"
+ "Croesus", "Male"
+ "Gyges", "Male"
+ "Alyattes", "Male"
+ "Ardys", "Male"
+ "Sadyattes", "Male"
+ "Omphale", "Female"
+ "Tudo", "Female"
+}
+
+flag = "anc_lydian"
+flag_alt = "-"
+style = "Classical"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Sardis (river)",
+ "Hypaipa",
+ "Thyateira",
+ "Magnesia",
+ "Philadelphia",
+ "Tmolus (mountains)",
+ "Hierocaesarea",
+ "Mostene",
+ "Tabala",
+ "Satala",
+ "Gordos",
+ "Saittai",
+ "Maeonia",
+ "Kolophon",
+ "Smyrna (ocean)",
+ "Ephesos (ocean)",
+ "Daskyleion",
+ "Kelainai"

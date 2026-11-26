@@ -1,0 +1,43 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_goguryeo]
+
+name   = _("Goguryeo")
+plural = _("?plural:Goguryeo")
+groups = "Ancient", "Medieval", "Asian"
+
+leaders = {
+ "name", "sex"
+ "Jumong", "Male"
+ "Gwanggaeto", "Male"
+ "Jangsu", "Male"
+ "Yuri", "Male"
+ "Soseono", "Female"
+ "Yeongyang", "Male"
+ "Eulji Mundeok", "Male"
+}
+
+flag = "anc_goguryeo"
+flag_alt = "-"
+style = "Asian"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Jolbon (mountains)",
+ "Gungnae (river)",
+ "Pyongyang (river)",
+ "Hwando (mountains)",
+ "Ansi",
+ "Yodong",
+ "Sinseong",
+ "Baegam",
+ "Osan",
+ "Bukbuyeo",
+ "Chaekseong",
+ "Hanseong",
+ "Gaemo",
+ "Bisa",
+ "Ogol",
+ "Daeseong (mountains)"

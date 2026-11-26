@@ -1,0 +1,46 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_ptolemaic]
+
+name   = _("Ptolemaic")
+plural = _("?plural:Ptolemaic Egyptians")
+groups = "Ancient", "African"
+
+leaders = {
+ "name", "sex"
+ "Ptolemy", "Male"
+ "Cleopatra", "Female"
+ "Berenice", "Female"
+ "Arsinoe", "Female"
+ "Ptolemy Philadelphus", "Male"
+ "Ptolemy Euergetes", "Male"
+}
+
+flag = "anc_ptolemaic"
+flag_alt = "-"
+style = "Classical"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Alexandria (ocean)",
+ "Ptolemais Hermiou (river)",
+ "Memphis (river)",
+ "Naukratis (river)",
+ "Pelusium (ocean)",
+ "Thebes (river)",
+ "Crocodilopolis (river)",
+ "Berenice (ocean)",
+ "Myos Hormos (ocean)",
+ "Philae (river)",
+ "Kanopos (ocean)",
+ "Hermopolis (river)",
+ "Oxyrhynchus (river)",
+ "Cyrene",
+ "Paphos (ocean)",
+ "Salamis (ocean)",
+ "Gaza (ocean)",
+ "Tyre (ocean)",
+ "Philadelphia",
+ "Arsinoe"

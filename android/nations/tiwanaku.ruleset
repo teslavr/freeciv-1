@@ -1,0 +1,41 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_tiwanaku]
+
+name   = _("Tiwanaku")
+plural = _("?plural:Tiwanaku")
+groups = "Ancient", "Medieval", "American"
+
+leaders = {
+ "name", "sex"
+ "Gateway Lord", "Male"
+ "Ponce", "Male"
+ "Bennett", "Male"
+ "Mama Ocllo", "Female"
+ "Viracocha", "Male"
+}
+
+flag = "anc_tiwanaku"
+flag_alt = "-"
+style = "Tropical"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Tiwanaku (lake)",
+ "Lukurmata (lake)",
+ "Pajchiri (lake)",
+ "Khonkho Wankane",
+ "Omo",
+ "Chiripa (lake)",
+ "Pucara",
+ "Iwawi (lake)",
+ "Isla del Sol (lake)",
+ "Copacabana (lake)",
+ "San Pedro de Atacama (desert)",
+ "Cochabamba",
+ "Wari Kayan",
+ "Akapana",
+ "Pumapunku",
+ "Mollo Kontu"

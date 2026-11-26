@@ -1,0 +1,47 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_athenian]
+
+name   = _("Athenian")
+plural = _("?plural:Athenians")
+groups = "Ancient", "European"
+
+leaders = {
+ "name", "sex"
+ "Pericles", "Male"
+ "Solon", "Male"
+ "Cleisthenes", "Male"
+ "Themistocles", "Male"
+ "Aspasia", "Female"
+ "Peisistratus", "Male"
+ "Alcibiades", "Male"
+}
+
+flag = "anc_athenian"
+flag_alt = "-"
+style = "Classical"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Athens",
+ "Piraeus (ocean)",
+ "Eleusis",
+ "Marathon",
+ "Laurion (mountains)",
+ "Sounion (ocean)",
+ "Acharnai",
+ "Rhamnous (ocean)",
+ "Brauron (ocean)",
+ "Oropos (ocean)",
+ "Salamis (ocean)",
+ "Aegina (ocean)",
+ "Phaleron (ocean)",
+ "Thorikos (ocean)",
+ "Dekeleia",
+ "Phyle (mountains)",
+ "Amphipolis (river)",
+ "Chalkis (ocean)",
+ "Sigeion (ocean)",
+ "Thurii (ocean)"

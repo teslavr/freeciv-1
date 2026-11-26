@@ -1,0 +1,45 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_zhou]
+
+name   = _("Zhou")
+plural = _("?plural:Zhou")
+groups = "Ancient", "Asian"
+
+leaders = {
+ "name", "sex"
+ "Wu", "Male"
+ "Wen", "Male"
+ "Duke of Zhou", "Male"
+ "Cheng", "Male"
+ "Kang", "Male"
+ "Tai Si", "Female"
+ "Xuan", "Male"
+}
+
+flag = "anc_zhou"
+flag_alt = "-"
+style = "Asian"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Haojing (river)",
+ "Fengjing (river)",
+ "Luoyi (river)",
+ "Chengzhou",
+ "Qishan",
+ "Zongzhou",
+ "Wangcheng",
+ "Linzi",
+ "Qufu",
+ "Jin",
+ "Ying",
+ "Handan",
+ "Daliang",
+ "Xintian",
+ "Jicheng",
+ "Yongcheng",
+ "Xinzheng",
+ "Shangqiu"

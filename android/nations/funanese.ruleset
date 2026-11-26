@@ -1,0 +1,42 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_funanese]
+
+name   = _("Funanese")
+plural = _("?plural:Funanese")
+groups = "Ancient", "Asian"
+
+leaders = {
+ "name", "sex"
+ "Kaundinya", "Male"
+ "Soma", "Female"
+ "Fan Shiman", "Male"
+ "Jayavarman", "Male"
+ "Rudravarman", "Male"
+ "Fan Xun", "Male"
+}
+
+flag = "anc_funanese"
+flag_alt = "-"
+style = "Tropical"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Vyadhapura (river)",
+ "Oc Eo (ocean)",
+ "Angkor Borei (river)",
+ "Ba Phnom",
+ "Nak Ta Dambang Dek",
+ "Go Thap",
+ "Nen Chua",
+ "Tra Vinh (river)",
+ "Kampot (ocean)",
+ "Takeo",
+ "Chau Doc (river)",
+ "Prey Veng",
+ "Kampong Cham (river)",
+ "Phum Snay",
+ "Krang Kor",
+ "Ta Prohm"

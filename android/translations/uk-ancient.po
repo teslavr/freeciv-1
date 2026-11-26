@@ -1,0 +1,315 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Minoan"
+msgstr "Мінойці"
+
+msgid "?plural:Minoans"
+msgstr "Мінойці"
+
+msgid "Mycenaean"
+msgstr "Мікенці"
+
+msgid "?plural:Mycenaeans"
+msgstr "Мікенці"
+
+msgid "Spartan"
+msgstr "Спартанці"
+
+msgid "?plural:Spartans"
+msgstr "Спартанці"
+
+msgid "Athenian"
+msgstr "Афіняни"
+
+msgid "?plural:Athenians"
+msgstr "Афіняни"
+
+msgid "Nuragic"
+msgstr "Нурагічні сарди"
+
+msgid "?plural:Nuragic Sards"
+msgstr "Нурагічні сарди"
+
+msgid "Lusitanian"
+msgstr "Лузитани"
+
+msgid "?plural:Lusitanians"
+msgstr "Лузитани"
+
+msgid "Cimbrian"
+msgstr "Кімври"
+
+msgid "?plural:Cimbri"
+msgstr "Кімври"
+
+msgid "Alamannic"
+msgstr "Алемани"
+
+msgid "?plural:Alamanni"
+msgstr "Алемани"
+
+msgid "Marcomannic"
+msgstr "Маркомани"
+
+msgid "?plural:Marcomanni"
+msgstr "Маркомани"
+
+msgid "Antean"
+msgstr "Анти"
+
+msgid "?plural:Antes"
+msgstr "Анти"
+
+msgid "Aestian"
+msgstr "Естії"
+
+msgid "?plural:Aestii"
+msgstr "Естії"
+
+msgid "Cimmerian"
+msgstr "Кіммерійці"
+
+msgid "?plural:Cimmerians"
+msgstr "Кіммерійці"
+
+msgid "Alanic"
+msgstr "Алани"
+
+msgid "?plural:Alans"
+msgstr "Алани"
+
+msgid "Akkadian"
+msgstr "Аккадці"
+
+msgid "?plural:Akkadians"
+msgstr "Аккадці"
+
+msgid "Lydian"
+msgstr "Лідійці"
+
+msgid "?plural:Lydians"
+msgstr "Лідійці"
+
+msgid "Philistine"
+msgstr "Филистимляни"
+
+msgid "?plural:Philistines"
+msgstr "Филистимляни"
+
+msgid "Nabataean"
+msgstr "Набатеї"
+
+msgid "?plural:Nabataeans"
+msgstr "Набатеї"
+
+msgid "Sabaean"
+msgstr "Сабеї"
+
+msgid "?plural:Sabaeans"
+msgstr "Сабеї"
+
+msgid "Ptolemaic"
+msgstr "Птолемеї"
+
+msgid "?plural:Ptolemaic Egyptians"
+msgstr "Птолемеї"
+
+msgid "Garamantean"
+msgstr "Гараманти"
+
+msgid "?plural:Garamantes"
+msgstr "Гараманти"
+
+msgid "Nok"
+msgstr "Нок"
+
+msgid "?plural:Nok"
+msgstr "Нок"
+
+msgid "Sogdian"
+msgstr "Согдійці"
+
+msgid "?plural:Sogdians"
+msgstr "Согдійці"
+
+msgid "Bactrian"
+msgstr "Бактрійці"
+
+msgid "?plural:Bactrians"
+msgstr "Бактрійці"
+
+msgid "Massagetan"
+msgstr "Массагети"
+
+msgid "?plural:Massagetae"
+msgstr "Массагети"
+
+msgid "Shang"
+msgstr "Шан"
+
+msgid "?plural:Shang"
+msgstr "Шан"
+
+msgid "Zhou"
+msgstr "Чжоу"
+
+msgid "?plural:Zhou"
+msgstr "Чжоу"
+
+msgid "Qin"
+msgstr "Цінь"
+
+msgid "?plural:Qin"
+msgstr "Цінь"
+
+msgid "Chu"
+msgstr "Чу"
+
+msgid "?plural:Chu"
+msgstr "Чу"
+
+msgid "Nanyue"
+msgstr "Наньюе"
+
+msgid "?plural:Nanyue"
+msgstr "Наньюе"
+
+msgid "Mauryan"
+msgstr "Маур'ї"
+
+msgid "?plural:Mauryans"
+msgstr "Маур'ї"
+
+msgid "Satavahana"
+msgstr "Сатавахани"
+
+msgid "?plural:Satavahanas"
+msgstr "Сатавахани"
+
+msgid "Pandyan"
+msgstr "Пандья"
+
+msgid "?plural:Pandyas"
+msgstr "Пандья"
+
+msgid "Kalingan"
+msgstr "Калінги"
+
+msgid "?plural:Kalingas"
+msgstr "Калінги"
+
+msgid "Gojoseon"
+msgstr "Кочосон"
+
+msgid "?plural:Gojoseon"
+msgstr "Кочосон"
+
+msgid "Goguryeo"
+msgstr "Когурьо"
+
+msgid "?plural:Goguryeo"
+msgstr "Когурьо"
+
+msgid "Baekje"
+msgstr "Пекче"
+
+msgid "?plural:Baekje"
+msgstr "Пекче"
+
+msgid "Silla"
+msgstr "Сілла"
+
+msgid "?plural:Silla"
+msgstr "Сілла"
+
+msgid "Yamato"
+msgstr "Ямато"
+
+msgid "?plural:Yamato"
+msgstr "Ямато"
+
+msgid "Funanese"
+msgstr "Фунань"
+
+msgid "?plural:Funanese"
+msgstr "Фунань"
+
+msgid "Pyu"
+msgstr "П'ю"
+
+msgid "?plural:Pyu"
+msgstr "П'ю"
+
+msgid "Yuezhi"
+msgstr "Юечжі"
+
+msgid "?plural:Yuezhi"
+msgstr "Юечжі"
+
+msgid "Xianbei"
+msgstr "Сяньбі"
+
+msgid "?plural:Xianbei"
+msgstr "Сяньбі"
+
+msgid "Rouran"
+msgstr "Жужані"
+
+msgid "?plural:Rouran"
+msgstr "Жужані"
+
+msgid "Zhangzhung"
+msgstr "Шангшунг"
+
+msgid "?plural:Zhangzhung"
+msgstr "Шангшунг"
+
+msgid "Olmec"
+msgstr "Ольмеки"
+
+msgid "?plural:Olmecs"
+msgstr "Ольмеки"
+
+msgid "Teotihuacano"
+msgstr "Теотіуаканці"
+
+msgid "?plural:Teotihuacanos"
+msgstr "Теотіуаканці"
+
+msgid "Moche"
+msgstr "Моче"
+
+msgid "?plural:Moche"
+msgstr "Моче"
+
+msgid "Nazca"
+msgstr "Наска"
+
+msgid "?plural:Nazca"
+msgstr "Наска"
+
+msgid "Chavín"
+msgstr "Чавін"
+
+msgid "?plural:Chavín"
+msgstr "Чавін"
+
+msgid "Tiwanaku"
+msgstr "Тіуанако"
+
+msgid "?plural:Tiwanaku"
+msgstr "Тіуанако"
+
+msgid "Ancestral Puebloan"
+msgstr "Анасазі"
+
+msgid "?plural:Ancestral Puebloans"
+msgstr "Анасазі"
+
+msgid "Hopewell"
+msgstr "Гоупвелл"
+
+msgid "?plural:Hopewell"
+msgstr "Гоупвелл"

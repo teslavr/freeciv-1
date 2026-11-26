@@ -1,0 +1,46 @@
+; Freeciv for Android: an ancient people added to the stock nations (android/nations/nations.py)
+[nation_minoan]
+
+name   = _("Minoan")
+plural = _("?plural:Minoans")
+groups = "Ancient", "European"
+
+leaders = {
+ "name", "sex"
+ "Minos", "Male"
+ "Rhadamanthys", "Male"
+ "Idomeneus", "Male"
+ "Pasiphae", "Female"
+ "Ariadne", "Female"
+ "Sarpedon", "Male"
+}
+
+flag = "anc_minoan"
+flag_alt = "-"
+style = "Classical"
+
+init_techs = ""
+init_buildings = ""
+init_units = ""
+
+cities =
+ "Knossos",
+ "Phaistos",
+ "Malia",
+ "Zakros (ocean)",
+ "Gournia (ocean)",
+ "Kydonia (ocean)",
+ "Amnisos (ocean)",
+ "Tylissos",
+ "Archanes",
+ "Palaikastro (ocean)",
+ "Mochlos (ocean)",
+ "Hagia Triada",
+ "Kommos (ocean)",
+ "Akrotiri (ocean)",
+ "Pseira (ocean)",
+ "Lyktos",
+ "Gortyn",
+ "Itanos (ocean)",
+ "Praisos",
+ "Kato Zakros (ocean)"

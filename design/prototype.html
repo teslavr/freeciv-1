@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>:root{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}body{margin:0}[hidden]{display:none!important}</style>
+<style>:root{padding:env(safe-area-inset-top) 0 0}body{margin:0}[hidden]{display:none!important}</style>
 <title>Freeciv Prototype</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
 <style>
@@ -1873,7 +1873,10 @@ const AT = (() => {
 
   /* ----- Painting one piece ----- */
   const scratch = new Map(), tiles = new Map();
-  const tmp = (name, w, h) => { const id = `${name}|${w}|${h}`; let cv = scratch.get(id); if (!cv) scratch.set(id, cv = mk(w, h)); return cv; };
+  // WebKit (the iOS app) may draw a canvas lazily, after the next piece has already written into it again,
+  // so the in-between canvases are new for every piece there; elsewhere they are kept and reused
+  const REUSE = !/AppleWebKit/.test(navigator.userAgent) || /Chrome|Android/.test(navigator.userAgent);
+  const tmp = (name, w, h) => { if (!REUSE) return mk(w, h); const id = `${name}|${w}|${h}`; let cv = scratch.get(id); if (!cv) scratch.set(id, cv = mk(w, h)); return cv; };
   function veilOf(B) {
     let cv = tiles.get('veil' + B); if (cv) return cv;
     cv = mk(CW * B, CH * B); const x = cv.getContext('2d'); x.fillStyle = 'rgba(14,26,36,.46)'; x.fillRect(0, 0, cv.width, cv.height);
@@ -2136,7 +2139,9 @@ const AT = (() => {
   const mini = k => { const t = CLS[k] ? TINT[CLS[k]] : k === 'D' ? DEEP : isWaterKey(k) ? WATER : UNK; return `rgb(${t[0]},${t[1]},${t[2]})`; };
   return { draw, touch, reset, blit, mini, busy: () => performance.now() < fading, detail: k => { RES_K = k; reset(); }, stats: () => ({ pieces: chunks.size, waiting: queue.length, tick, ...prof }),
     // Every kept piece and its state, for finding one that stays unpainted
-    dump: () => [...chunks.values()].map(c => ({ id: c.id, done: c.done, blank: c.blank, ground: !!c.ground, fog: !!c.fog, stale: c.staleG || c.staleF, queued: c.queued, used: c.used })) };
+    dump: () => [...chunks.values()].map(c => ({ id: c.id, done: c.done, blank: c.blank, ground: !!c.ground, fog: !!c.fog, stale: c.staleG || c.staleF, queued: c.queued, used: c.used })),
+    // How much of each kept piece's ground and fog is painted (share of pixels with some opacity), for checking a browser's canvas
+    fill: () => [...chunks.values()].filter(c => c.ground).map(c => { const f = cv => { const x = cv.getContext('2d'), d = x.getImageData(0, 0, cv.width, cv.height).data; let n = 0; for (let i = 3; i < d.length; i += 16) if (d[i]) n++; return Math.round(n / (d.length / 16) * 100); }; return c.id + ' ' + c.ground.width + 'x' + c.ground.height + ' g' + f(c.ground) + ' f' + (c.fog ? f(c.fog) : '-'); }) };
 })();
 function drawTerrain(c, now) {
   AT.draw(c, now);

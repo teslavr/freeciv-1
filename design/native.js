@@ -53,7 +53,9 @@ function applyRules(m) {
 nation = () => (G && R.natById.get(S.game.nation)) || NATIONS[ui.pick] || [L('Империя'), '', '', '#888', '#ccc', '#444', []];
 // Portraits in lists have no owner: they are the player's own units
 playerColor = o => { const p = S.players.get(o === undefined ? S.game.me : o); return p && p.rgb ? '#' + p.rgb.map(v => v.toString(16).padStart(2, '0')).join('') : '#8A8F98'; };
-flag = n => `<img class="flagimg" loading="lazy" alt="" aria-hidden="true" src="file:///data/user/0/org.freeciv.android/files/fcdata/freeciv/flags/${n[8]}.png">`;
+// The game data with the flags: unpacked by the Android app, inside the iOS app's bundle beside this page
+const DATA_URL = (window.FreecivBridge.dataUrl && window.FreecivBridge.dataUrl()) || 'file:///data/user/0/org.freeciv.android/files/fcdata/freeciv';
+flag = n => `<img class="flagimg" loading="lazy" alt="" aria-hidden="true" src="${DATA_URL}/flags/${n[8]}.png">`;
 // The engine's own year text; the suffixes matched here are those of Freeciv's Russian catalog
 yearText = y => String(y).replace(/^(-?\d+)\s*днэ$/, (m, n) => L`${n} до н. э.`).replace(/^(-?\d+)\s*нэ$/, (m, n) => L`${n} н. э.`);
 artOf = rule => {

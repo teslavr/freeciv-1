@@ -12,3 +12,6 @@ freeciv-android.apk
 design/sketches/emulator/
 # Rendered from design/models.js by scripts/build-sprites.js
 /design/sprites/
+# iOS: staged page and data, Xcode build output, and the project XcodeGen makes from ios/App/project.yml
+/ios/build/
+/ios/App/FreecivApp.xcodeproj/

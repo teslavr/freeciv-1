@@ -653,7 +653,8 @@ PATCHES = [
      "#endif /* __ANDROID__ */\n"
      "#ifdef FREECIV_APPIMAGE\n"),
 
-    # Nothing is drawn with the tileset's images, so they are not shipped.
+    # Nothing is drawn with the tileset's images, so they are not shipped. These phone-interface
+    # changes hold for the iOS build too (FREECIV_INPROC_SERVER, scripts/build-apple.sh).
     ("client/tilespec.c",
      "  const char **gfx_fileexts, *gfx_fileext;\n"
      "  struct sprite *s;\n"
@@ -661,14 +662,14 @@ PATCHES = [
      "  const char **gfx_fileexts, *gfx_fileext;\n"
      "  struct sprite *s;\n"
      "\n"
-     "#ifdef __ANDROID__\n"
+     "#if defined(__ANDROID__) || defined(FREECIV_INPROC_SERVER)\n"
      "  return load_gfxfile(gfx_filename, svgflag);\n"
      "#endif\n"),
 
     ("client/tilespec.c",
      "tilespec_gfx_filename(const char *gfx_filename,\n                                   const char *tset_name)\n{\n",
      "tilespec_gfx_filename(const char *gfx_filename,\n                                   const char *tset_name)\n{\n"
-     "#ifdef __ANDROID__\n"
+     "#if defined(__ANDROID__) || defined(FREECIV_INPROC_SERVER)\n"
      "  return gfx_filename;\n"
      "#endif\n"),
 
@@ -680,7 +681,7 @@ PATCHES = [
      "  /* Get the original text. */\n"
      "  featured_text_to_plain_text(featured_text, plain_text,\n"
      "                              sizeof(plain_text), &tags, conn_id != -1);\n"
-     "#ifdef __ANDROID__\n"
+     "#if defined(__ANDROID__) || defined(FREECIV_INPROC_SERVER)\n"
      "  {\n"
      "    extern void bridge_event(const char *text, struct tile *ptile, int event, int turn, int conn_id);\n"
      "\n"
@@ -692,7 +693,7 @@ PATCHES = [
     ("client/options.c",
      "void fill_topo_ts_default(void)\n{\n",
      "void fill_topo_ts_default(void)\n{\n"
-     "#ifdef __ANDROID__\n"
+     "#if defined(__ANDROID__) || defined(FREECIV_INPROC_SERVER)\n"
      "  sz_strlcpy(gui_options.default_tileset_square_name, \"amplio2\");\n"
      "  sz_strlcpy(gui_options.default_tileset_hex_name, \"amplio2\");\n"
      "  sz_strlcpy(gui_options.default_tileset_isohex_name, \"amplio2\");\n"
@@ -704,7 +705,7 @@ PATCHES = [
     ("client/mapview_common.c",
      "void update_map_canvas(int canvas_x, int canvas_y, int width, int height)\n{\n",
      "void update_map_canvas(int canvas_x, int canvas_y, int width, int height)\n{\n"
-     "#ifdef __ANDROID__\n"
+     "#if defined(__ANDROID__) || defined(FREECIV_INPROC_SERVER)\n"
      "  return;\n"
      "#endif\n"),
 
@@ -717,7 +718,7 @@ PATCHES = [
      "  iconv_t cd = iconv_open(to, from);\n",
      "                            char *buf, size_t bufsz)\n"
      "{\n"
-     "#ifdef __ANDROID__\n"
+     "#if defined(__ANDROID__) || defined(FREECIV_INPROC_SERVER)\n"
      "  if (buf == NULL) {\n"
      "    return fc_strdup(text);\n"
      "  }\n"
@@ -840,6 +841,151 @@ PATCHES = [
     ('ai/default/daidiplomacy.c',
      '    if (aplayer == best_target && best_desire > 0) {\n      int reduction = MIN(best_desire, MAX_AI_LOVE / 20);\n\n',
      '    if (aplayer == best_target && best_desire > 0) {\n      /* A bold player turns against its chosen victim sooner */\n      int reduction = MIN(best_desire, MAX_AI_LOVE / 20)\n                      * (2 + DAI_BOLDNESS(pplayer)) / 2;\n\n'),
+
+    # iOS forbids fork(): with FREECIV_INPROC_SERVER the server runs on a thread of the app.
+    # scripts/build-apple.sh builds the server separately with -Dexit=fcsrv_exit and hides its
+    # symbols, so its copy of common/ does not meet the client's.
+    ('client/connectdlg_common.c',
+     '#define HAVE_USABLE_FORK\n#endif\n',
+     '#define HAVE_USABLE_FORK\n#endif\n\n#ifdef FREECIV_INPROC_SERVER\n/* The server is a thread of this process, see the end of server/civserver.c */\n#include <sys/wait.h>\n#define HAVE_USABLE_FORK\npid_t fcsrv_spawn(char **argv);\npid_t fcsrv_waitpid(pid_t pid, int *status, int options);\nint fcsrv_kill(pid_t pid, int sig);\n#define waitpid fcsrv_waitpid\n#define kill fcsrv_kill\n#endif /* FREECIV_INPROC_SERVER */\n'),
+    ('client/connectdlg_common.c',
+     '    server_pid = fork();\n    server_quitting = FALSE;\n',
+     '#ifdef FREECIV_INPROC_SERVER\n    server_pid = fcsrv_spawn(argv);\n#else\n    server_pid = fork();\n#endif\n    server_quitting = FALSE;\n'),
+    ('server/civserver.c',
+     '**************************************************************************/\nint main(int argc, char *argv[])\n{\n  int inx;\n',
+     '**************************************************************************/\n#ifdef FREECIV_INPROC_SERVER\n#define main fcsrv_real_main\nint fcsrv_real_main(int argc, char *argv[]);\n#endif\nint main(int argc, char *argv[])\n{\n  int inx;\n'),
+    ('server/civserver.c',
+     '#undef  HARDCODED_OPT\n}\n#endif /* GENERATING_MAC */\n',
+     r"""#undef  HARDCODED_OPT
+}
+#endif /* GENERATING_MAC */
+
+#ifdef FREECIV_INPROC_SERVER
+/* The server as a thread of the app. exit() in this build is fcsrv_exit(), which returns to
+ * the start of the thread instead of ending the process; the client starts, waits for and
+ * stops the thread with these stand-ins for fork(), waitpid() and kill(). */
+#include <pthread.h>
+#include <setjmp.h>
+#include <sys/wait.h>
+
+static jmp_buf fcsrv_jump;
+static pthread_t fcsrv_thread;
+static volatile int fcsrv_state;  /* 0 no thread, 1 running, 2 finished */
+static int fcsrv_argc;
+static char **fcsrv_argv;
+static pid_t fcsrv_id = 4000;
+volatile int fcsrv_quit_flag = 0;
+
+void fcsrv_exit(int code)
+{
+  (void) code;
+  longjmp(fcsrv_jump, 1);
+}
+
+static void *fcsrv_thread_main(void *arg)
+{
+  (void) arg;
+  if (setjmp(fcsrv_jump) == 0) {
+    fcsrv_real_main(fcsrv_argc, fcsrv_argv);
+  }
+  fcsrv_state = 2;
+  return NULL;
+}
+
+static void fcsrv_join(void)
+{
+  int i;
+
+  pthread_join(fcsrv_thread, NULL);
+  for (i = 0; i < fcsrv_argc; i++) {
+    free(fcsrv_argv[i]);
+  }
+  free(fcsrv_argv);
+  fcsrv_argv = NULL;
+  fcsrv_argc = 0;
+  fcsrv_state = 0;
+}
+
+pid_t fcsrv_spawn(char **argv)
+{
+  pthread_attr_t attr;
+  int n = 0, i;
+
+  if (fcsrv_state != 0) {
+    fcsrv_quit_flag = 1;
+    fcsrv_join();
+  }
+  while (argv[n] != NULL) {
+    n++;
+  }
+  fcsrv_argv = calloc(n + 1, sizeof(char *));
+  for (i = 0; i < n; i++) {
+    fcsrv_argv[i] = strdup(argv[i]);
+  }
+  fcsrv_argc = n;
+  fcsrv_quit_flag = 0;
+  fcsrv_state = 1;
+  pthread_attr_init(&attr);
+  /* The AI and the map generator recurse deeply; a thread's default stack is 512 KB */
+  pthread_attr_setstacksize(&attr, 32 * 1024 * 1024);
+  if (pthread_create(&fcsrv_thread, &attr, fcsrv_thread_main, NULL) != 0) {
+    pthread_attr_destroy(&attr);
+    fcsrv_state = 0;
+    return -1;
+  }
+  pthread_attr_destroy(&attr);
+  return ++fcsrv_id;
+}
+
+pid_t fcsrv_waitpid(pid_t pid, int *status, int options)
+{
+  if (status != NULL) {
+    *status = 0;
+  }
+  if (fcsrv_state == 0 || pid != fcsrv_id) {
+    return -1;
+  }
+  if ((options & WNOHANG) && fcsrv_state == 1) {
+    return 0;
+  }
+  fcsrv_join();
+  return pid;
+}
+
+int fcsrv_kill(pid_t pid, int sig)
+{
+  (void) sig;
+  if (pid == fcsrv_id && fcsrv_state == 1) {
+    fcsrv_quit_flag = 1;
+  }
+  return 0;
+}
+#endif /* FREECIV_INPROC_SERVER */
+"""),
+    ('server/srv_signal.c',
+     'void setup_interrupt_handlers(void)\n{\n',
+     'void setup_interrupt_handlers(void)\n{\n#ifdef FREECIV_INPROC_SERVER\n  /* The server is a thread of the app, the process signals belong to the app */\n  signal(SIGPIPE, SIG_IGN);\n  return;\n#endif\n'),
+    ('server/sernet.c',
+     'static bool no_input = FALSE;\n',
+     '#ifdef FREECIV_INPROC_SERVER\n/* A thread of the app has no console */\nstatic bool no_input = TRUE;\nextern volatile int fcsrv_quit_flag;\n#else\nstatic bool no_input = FALSE;\n#endif\n'),
+    ('server/sernet.c',
+     '    con_prompt_on();   /* accepting new input */\n\n    if (force_end_of_sniff) {\n',
+     '    con_prompt_on();   /* accepting new input */\n\n#ifdef FREECIV_INPROC_SERVER\n    if (fcsrv_quit_flag) {\n      /* The client asked the thread to stop, as kill() would */\n      server_quit();\n    }\n#endif\n\n    if (force_end_of_sniff) {\n'),
+    # A server thread can start again: everything server_quit() frees must be set up anew,
+    # and the next start registers the AI types again (ai_type_by_name() takes the first match)
+    ('server/srv_main.c',
+     '  CALL_FUNC_EACH_AI(module_close);\n  timing_log_free();\n',
+     '  CALL_FUNC_EACH_AI(module_close);\n#ifdef FREECIV_INPROC_SERVER\n  while (ai_type_get_count() > 0) {\n    ai_type_dealloc();\n  }\n#endif\n  timing_log_free();\n'),
+    ('server/srv_main.c',
+     '  if (eot_timer != NULL) {\n    timer_destroy(eot_timer);\n  }\n  set_server_state(S_S_OVER);\n',
+     '  if (eot_timer != NULL) {\n    timer_destroy(eot_timer);\n    eot_timer = NULL;\n  }\n  set_server_state(S_S_OVER);\n'),
+    ('utility/fc_cmdline.c',
+     '    cmdline_value_list_destroy(cmdline_values);\n  }\n',
+     '    cmdline_value_list_destroy(cmdline_values);\n    cmdline_values = NULL;\n  }\n'),
+    # The iOS SDK has getentropy() in its library but declares it nowhere; /dev/urandom serves there
+    ('utility/randseed.c',
+     'static bool generate_seed_getentropy(randseed *ret)\n{\n#if HAVE_GETENTROPY\n',
+     'static bool generate_seed_getentropy(randseed *ret)\n{\n#if HAVE_GETENTROPY && (!defined(FREECIV_INPROC_SERVER) || defined(HAVE_SYS_RANDOM_H))\n'),
 ]
 
 # The phone interface replaces the client's own graphics: the stub client, which has game

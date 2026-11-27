@@ -28,4 +28,10 @@ void bridge_treaty(struct Treaty *pt, struct player *they);
 void bridge_treaty_closed(struct player *they);
 void bridge_endgame(int player, int score, bool winner);
 
+#ifndef __ANDROID__
+/* Entry points for the app on iOS and the desktop test host (Android uses JNI) */
+void fcbridge_run(const char *logfile, void (*sink)(const char *json, size_t len));
+void fcbridge_send(const char *line, size_t len);
+#endif
+
 #endif /* FC__BRIDGE_H */

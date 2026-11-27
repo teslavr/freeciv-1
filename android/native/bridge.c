@@ -8,12 +8,15 @@
 #endif
 
 #include <dirent.h>
+#ifdef __ANDROID__
 #include <jni.h>
 #include <android/log.h>
+#endif
 #include <pthread.h>
 #include <stdarg.h>
 #include <stdint.h>
 #include <stdlib.h>
+#include <string.h>
 #include <sys/stat.h>
 #include <sys/select.h>
 #include <time.h>
@@ -76,12 +79,21 @@
 #include "bridge.h"
 
 #define TAG "FreecivBridge"
+#ifdef __ANDROID__
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, TAG, __VA_ARGS__)
+#else
+#define LOGI(...) log_verbose(__VA_ARGS__)
+#endif
 #define FLUSH_MS 120
 
+#ifdef __ANDROID__
 static JNIEnv *jenv;
 static jclass jcls;
 static jmethodID jevent;
+#else
+/* The app on other systems (iOS, the desktop test host) receives JSON lines here */
+static void (*event_sink)(const char *json, size_t len);
+#endif
 static int wake_pipe[2] = {-1, -1};
 static pthread_mutex_t cmd_lock = PTHREAD_MUTEX_INITIALIZER;
 static struct cmd { struct cmd *next; char *line; } *cmd_head, *cmd_tail;
@@ -150,12 +162,18 @@ static void sb_free(struct sb *a)
 
 static void emit(const char *json)
 {
+#ifdef __ANDROID__
   jsize len = strlen(json);
   jbyteArray arr = (*jenv)->NewByteArray(jenv, len);
 
   (*jenv)->SetByteArrayRegion(jenv, arr, 0, len, (const jbyte *) json);
   (*jenv)->CallStaticVoidMethod(jenv, jcls, jevent, arr);
   (*jenv)->DeleteLocalRef(jenv, arr);
+#else
+  if (event_sink != NULL) {
+    event_sink(json, strlen(json));
+  }
+#endif
 }
 
 static void js(struct sb *a, const char *s)
@@ -2028,35 +2046,16 @@ void bridge_main_loop(void)
   }
 }
 
-/* ---------- JNI ---------- */
+/* ---------- Entry points ---------- */
 
-JNIEXPORT void JNICALL Java_org_freeciv_android_Native_run(JNIEnv *env, jclass cls, jstring logfile)
+/* Queues one command line from the interface; any thread may call it */
+static void queue_command(const char *line, size_t len)
 {
-  char *argv[4];
-  const char *log = (*env)->GetStringUTFChars(env, logfile, NULL);
-
-  jenv = env;
-  jcls = (*env)->NewGlobalRef(env, cls);
-  jevent = (*env)->GetStaticMethodID(env, cls, "onEvent", "([B)V");
-  if (pipe(wake_pipe) != 0) {
-    return;
-  }
-  argv[0] = "freeciv";
-  argv[1] = "--log";
-  argv[2] = (char *) log;
-  argv[3] = NULL;
-  setup_gui_funcs();
-  client_main(3, argv, FALSE);
-}
-
-JNIEXPORT void JNICALL Java_org_freeciv_android_Native_send(JNIEnv *env, jclass cls, jbyteArray line)
-{
-  jsize len = (*env)->GetArrayLength(env, line);
   struct cmd *cm = fc_malloc(sizeof(*cm));
   char one = 1;
 
   cm->line = fc_malloc(len + 1);
-  (*env)->GetByteArrayRegion(env, line, 0, len, (jbyte *) cm->line);
+  memcpy(cm->line, line, len);
   cm->line[len] = '\0';
   cm->next = NULL;
   pthread_mutex_lock(&cmd_lock);
@@ -2071,3 +2070,52 @@ JNIEXPORT void JNICALL Java_org_freeciv_android_Native_send(JNIEnv *env, jclass 
     (void) !write(wake_pipe[1], &one, 1);
   }
 }
+
+/* Runs the client on the calling thread until the app ends */
+static void run_client(const char *log)
+{
+  char *argv[4];
+
+  if (pipe(wake_pipe) != 0) {
+    return;
+  }
+  argv[0] = "freeciv";
+  argv[1] = "--log";
+  argv[2] = (char *) log;
+  argv[3] = NULL;
+  setup_gui_funcs();
+  client_main(3, argv, FALSE);
+}
+
+#ifdef __ANDROID__
+JNIEXPORT void JNICALL Java_org_freeciv_android_Native_run(JNIEnv *env, jclass cls, jstring logfile)
+{
+  const char *log = (*env)->GetStringUTFChars(env, logfile, NULL);
+
+  jenv = env;
+  jcls = (*env)->NewGlobalRef(env, cls);
+  jevent = (*env)->GetStaticMethodID(env, cls, "onEvent", "([B)V");
+  run_client(log);
+}
+
+JNIEXPORT void JNICALL Java_org_freeciv_android_Native_send(JNIEnv *env, jclass cls, jbyteArray line)
+{
+  jsize len = (*env)->GetArrayLength(env, line);
+  char *buf = fc_malloc(len + 1);
+
+  (*env)->GetByteArrayRegion(env, line, 0, len, (jbyte *) buf);
+  queue_command(buf, len);
+  free(buf);
+}
+#else
+void fcbridge_run(const char *logfile, void (*sink)(const char *json, size_t len))
+{
+  event_sink = sink;
+  run_client(logfile);
+}
+
+void fcbridge_send(const char *line, size_t len)
+{
+  queue_command(line, len);
+}
+#endif

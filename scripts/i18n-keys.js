@@ -5,7 +5,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
-const FILES = ['design/prototype.html', 'design/native.js'];
+const FILES = ['design/prototype.html', 'design/native.js', 'design/store.js'];
 
 // Reads a JS string literal starting at s[i] (quote char); returns [value, endIndex] or null if it has ${} holes
 function literal(s, i) {

@@ -345,11 +345,20 @@ static void send_rules(void)
       sb_add(&a, ",");
     } nation_leader_list_iterate_end;
     close_obj(&a, "],\"groups\":[");
-    nation_group_list_iterate(pn->groups, pg) {
-      js(&a, nation_group_name_translation(pg));
-      sb_add(&a, ",");
-    } nation_group_list_iterate_end;
-    close_obj(&a, "]},");
+    {
+      bool modern = FALSE;
+
+      nation_group_list_iterate(pn->groups, pg) {
+        js(&a, nation_group_name_translation(pg));
+        sb_add(&a, ",");
+        /* Today's countries: in the iOS app they come with the full version */
+        if (fc_strcasecmp(nation_group_rule_name(pg), "Modern") == 0) {
+          modern = TRUE;
+        }
+      } nation_group_list_iterate_end;
+      close_obj(&a, "],");
+      sb_add(&a, "\"modern\":%d},", modern ? 1 : 0);
+    }
   } nations_iterate_end;
   close_obj(&a, "]}");
   emit(sb_str(&a));

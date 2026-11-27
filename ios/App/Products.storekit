@@ -1,0 +1,31 @@
+{
+  "identifier" : "6F1C2A10",
+  "nonRenewingSubscriptions" : [ ],
+  "products" : [
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "6740000001",
+      "localizations" : [
+        { "description" : "Today's countries, 7 and 8 rivals, the huge map, no ads.", "displayName" : "Full version", "locale" : "en_US" }
+      ],
+      "productID" : "app.civport.game.premium",
+      "referenceName" : "Full version",
+      "type" : "NonConsumable"
+    },
+    {
+      "displayPrice" : "2.99",
+      "familyShareable" : false,
+      "internalID" : "6740000002",
+      "localizations" : [
+        { "description" : "No ads between turns.", "displayName" : "No ads", "locale" : "en_US" }
+      ],
+      "productID" : "app.civport.game.noads",
+      "referenceName" : "No ads",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : { "_failTransactionsEnabled" : false },
+  "subscriptionGroups" : [ ],
+  "version" : { "major" : 4, "minor" : 0 }
+}

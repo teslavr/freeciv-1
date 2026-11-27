@@ -30,7 +30,8 @@ final class GameViewController: UIViewController, WKScriptMessageHandler, WKNavi
           take: () => { const s = window.__fcq.join('\\n'); window.__fcq = []; return s; },
           lang: () => '\(lang)',
           setLang: c => webkit.messageHandlers.fcLang.postMessage(String(c)),
-          dataUrl: () => 'freeciv'
+          dataUrl: () => 'freeciv',
+          store: (cmd, arg) => webkit.messageHandlers.fcStore.postMessage({ cmd: String(cmd), arg: String(arg || '') })
         };
         window.__fcIn = a => { for (const x of a) window.__fcq.push(x); if (window.FCpump) FCpump(); };
         (() => {
@@ -47,6 +48,7 @@ final class GameViewController: UIViewController, WKScriptMessageHandler, WKNavi
         content.add(WeakHandler(self), name: "fc")
         content.add(WeakHandler(self), name: "fcLang")
         content.add(WeakHandler(self), name: "fcLog")
+        content.add(WeakHandler(self), name: "fcStore")
         config.userContentController = content
         config.mediaTypesRequiringUserActionForPlayback = .all
         web = WKWebView(frame: .zero, configuration: config)
@@ -68,6 +70,9 @@ final class GameViewController: UIViewController, WKScriptMessageHandler, WKNavi
     override func viewDidLoad() {
         super.viewDidLoad()
         Engine.shared.onEvents = { [weak self] lines in self?.deliver(lines) }
+        Store.shared.send = { [weak self] m in self?.toStore(m) }
+        Ads.shared.send = { [weak self] m in self?.toStore(m) }
+        Ads.shared.host = self
         Engine.shared.start(dataDir: uiDir.appendingPathComponent("freeciv", isDirectory: true),
                             freecivLocale: Language.freecivLocale(lang))
         var page = URLComponents(url: uiDir.appendingPathComponent("index.html"), resolvingAgainstBaseURL: false)!
@@ -112,6 +117,35 @@ final class GameViewController: UIViewController, WKScriptMessageHandler, WKNavi
         let lines = held
         held.removeAll()
         if !lines.isEmpty { deliver(lines) }
+        let messages = heldStore
+        heldStore.removeAll()
+        messages.forEach(toStore)
+    }
+
+    private var heldStore: [[String: Any]] = []
+
+    /// Purchases and ads answer the page through window.__fcStore (design/store.js)
+    private func toStore(_ m: [String: Any]) {
+        guard pageReady else { heldStore.append(m); return }
+        guard let data = try? JSONSerialization.data(withJSONObject: m), let json = String(data: data, encoding: .utf8) else { return }
+        web.evaluateJavaScript("window.__fcStore && window.__fcStore(\(json))", completionHandler: nil)
+    }
+
+    private func fromStore(_ body: Any) {
+        guard let m = body as? [String: Any], let cmd = m["cmd"] as? String else { return }
+        let arg = m["arg"] as? String ?? ""
+        let scene = view.window?.windowScene
+        switch cmd {
+        case "hello": Task { await Store.shared.hello() }
+        case "buy": Task { await Store.shared.buy(arg) }
+        case "restore": Task { await Store.shared.restore() }
+        case "prepareAds": Ads.shared.prepare()
+        case "showAd": Ads.shared.show()
+        case "privacy": Ads.shared.privacyOptions()
+        case "review": Store.shared.requestReview(in: scene)
+        case "rate": Store.shared.openWriteReview(in: scene)
+        default: break
+        }
     }
 
     func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
@@ -121,6 +155,7 @@ final class GameViewController: UIViewController, WKScriptMessageHandler, WKNavi
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        if message.name == "fcStore" { fromStore(message.body); return }
         guard let text = message.body as? String else { return }
         switch message.name {
         case "fc":

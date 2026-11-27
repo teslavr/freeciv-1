@@ -45,7 +45,8 @@ function applyRules(m) {
   m.techs.forEach(t => { TECHS[t.rule] = { name: t.name, id: t.id, req: t.req.filter(i => R.techs[i]).map(i => R.techs[i].rule), gives: (gives.get(t.id) || []).slice(0, 4).join(', ') || L('Ведёт к новым открытиям') }; });
   m.govs.forEach(g => { GOVS[g.id] = { name: g.name, max: 60, id: g.id, note: '' }; });
   NATIONS.length = 0;
-  m.nations.forEach(n => { NATIONS.push([n.name, n.leaders[0] || '', n.groups[0] || '', '#888', '#ccc', '#444', [], n.id, n.flag, n.groups, n.rule]); });
+  // n[11]: one of today's countries (Freeciv's group Modern), which the iOS app offers with the full version
+  m.nations.forEach(n => { NATIONS.push([n.name, n.leaders[0] || '', n.groups[0] || '', '#888', '#ccc', '#444', [], n.id, n.flag, n.groups, n.rule, !!n.modern]); });
   NATIONS.sort((a, b) => a[0].localeCompare(b[0], LOCALE));
   R.natById = new Map(NATIONS.map((n, i) => [n[7], n]));
   render();
@@ -616,6 +617,7 @@ endTurn = () => {
   }
   ui.forceEnd = false; ui.aim = null; ui.open = false; G.waiting = true;
   send('endturn'); renderHud();
+  if (window.STORE) { STORE.onTurn(); STORE.afterEndTurn(); }
 };
 ACT.endTurn = endTurn;
 ACT.closeNext = () => { closeModal(); selectNext(); };
@@ -747,7 +749,7 @@ SCREENS.gameover = () => {
   const natName = p => { const n = p && R.natById.get(p.nation); return n ? n[0] : p ? p.name : ''; };
   const mine = S.players.get(me), won = winners.some(p => p.id === me), byShip = winners.some(p => p.ss && p.ss[0] >= SS.flying);  // the server marks the ship arrived without sending it again
   let title, text;
-  if (won) { title = L('Победа'); text = byShip ? L('Твой корабль первым долетел до Альфы Центавра.') : winners.length > 1 ? L('Все, кто остался, — твои союзники. Победа общая.') : L('Соперников не осталось. Мир твой.'); }
+  if (won) { if (window.STORE) setTimeout(STORE.won, 1500); title = L('Победа'); text = byShip ? L('Твой корабль первым долетел до Альфы Центавра.') : winners.length > 1 ? L('Все, кто остался, — твои союзники. Победа общая.') : L('Соперников не осталось. Мир твой.'); }
   else if (mine && !mine.alive) { title = L('Поражение'); text = L('Твоя цивилизация погибла.'); }
   else if (winners.length) { title = L('Поражение'); text = byShip ? L`Корабль: ${esc(winners.map(natName).join(', '))} первым долетел до Альфы Центавра.` : L`Победитель: ${esc(winners.map(natName).join(', '))}.`; }
   else { title = L('Игра окончена'); text = L('Партия завершена.'); }
@@ -766,15 +768,22 @@ SCREENS.loading = () => `<div class="box" style="margin:auto 20px;text-align:cen
 SCREENS.menu = () => {
   const live = G && S.game.state === 3, latest = S.saves[0];
   return `<div style="padding:0 20px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px">
-    <h1 style="font-size:40px;font-weight:700">Freeciv</h1><div class="sub" style="font-size:15px;margin-bottom:12px">${L('Цивилизация на Android')}</div>
+    <h1 style="font-size:40px;font-weight:700">Freeciv</h1><div class="sub" style="font-size:15px;margin-bottom:12px">${L('Пошаговая стратегия')}</div>
     ${live ? `<button class="btn main wide" style="min-height:72px;flex-direction:column;align-items:flex-start;padding:10px 16px;text-align:left" id="continue" data-act="resume"><span style="font-size:18px">${L('Продолжить')}</span><span style="font-weight:500;font-size:14px">${L`${esc(nation()[0])} · ${esc(yearText(G.year))} · ход ${G.turn}`}</span></button>`
     : latest ? `<button class="btn main wide" style="min-height:72px;flex-direction:column;align-items:flex-start;padding:10px 16px;text-align:left" data-act="loadName" data-arg="${esc(latest.name)}"><span style="font-size:18px">${L('Продолжить')}</span><span style="font-weight:500;font-size:14px">${esc(saveInfo(latest))}</span></button>` : ''}
     <button class="btn tall wide ${R.ready ? '' : 'off'}" data-act="newGameOpen">${R.ready ? L('Новая игра') : L('Запускаем сервер…')}</button>
     <button class="btn tall wide" data-act="go" data-arg="saves">${L('Сохранения')}</button>
     <button class="btn tall wide ${R.ready ? '' : 'off'}" data-act="pediaOpen" data-arg="">${L('Цивилопедия')}</button>
-    <button class="btn tall wide" data-act="go" data-arg="settings">${L('Настройки')}</button></div>`;
+    <button class="btn tall wide" data-act="go" data-arg="settings">${L('Настройки')}</button>${window.STORE ? STORE.menuButton() : ''}</div>`;
 };
-ACT.newGameOpen = () => { if (!R.ready) { toast(L('Сервер ещё запускается.')); return; } goTo('newgame'); };
+ACT.newGameOpen = () => {
+  if (!R.ready) { toast(L('Сервер ещё запускается.')); return; }
+  // Choices of the full version left from before (or from a refunded purchase) fall back to the largest free ones
+  if (window.STORE && STORE.optLocked('size', ui.setup.size)) ui.setup.size = 2;
+  if (window.STORE && STORE.optLocked('rivals', ui.setup.rivals)) ui.setup.rivals = 5;  // index 5: six rivals
+  if (window.STORE && ui.pick !== null && STORE.nationLocked(NATIONS[ui.pick])) ui.pick = null;
+  goTo('newgame');
+};
 const baseResume = ACT.resume;
 ACT.resume = () => { baseResume(); if (selected()) send('focus', selected().id); };
 // The map grows with the number of players, so that everybody has room for about as many towns: a
@@ -797,9 +806,11 @@ function startNewGame() {
 }
 ACT.startGame = () => {
   if (ui.pick === null || (S.pickable && !S.pickable.has(NATIONS[ui.pick][7]))) { ui.pick = null; toast(L('Сначала выбери страну.')); goTo('nations'); return; }
+  if (window.STORE && STORE.nationLocked(NATIONS[ui.pick])) { STORE.paywall('nation'); return; }
+  if (window.STORE && (STORE.optLocked('size', ui.setup.size) || STORE.optLocked('rivals', ui.setup.rivals))) { STORE.paywall(STORE.optLocked('size', ui.setup.size) ? 'size' : 'rivals'); return; }
   if (isLive()) confirmBox(L('Начать новую игру?'), L('Текущая партия закроется. Она сохраняется автоматически в начале каждого хода.'), L('Начать'), startNewGame); else startNewGame();
 };
-ACT.randomNation = () => { const list = NATIONS.map((n, i) => i).filter(i => !S.pickable || S.pickable.has(NATIONS[i][7])); ui.pick = list[Math.random() * list.length | 0]; render(); };
+ACT.randomNation = () => { const list = NATIONS.map((n, i) => i).filter(i => (!S.pickable || S.pickable.has(NATIONS[i][7])) && !(window.STORE && STORE.nationLocked(NATIONS[i]))); ui.pick = list[Math.random() * list.length | 0]; render(); };
 SCREENS.nations = () => {
   const counts = new Map(); NATIONS.forEach(n => n[9].forEach(g => counts.set(g, (counts.get(g) || 0) + 1)));
   const regions = [ALL_REGIONS, ...[...counts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(e => e[0])];
@@ -812,7 +823,9 @@ SCREENS.nations = () => {
 nationList = () => {
   const q = ui.nationQ.trim().toLowerCase();
   const list = NATIONS.map((n, i) => [n, i]).filter(([n]) => (!S.pickable || S.pickable.has(n[7])) && (ui.region === ALL_REGIONS || n[9].includes(ui.region)) && (!q || n[0].toLowerCase().includes(q) || n[1].toLowerCase().includes(q)));
-  return list.length ? list.map(([n, i]) => `<button class="item ${ui.pick === i ? 'on' : ''}" aria-pressed="${ui.pick === i}" data-act="pickNation" data-arg="${i}">${flag(n)}<span class="t"><b>${esc(n[0])}</b><span class="sub">${L`Лидер: ${esc(n[1])}`}</span></span></button>`).join('') : `<div class="box"><b>${L('Ничего не найдено')}</b><div class="sub">${L('Попробуй другое название или выбери «Все».')}</div></div>`;
+  // Today's countries come with the full version in the iOS app: they stay in the list with a lock
+  const locked = n => window.STORE && STORE.nationLocked(n);
+  return list.length ? list.map(([n, i]) => `<button class="item ${ui.pick === i ? 'on' : ''} ${locked(n) ? 'locked' : ''}" aria-pressed="${ui.pick === i}" data-act="pickNation" data-arg="${i}">${flag(n)}<span class="t"><b>${esc(n[0])}</b><span class="sub">${locked(n) ? L('Полная версия') : L`Лидер: ${esc(n[1])}`}</span></span>${locked(n) ? STORE.lock : ''}</button>`).join('') : `<div class="box"><b>${L('Ничего не найдено')}</b><div class="sub">${L('Попробуй другое название или выбери «Все».')}</div></div>`;
 };
 function saveInfo(r) { const m = r.name.match(/T(\d+)-Y(-?\d+)/); return m ? L`Ход ${+m[1]} · ${+m[2] < 0 ? L`${-m[2]} до н. э.` : L`${m[2]} н. э.`}` : r.name; }
 allSaves = () => S.saves.map(r => ({ name: saveInfo(r), info: /-auto/.test(r.name) ? L('Автосохранение') : L('Своё сохранение'), at: r.at * 1000, auto: /-auto/.test(r.name), file: r.name }));
@@ -825,7 +838,7 @@ ACT.delSave = a => { const r = allSaves()[+a]; confirmBox(L('Удалить со
 ACT.saveNow = () => { if (!G) { toast(L('Сейчас нечего сохранять.')); return; } send('save'); toast(L('Игра сохранена.')); setTimeout(() => send('saves'), 1500); };  // the server's own message is in the player's language, so do not wait for it
 SCREENS.settings = () => {
   const row = (key, name, note) => `<button class="item" role="switch" aria-checked="${settings[key]}" data-act="toggleSetting" data-arg="${key}"><span class="t"><b>${name}</b><span class="sub">${note}</span></span><span class="switch ${settings[key] ? 'on' : ''}"><i></i></span></button>`;
-  return `${bar(L('Настройки'))}<div class="scroll">${row('grid', L('Сетка на карте'), L('Видно границы клеток'))}${row('warn', L('Спрашивать перед концом хода'), L('Если у юнитов остались ходы'))}${row('follow', L('Камера следит за ходами'), L('Показывает, кто куда пошёл и где был бой'))}${row('askBuild', L('Спрашивать, что строить'), L('Когда город закончил стройку и очередь пуста'))}${tipsRow()}${langRow()}</div>`;
+  return `${bar(L('Настройки'))}<div class="scroll">${row('grid', L('Сетка на карте'), L('Видно границы клеток'))}${row('warn', L('Спрашивать перед концом хода'), L('Если у юнитов остались ходы'))}${row('follow', L('Камера следит за ходами'), L('Показывает, кто куда пошёл и где был бой'))}${row('askBuild', L('Спрашивать, что строить'), L('Когда город закончил стройку и очередь пуста'))}${tipsRow()}${langRow()}${window.STORE ? STORE.settingsRows() : ''}</div>`;
 };
 // The phone stores the language and starts the app again: the client and its catalog are chosen once per process.
 // The game in progress goes back to its last autosave.

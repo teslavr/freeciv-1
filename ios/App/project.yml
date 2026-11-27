@@ -5,6 +5,13 @@ options:
   deploymentTarget:
     iOS: "15.0"
   createIntermediateGroups: true
+packages:
+  GoogleMobileAds:
+    url: https://github.com/googleads/swift-package-manager-google-mobile-ads
+    from: 12.0.0
+  UserMessagingPlatform:
+    url: https://github.com/googleads/swift-package-manager-google-user-messaging-platform
+    from: 3.0.0
 settings:
   base:
     MARKETING_VERSION: "1.0"
@@ -15,8 +22,17 @@ targets:
   FreecivApp:
     type: application
     platform: iOS
+    dependencies:
+      - package: GoogleMobileAds
+      - package: UserMessagingPlatform
+        product: GoogleUserMessagingPlatform
+    # Purchases run against Products.storekit when the app is started from Xcode
+    scheme:
+      storeKitConfiguration: Products.storekit
     sources:
       - path: Sources
+      - path: Products.storekit
+        buildPhase: none
       - path: ../build/ui
         type: folder
         buildPhase: resources
@@ -30,7 +46,7 @@ targets:
         SWIFT_OBJC_BRIDGING_HEADER: Sources/Engine-Bridging-Header.h
         "LIBRARY_SEARCH_PATHS[sdk=iphonesimulator*]": $(SRCROOT)/../../deps/apple/iossim
         "LIBRARY_SEARCH_PATHS[sdk=iphoneos*]": $(SRCROOT)/../../deps/apple/ios
-        OTHER_LDFLAGS: [-lfreeciv-engine, -lz, -lsqlite3, -liconv]
+        OTHER_LDFLAGS: [-ObjC, -lfreeciv-engine, -lz, -lsqlite3, -liconv]
         ENABLE_BITCODE: NO
         # The engine is built for arm64 only (Apple silicon simulators and iPhones)
         "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64

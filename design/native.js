@@ -175,7 +175,18 @@ function applyGone(m) {
   ping();
 }
 function applyPlayers(d) {
-  d.forEach(p => { if (!S.players.has(p.id)) sprites.clear(); S.players.set(p.id, p); });
+  const wars = [];
+  d.forEach(p => {
+    const old = S.players.get(p.id);
+    // Somebody went to war with the player. Freeciv says so only in the log, and players learned of it
+    // when the attack came. Not when the player broke the treaty, and not at first contact (5),
+    // which starts at war in these rules.
+    if (G && old && p.id !== S.game.me && !p.barb && old.ds !== undefined && old.ds !== 1 && old.ds !== 5 && p.ds === 1 && !(S.iCancelled && S.iCancelled.has(p.id))) wars.push(p);
+    // The player's own break counts once: a later war with the same nation is announced again
+    if (p.ds === 1 && S.iCancelled) S.iCancelled.delete(p.id);
+    if (!S.players.has(p.id)) sprites.clear(); S.players.set(p.id, p);
+  });
+  if (wars.length) setTimeout(() => warDeclared(wars), 300);
   if (G) {
     G.rivals = [...S.players.values()].filter(p => p.id !== S.game.me && !p.barb);
     // The rivals play on after the player's people are gone; for the player the game is over
@@ -184,6 +195,15 @@ function applyPlayers(d) {
   }
   ping();
 }
+function warDeclared(list) {
+  const names = list.map(p => { const n = R.natById.get(p.nation); return n ? n[0] : p.name; }).join(', ');
+  const text = L`${names}: война с тобой! Их войска могут напасть уже на этом ходу. Проверь гарнизоны у границы.`;
+  G.journal.unshift({ kind: 'war', text, turn: G.turn, go: null });
+  if (!$('#modal').hidden) { toast(text); return; }
+  modal(`<h2 style="color:var(--red)">${L('Тебе объявили войну')}</h2><p class="sub" style="font-size:15px">${esc(text)}</p>
+    <div class="row c2"><button class="btn tall" data-act="closeModal">${L('Понятно')}</button><button class="btn tall danger" data-act="warSeeNations">${L('К странам')}</button></div>`);
+}
+ACT.warSeeNations = () => { closeModal(); goTo('diplomacy'); };
 function applyGame(m) {
   const prev = S.game; S.game = m;
   if (G) {
@@ -703,7 +723,7 @@ SCREENS.diplomacy = () => {
     </div>`;
 };
 ACT.talk = a => send('meet', a);
-ACT.warAsk = a => { const p = S.players.get(+a), n = R.natById.get(p.nation); confirmBox(L`Разорвать договор: ${n ? n[0] : p.name}?`, L('Отношения ухудшатся, может начаться война.'), L('Разорвать'), () => send('cancelpact', p.id, CLAUSE.cancel), true); };
+ACT.warAsk = a => { const p = S.players.get(+a), n = R.natById.get(p.nation); confirmBox(L`Разорвать договор: ${n ? n[0] : p.name}?`, L('Отношения ухудшатся, может начаться война.'), L('Разорвать'), () => { (S.iCancelled = S.iCancelled || new Set()).add(p.id); send('cancelpact', p.id, CLAUSE.cancel); }, true); };
 function renderTreaty() {
   const d = S.deal; if (!d) return;
   const p = S.players.get(d.pid), n = p && R.natById.get(p.nation), me = S.game.me;

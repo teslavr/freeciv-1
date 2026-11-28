@@ -637,4 +637,9 @@ Object.assign(I18N.dict, {
   "Свободная лицензия": "Wolna licencja",
   "Freeciv и эта игра распространяются по лицензии GNU General Public License версии 2 или более поздней. Исходный код игры открыт: его можно читать, менять и распространять на тех же условиях.": "Freeciv i ta gra są rozpowszechniane na licencji GNU General Public License w wersji 2 lub nowszej. Kod źródłowy gry jest otwarty: możesz go czytać, zmieniać i rozpowszechniać na tych samych warunkach.",
   "Шрифт Golos Text — SIL Open Font License 1.1.": "Czcionka Golos Text: SIL Open Font License 1.1.",
+  // Rate limit and declarations of war (tester feedback, 2026-11-28)
+  "Пока строй — {0}, налоги и наука не поднимаются выше {1}%. Это правило игры, а не ошибка: монархия, республика и демократия поднимают предел. Их открывают технологии.": "Przy ustroju {0} podatki i nauka nie przekroczą {1}%. To zasada gry, nie błąd: monarchia, republika i demokracja podnoszą limit. Odblokowują je technologie.",
+  "{0}: война с тобой! Их войска могут напасть уже на этом ходу. Проверь гарнизоны у границы.": "{0}: wojna z tobą! Ich wojska mogą zaatakować już w tej turze. Sprawdź garnizony przy granicy.",
+  "Тебе объявили войну": "Wypowiedziano ci wojnę",
+  "К странам": "Do państw",
 });

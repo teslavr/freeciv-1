@@ -289,6 +289,9 @@ let G = null;                       // the saved game
 const ui = { screen: 'menu', from: [], sel: null, aim: null, open: false, city: null, cityTab: 'main', prodTab: 'units', sort: 'size', filter: 'all', nationQ: '', region: N_('Все'), pick: null,
   setup: { hard: 1, size: 0, rivals: 4, land: 1, tips: 1 } };
 const settings = { grid: false, warn: true, autosave: true, follow: true, askBuild: true };
+// Settings are kept on the device between launches
+try { Object.assign(settings, JSON.parse(localStorage.getItem('fc-settings') || '{}')); } catch (e) {}
+const saveSettings = () => { try { localStorage.setItem('fc-settings', JSON.stringify(settings)); } catch (e) {} };
 let memorySaves = [];
 const cam = { x: 0, y: 0, z: 1 };
 const $ = (s, r = document) => r.querySelector(s);
@@ -2525,7 +2528,7 @@ function drawCityMap() {
   tiles.forEach(p => {
     const [X, Y] = spot(p), center = p[0] === c.x && p[1] === c.y, seen = G.seen[K(p[0], p[1])];
     diamond(x, X, Y, hw, hh); x.strokeStyle = 'rgba(255,255,255,.3)'; x.lineWidth = 1; x.stroke();
-    if (center) { x.save(); x.translate(X, Y + 2); x.scale(hw / 60, hw / 60); { const l = cityLook(c); paintCity(x, l.band, l.walls, l.cap, c.owner); } x.restore(); }
+    if (center) { x.save(); x.translate(X, Y + 2); x.scale(hw / 60, hw / 60); { const l = cityLook(c); paintCity(x, l.band, l.walls, l.cap, c.owner); } x.restore(); chips.push({ X, Y: Y + hh * 0.62, v: tileYield(p[0], p[1]) }); }
     else {
       const on = c.worked.includes(K(p[0], p[1]));
       if (on && seen) chips.push({ X, Y, v: tileYield(p[0], p[1]) });
@@ -2761,7 +2764,8 @@ const SCREENS = {
     const slider = (k, name) => `<div class="rate"><div><label for="rate-${k}">${name}</label><span class="num" id="lab-${k}">${r[k]}%</span></div><input id="rate-${k}" type="range" min="0" max="${gov.max}" step="10" value="${r[k]}" data-rate="${k}"></div>`;
     return `${bar(L('Казна'))}<div class="scroll">
       <div class="row c2"><div class="box"><div class="label">${L('Золото')}</div><b class="num" style="font-size:24px;color:var(--gold)">${G.gold}</b></div><div class="box"><div class="label">${L('За ход')}</div><b class="num" id="incomeVal" style="font-size:24px;color:var(--green)">+${inc}</b></div></div>
-      <div class="box"><div style="display:flex;justify-content:space-between;gap:8px;font-weight:700"><span>${L('Торговля')}</span><span class="sub">${L`${gov.name}, макс. ${gov.max}%`}</span></div><div style="margin-top:10px">${slider('tax', L('Налоги'))}${slider('lux', L('Роскошь'))}${slider('sci', L('Наука'))}</div></div>
+      <div class="box"><div style="display:flex;justify-content:space-between;gap:8px;font-weight:700"><span>${L('Торговля')}</span><span class="sub">${L`${gov.name}, макс. ${gov.max}%`}</span></div><div style="margin-top:10px">${slider('tax', L('Налоги'))}${slider('lux', L('Роскошь'))}${slider('sci', L('Наука'))}</div>
+        ${gov.max < 100 ? `<div class="sub" id="rateCap" style="margin-top:10px;font-size:14px;color:var(--gold)">${L`Пока строй — ${gov.name}, налоги и наука не поднимаются выше ${gov.max}%. Это правило игры, а не ошибка: монархия, республика и демократия поднимают предел. Их открывают технологии.`}</div>` : ''}</div>
       <button class="item" id="govBtn" data-act="govPick"><span class="t"><span class="sub">${L('Правительство')}</span><b>${gov.name}</b></span><span class="v" style="color:var(--gold)">${L('Сменить')}</span></button>
       </div>`;
   },
@@ -2827,7 +2831,7 @@ const ACT = {
   load(a) { const r = allSaves()[+a]; if (!r) return; G = JSON.parse(JSON.stringify(r.game)); ui.sel = null; ui.screen = 'game'; ui.from = []; const u = idleUnits()[0] || G.units[0]; if (u) { ui.sel = u.id; centerOn(u.x, u.y, false); } toast(L`Загружено: ${r.name}.`); render(); },
   delSave(a) { const r = allSaves()[+a]; confirmBox(L('Удалить сохранение?'), L`${esc(r.name)}. Вернуть его будет нельзя.`, L('Удалить'), () => { const s = allSaves().slice(); s.splice(+a, 1); putSaves(s); render(); }, true); },
   saveNow() { saveGame(false); toast(L('Игра сохранена.')); render(); },
-  toggleSetting(a) { settings[a] = !settings[a]; render(); },
+  toggleSetting(a) { settings[a] = !settings[a]; saveSettings(); render(); },
   zoom(a) { cam.z = clamp(cam.z * (a === '1' ? 1.2 : 1 / 1.2), 0.4, 1.9); invalidate(); },
   endTurn, endAnyway() { closeModal(); ui.forceEnd = true; endTurn(); },
   closeNext() { closeModal(); selectNext(); },

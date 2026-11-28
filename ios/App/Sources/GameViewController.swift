@@ -2,7 +2,7 @@ import OSLog
 import UIKit
 import WebKit
 
-private let pageLog = Logger(subsystem: "app.civport.game", category: "page")
+private let pageLog = Logger(subsystem: Bundle.main.bundleIdentifier ?? "app", category: "page")
 
 /// Shows the phone interface (design/prototype.html with native.js) and connects it to the engine.
 /// The page talks to window.FreecivBridge, which on Android is a Java object; here a small script

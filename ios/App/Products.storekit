@@ -9,7 +9,7 @@
       "localizations" : [
         { "description" : "Today's countries, 7 and 8 rivals, the huge map, no ads.", "displayName" : "Full version", "locale" : "en_US" }
       ],
-      "productID" : "app.civport.game.premium",
+      "productID" : "app.freeciv1.premium",
       "referenceName" : "Full version",
       "type" : "NonConsumable"
     },
@@ -20,7 +20,7 @@
       "localizations" : [
         { "description" : "No ads between turns.", "displayName" : "No ads", "locale" : "en_US" }
       ],
-      "productID" : "app.civport.game.noads",
+      "productID" : "app.freeciv1.noads",
       "referenceName" : "No ads",
       "type" : "NonConsumable"
     }

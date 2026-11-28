@@ -39,8 +39,8 @@ targets:
     settings:
       base:
         PRODUCT_NAME: FreecivApp
-        # Placeholder until the store name and bundle id are chosen
-        PRODUCT_BUNDLE_IDENTIFIER: app.civport.game
+        # The purchases are this id + .premium and .noads (Store.swift)
+        PRODUCT_BUNDLE_IDENTIFIER: app.freeciv1
         TARGETED_DEVICE_FAMILY: "1,2"
         SWIFT_VERSION: "5.0"
         SWIFT_OBJC_BRIDGING_HEADER: Sources/Engine-Bridging-Header.h

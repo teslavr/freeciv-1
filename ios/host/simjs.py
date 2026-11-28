@@ -3,7 +3,7 @@
 The code is an async function body; `return` its result. Device: $SIM or the "Freeciv iPhone" simulator."""
 import os, subprocess, sys, time
 SIM = os.environ.get('SIM', 'E32DFD38-FF5D-4647-9F2B-2D30B37DC276')
-data = subprocess.run(['xcrun', 'simctl', 'get_app_container', SIM, 'app.civport.game', 'data'], capture_output=True, text=True, timeout=60).stdout.strip()
+data = subprocess.run(['xcrun', 'simctl', 'get_app_container', SIM, 'app.freeciv1', 'data'], capture_output=True, text=True, timeout=60).stdout.strip()
 home = os.path.join(data, 'Library/Application Support/freeciv')
 out = os.path.join(home, 'eval.out')
 if os.path.exists(out): os.remove(out)

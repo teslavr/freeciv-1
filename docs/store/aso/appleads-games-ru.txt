@@ -1,0 +1,2 @@
+Apple Ads search term popularity — RU (0 rows, rate left 5)
+{"result":{"rows":[]},"pagination":{"offset":0,"pageSize":0}}

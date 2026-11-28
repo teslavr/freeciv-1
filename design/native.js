@@ -838,8 +838,23 @@ ACT.delSave = a => { const r = allSaves()[+a]; confirmBox(L('Удалить со
 ACT.saveNow = () => { if (!G) { toast(L('Сейчас нечего сохранять.')); return; } send('save'); toast(L('Игра сохранена.')); setTimeout(() => send('saves'), 1500); };  // the server's own message is in the player's language, so do not wait for it
 SCREENS.settings = () => {
   const row = (key, name, note) => `<button class="item" role="switch" aria-checked="${settings[key]}" data-act="toggleSetting" data-arg="${key}"><span class="t"><b>${name}</b><span class="sub">${note}</span></span><span class="switch ${settings[key] ? 'on' : ''}"><i></i></span></button>`;
-  return `${bar(L('Настройки'))}<div class="scroll">${row('grid', L('Сетка на карте'), L('Видно границы клеток'))}${row('warn', L('Спрашивать перед концом хода'), L('Если у юнитов остались ходы'))}${row('follow', L('Камера следит за ходами'), L('Показывает, кто куда пошёл и где был бой'))}${row('askBuild', L('Спрашивать, что строить'), L('Когда город закончил стройку и очередь пуста'))}${tipsRow()}${langRow()}${window.STORE ? STORE.settingsRows() : ''}</div>`;
+  return `${bar(L('Настройки'))}<div class="scroll">${row('grid', L('Сетка на карте'), L('Видно границы клеток'))}${row('warn', L('Спрашивать перед концом хода'), L('Если у юнитов остались ходы'))}${row('follow', L('Камера следит за ходами'), L('Показывает, кто куда пошёл и где был бой'))}${row('askBuild', L('Спрашивать, что строить'), L('Когда город закончил стройку и очередь пуста'))}${tipsRow()}${langRow()}${window.STORE ? STORE.settingsRows() : ''}
+    <div class="label" style="margin-top:8px">${L('Об игре')}</div><button class="item" data-act="go" data-arg="about"><span class="t"><b>${L('Freeciv, лицензия и исходный код')}</b><span class="sub">GNU GPL 2+</span></span></button></div>`;
 };
+// Freeciv is free software under the GPL: the app says so and where its whole source is.
+// SOURCE_URL is the public repository of this project (android, ios, design and the Freeciv patches).
+const SOURCE_URL = '';
+SCREENS.about = () => {
+  const link = SOURCE_URL ? `<button class="item" data-act="openUrl" data-arg="${esc(SOURCE_URL)}"><span class="t"><b>${L('Исходный код')}</b><span class="sub">${esc(SOURCE_URL.replace(/^https:\/\//, ''))}</span></span></button>` : '';
+  return `${bar(L('Об игре'))}<div class="scroll">
+    <div class="box"><b>${L('Построено на Freeciv')}</b><div class="sub" style="margin-top:6px">${L('Правила, искусственный интеллект, генератор карт и переводы — это Freeciv 3.2, свободная игра, которую с 1996 года делают сотни добровольцев.')}</div></div>
+    <div class="box"><b>${L('Свободная лицензия')}</b><div class="sub" style="margin-top:6px">${L('Freeciv и эта игра распространяются по лицензии GNU General Public License версии 2 или более поздней. Исходный код игры открыт: его можно читать, менять и распространять на тех же условиях.')}</div></div>
+    ${link}
+    <button class="item" data-act="openUrl" data-arg="https://www.freeciv.org"><span class="t"><b>Freeciv</b><span class="sub">www.freeciv.org</span></span></button>
+    <div class="box"><div class="sub">${L('Шрифт Golos Text — SIL Open Font License 1.1.')}</div></div></div>`;
+};
+// Links open in the system browser where the app can do that (iOS); elsewhere the address is shown
+ACT.openUrl = url => { if (window.FreecivBridge.openUrl) window.FreecivBridge.openUrl(url); else toast(url); };
 // The phone stores the language and starts the app again: the client and its catalog are chosen once per process.
 // The game in progress goes back to its last autosave.
 // The app restarts in the new language (the engine can start only once per process), so a running game is saved first

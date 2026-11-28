@@ -1,0 +1,501 @@
+Apple Ads search term popularity — US (500 rows, rate left 5)
+ 86  GAMES                  #1     roblox
+ 81  GAMES                  #3     fortnite
+ 81  GAMES                  #2     minecraft
+ 79  GAMES                  #6     among us
+ 79  GAMES                  #4     block blast
+ 79  GAMES                  #5     free fire
+ 78  GAMES                  #7     call of duty
+ 78  GAMES                  #8     games
+ 78  GAMES                  #9     pubg
+ 77  GAMES                  #10    clash royale
+ 76  GAMES                  #12    brawl stars
+ 76  GAMES                  #11    efootball
+ 76  GAMES                  #14    geometry dash
+ 76  GAMES                  #13    pokemon go
+ 75  GAMES                  #15    meowdoku
+ 75  GAMES                  #16    retro bowl
+ 74  GAMES                  #18    chess
+ 74  GAMES                  #17    mahjong
+ 74  GAMES                  #19    subway surfers
+ 73  GAMES                  #20    chess.com
+ 73  GAMES                  #21    clash of clans
+ 72  GAMES                  #23    candy crush
+ 72  GAMES                  #33    color by number
+ 72  GAMES                  #25    fc mobile
+ 72  GAMES                  #31    football
+ 72  GAMES                  #24    game
+ 72  GAMES                  #32    monopoly go!
+ 72  GAMES                  #26    offline games
+ 72  GAMES                  #30    pokemon
+ 72  GAMES                  #28    solitaire
+ 72  GAMES                  #29    sudoku
+ 72  GAMES                  #22    triumph
+ 72  GAMES                  #27    ببجي
+ 71  GAMES                  #34    angry birds
+ 71  GAMES                  #40    avatar world
+ 71  GAMES                  #39    car parking
+ 71  GAMES                  #41    game pigeon
+ 71  GAMES                  #37    gta
+ 71  GAMES                  #36    heads up
+ 71  GAMES                  #35    melon sandbox
+ 71  GAMES                  #38    mobile legends
+ 70  GAMES                  #42    8 ball pool
+ 70  GAMES                  #44    bitlife
+ 70  GAMES                  #43    clash
+ 70  GAMES                  #45    imposter game
+ 70  GAMES                  #46    بيس
+ 69  GAMES                  #59    blackjack
+ 69  GAMES                  #57    car
+ 69  GAMES                  #52    cod
+ 69  GAMES                  #48    cookie run: kingdom
+ 69  GAMES                  #61    genshin impact
+ 69  GAMES                  #51    hay day
+ 69  GAMES                  #58    pes
+ 69  GAMES                  #55    piano tiles
+ 69  GAMES                  #49    puzzle games
+ 69  GAMES                  #54    rips by triumph
+ 69  GAMES                  #60    township
+ 69  GAMES                  #47    vita mahjong
+ 69  GAMES                  #53    wordle
+ 69  GAMES                  #56    стандофф 2
+ 69  GAMES                  #50    لودو
+ 68  GAMES                  #72    2 player games
+ 68  GAMES                  #65    car games
+ 68  GAMES                  #64    casino
+ 68  GAMES                  #76    cooking games
+ 68  GAMES                  #68    crowncoins casino
+ 68  GAMES                  #62    free games
+ 68  GAMES                  #79    magic tiles 3
+ 68  GAMES                  #74    naruto
+ 68  GAMES                  #78    plants vs. zombies
+ 68  GAMES                  #66    poker
+ 68  GAMES                  #73    royal match
+ 68  GAMES                  #70    sims
+ 68  GAMES                  #69    soccer
+ 68  GAMES                  #63    solitaire games free
+ 68  GAMES                  #71    tetris
+ 68  GAMES                  #67    uno
+ 68  GAMES                  #75    word search
+ 68  GAMES                  #77    роблокс
+ 67  GAMES                  #87    basketball
+ 67  GAMES                  #99    block out
+ 67  GAMES                  #86    casino real money
+ 67  GAMES                  #97    charades
+ 67  GAMES                  #94    dls 2026
+ 67  GAMES                  #92    exposed
+ 67  GAMES                  #91    ff
+ 67  GAMES                  #90    gacha life
+ 67  GAMES                  #85    granny
+ 67  GAMES                  #88    gta 5
+ 67  GAMES                  #89    lavish luck casino
+ 67  GAMES                  #93    meta horizon
+ 67  GAMES                  #81    noomiclone
+ 67  GAMES                  #100   paper.io 2
+ 67  GAMES                  #84    rips
+ 67  GAMES                  #95    rocket league
+ 67  GAMES                  #98    standoff 2
+ 67  GAMES                  #96    stumble guys
+ 67  GAMES                  #82    words with friends
+ 67  GAMES                  #83    бравл страрс
+ 67  GAMES                  #80    пабг
+ 66  GAMES                  #105   cat games
+ 66  GAMES                  #115   courtside
+ 66  GAMES                  #116   episode
+ 66  GAMES                  #112   fifa
+ 66  GAMES                  #118   fnaf
+ 66  GAMES                  #110   fnf
+ 66  GAMES                  #109   imposter
+ 66  GAMES                  #123   juegos
+ 66  GAMES                  #111   madden 26
+ 66  GAMES                  #113   magic sort
+ 66  GAMES                  #132   manhunt
+ 66  GAMES                  #103   minion rush
+ 66  GAMES                  #119   monster hunter
+ 66  GAMES                  #127   mortal kombat
+ 66  GAMES                  #106   my singing monsters
+ 66  GAMES                  #120   netflix controller
+ 66  GAMES                  #130   nyt games
+ 66  GAMES                  #101   pokemon tcg pocket
+ 66  GAMES                  #124   rainbet
+ 66  GAMES                  #102   rebet
+ 66  GAMES                  #108   resident evil
+ 66  GAMES                  #128   royal kingdom
+ 66  GAMES                  #125   spades
+ 66  GAMES                  #129   stardew valley
+ 66  GAMES                  #121   temple run
+ 66  GAMES                  #131   wordscapes
+ 66  GAMES                  #117   игры
+ 66  GAMES                  #126   игры без интернета
+ 66  GAMES                  #114   العاب
+ 66  GAMES                  #107   بازی
+ 66  GAMES                  #122   بوبجي
+ 66  GAMES                  #104   王者荣耀
+ 65  GAMES                  #152   aniimo
+ 65  GAMES                  #159   bingo
+ 65  GAMES                  #160   bleach
+ 65  GAMES                  #158   bus
+ 65  GAMES                  #144   cider casino
+ 65  GAMES                  #147   coin master
+ 65  GAMES                  #134   college football
+ 65  GAMES                  #154   coloring games
+ 65  GAMES                  #143   crossword
+ 65  GAMES                  #161   football games
+ 65  GAMES                  #139   golf
+ 65  GAMES                  #140   happy wheels
+ 65  GAMES                  #142   jackpot go
+ 65  GAMES                  #136   juegos sin internet
+ 65  GAMES                  #151   konkan
+ 65  GAMES                  #135   krillion
+ 65  GAMES                  #155   mario kart
+ 65  GAMES                  #137   monopoly
+ 65  GAMES                  #156   multiplayer games
+ 65  GAMES                  #153   nba 2k mobile
+ 65  GAMES                  #141   no mans sky
+ 65  GAMES                  #138   no wifi games
+ 65  GAMES                  #157   parchis
+ 65  GAMES                  #145   pool
+ 65  GAMES                  #133   sandbox
+ 65  GAMES                  #148   shooting games
+ 65  GAMES                  #162   talking tom
+ 65  GAMES                  #150   tang luck
+ 65  GAMES                  #149   tcg player
+ 65  GAMES                  #146   стендофф 2
+ 64  GAMES                  #163   2k
+ 64  GAMES                  #193   animal jam
+ 64  GAMES                  #168   arrows – puzzle escape
+ 64  GAMES                  #192   balatro
+ 64  GAMES                  #167   baseball
+ 64  GAMES                  #186   baseball 9
+ 64  GAMES                  #172   blood strike
+ 64  GAMES                  #174   bloons td 6
+ 64  GAMES                  #204   bus rush fever!
+ 64  GAMES                  #197   cat
+ 64  GAMES                  #178   codm
+ 64  GAMES                  #165   color
+ 64  GAMES                  #203   delta force
+ 64  GAMES                  #183   dls
+ 64  GAMES                  #166   dragon ball
+ 64  GAMES                  #173   e football 26
+ 64  GAMES                  #185   fc
+ 64  GAMES                  #205   fliff
+ 64  GAMES                  #187   fruit ninja
+ 64  GAMES                  #176   gacha
+ 64  GAMES                  #181   hard rock casino
+ 64  GAMES                  #201   hello neighbor
+ 64  GAMES                  #170   hidden object games
+ 64  GAMES                  #191   homescapes
+ 64  GAMES                  #164   house design
+ 64  GAMES                  #198   idle
+ 64  GAMES                  #196   idle games
+ 64  GAMES                  #200   kingshot
+ 64  GAMES                  #180   liên quân mobile
+ 64  GAMES                  #189   ludo
+ 64  GAMES                  #169   ludo king
+ 64  GAMES                  #171   madden
+ 64  GAMES                  #202   majong
+ 64  GAMES                  #195   photo roulette
+ 64  GAMES                  #188   racing games
+ 64  GAMES                  #182   simulator games
+ 64  GAMES                  #194   speed stars
+ 64  GAMES                  #199   spider solitaire
+ 64  GAMES                  #190   stake
+ 64  GAMES                  #177   word games
+ 64  GAMES                  #175   дурак
+ 64  GAMES                  #184   جواكر
+ 64  GAMES                  #179   روبلوكس
+ 63  GAMES                  #235   backgammon
+ 63  GAMES                  #238   block
+ 63  GAMES                  #216   call
+ 63  GAMES                  #244   casino games
+ 63  GAMES                  #243   cooking
+ 63  GAMES                  #214   crossy road
+ 63  GAMES                  #220   crown cards
+ 63  GAMES                  #242   driving games
+ 63  GAMES                  #207   five nights at freddy's
+ 63  GAMES                  #229   free fire max
+ 63  GAMES                  #228   fun games
+ 63  GAMES                  #222   gardenscapes
+ 63  GAMES                  #226   golden nugget casino
+ 63  GAMES                  #217   gossip harbor
+ 63  GAMES                  #210   happy color
+ 63  GAMES                  #237   hill climb racing
+ 63  GAMES                  #247   hunting games
+ 63  GAMES                  #218   limbus company
+ 63  GAMES                  #240   mahjong 4 friends
+ 63  GAMES                  #239   makeup games
+ 63  GAMES                  #227   mario
+ 63  GAMES                  #211   merge games
+ 63  GAMES                  #219   mgm casino
+ 63  GAMES                  #206   one state rp
+ 63  GAMES                  #230   packdraw
+ 63  GAMES                  #212   pubg mobil
+ 63  GAMES                  #236   puzzle
+ 63  GAMES                  #233   sifu
+ 63  GAMES                  #231   slither.io
+ 63  GAMES                  #209   slots
+ 63  GAMES                  #232   slots games
+ 63  GAMES                  #234   solitaire cash
+ 63  GAMES                  #245   tang luck casino
+ 63  GAMES                  #246   tft
+ 63  GAMES                  #215   tom
+ 63  GAMES                  #241   trivia
+ 63  GAMES                  #221   truck simulator
+ 63  GAMES                  #224   wavelength
+ 63  GAMES                  #225   whiteout survival
+ 63  GAMES                  #223   who liked
+ 63  GAMES                  #208   zombie games
+ 63  GAMES                  #213   майнкрафт
+ 62  GAMES                  #276   ark
+ 62  GAMES                  #254   bally bet
+ 62  GAMES                  #271   battle cats
+ 62  GAMES                  #268   brain puzzle
+ 62  GAMES                  #263   call of duty: warzone
+ 62  GAMES                  #256   cash avalanche
+ 62  GAMES                  #291   castle busters
+ 62  GAMES                  #292   cooking fever
+ 62  GAMES                  #270   crossword puzzle free
+ 62  GAMES                  #280   draftkings casino
+ 62  GAMES                  #273   dream league
+ 62  GAMES                  #277   dress up games
+ 62  GAMES                  #290   ff max
+ 62  GAMES                  #265   free
+ 62  GAMES                  #250   free fire india
+ 62  GAMES                  #286   free games for adults
+ 62  GAMES                  #288   games for girls
+ 62  GAMES                  #251   gleaming slots
+ 62  GAMES                  #267   gta san andreas
+ 62  GAMES                  #275   lichess
+ 62  GAMES                  #279   magic the gathering
+ 62  GAMES                  #249   marvel
+ 62  GAMES                  #272   naruto blazing
+ 62  GAMES                  #287   one piece
+ 62  GAMES                  #258   overpeak
+ 62  GAMES                  #281   play together
+ 62  GAMES                  #282   poppy playtime
+ 62  GAMES                  #260   pou
+ 62  GAMES                  #261   red dead redemption
+ 62  GAMES                  #289   rpg
+ 62  GAMES                  #255   rubiks cube solver
+ 62  GAMES                  #295   runescape
+ 62  GAMES                  #284   shadow fight
+ 62  GAMES                  #248   sky
+ 62  GAMES                  #278   snake.io
+ 62  GAMES                  #264   spider man
+ 62  GAMES                  #285   survival games
+ 62  GAMES                  #257   terraria
+ 62  GAMES                  #253   tower defense
+ 62  GAMES                  #259   two player game
+ 62  GAMES                  #262   tycoon
+ 62  GAMES                  #252   tycoon games
+ 62  GAMES                  #294   war thunder mobile
+ 62  GAMES                  #274   zombie
+ 62  GAMES                  #269   клеш рояль
+ 62  GAMES                  #293   оксайд
+ 62  GAMES                  #266   турники
+ 62  GAMES                  #283   العاب بدون نت
+ 61  GAMES                  #303   2048
+ 61  GAMES                  #352   anime games
+ 61  GAMES                  #374   armor sandbox
+ 61  GAMES                  #311   arrow puzzle
+ 61  GAMES                  #330   bingo cash
+ 61  GAMES                  #346   borgata casino
+ 61  GAMES                  #349   brawlhalla
+ 61  GAMES                  #332   bus simulator
+ 61  GAMES                  #361   candy crush soda saga
+ 61  GAMES                  #345   car parking multiplayer 2
+ 61  GAMES                  #356   card games
+ 61  GAMES                  #299   checkers
+ 61  GAMES                  #366   doki doki literature club
+ 61  GAMES                  #336   dragon city
+ 61  GAMES                  #297   dumb ways to die
+ 61  GAMES                  #317   fanduel casino
+ 61  GAMES                  #364   farm
+ 61  GAMES                  #306   farming simulator
+ 61  GAMES                  #358   farmville
+ 61  GAMES                  #301   fighting games
+ 61  GAMES                  #304   fun run
+ 61  GAMES                  #373   geoguesser
+ 61  GAMES                  #313   girl games
+ 61  GAMES                  #368   gun games
+ 61  GAMES                  #365   halloween games
+ 61  GAMES                  #318   hayday
+ 61  GAMES                  #300   hearthstone
+ 61  GAMES                  #319   hollywood casino
+ 61  GAMES                  #308   honkai star rail
+ 61  GAMES                  #353   hotel
+ 61  GAMES                  #321   hungry shark
+ 61  GAMES                  #343   imessage games
+ 61  GAMES                  #369   jackpot nights
+ 61  GAMES                  #325   juegos gratis
+ 61  GAMES                  #312   kingdom rush
+ 61  GAMES                  #324   magic tiles
+ 61  GAMES                  #326   makeup mania
+ 61  GAMES                  #333   melon
+ 61  GAMES                  #362   merge
+ 61  GAMES                  #357   minesweeper
+ 61  GAMES                  #314   minimuse
+ 61  GAMES                  #363   netflix games
+ 61  GAMES                  #355   no limit drag racing 2
+ 61  GAMES                  #347   offroad outlaws
+ 61  GAMES                  #309   packs
+ 61  GAMES                  #348   pixel gun 3-d
+ 61  GAMES                  #350   ppsspp
+ 61  GAMES                  #367   project sekai
+ 61  GAMES                  #315   pvz
+ 61  GAMES                  #298   rainbow six siege
+ 61  GAMES                  #371   retro bowl college
+ 61  GAMES                  #322   rolling sky
+ 61  GAMES                  #296   scrabble
+ 61  GAMES                  #310   slay the spire
+ 61  GAMES                  #323   slots for real money
+ 61  GAMES                  #351   snake
+ 61  GAMES                  #331   sniper games
+ 61  GAMES                  #335   soduku game
+ 61  GAMES                  #370   south park
+ 61  GAMES                  #334   stake.us
+ 61  GAMES                  #344   stickman
+ 61  GAMES                  #329   tasty travels
+ 61  GAMES                  #327   the choicer voicer
+ 61  GAMES                  #341   toon blast
+ 61  GAMES                  #359   transformers
+ 61  GAMES                  #316   vita majong games free
+ 61  GAMES                  #320   vrchat
+ 61  GAMES                  #339   war
+ 61  GAMES                  #307   where winds meet
+ 61  GAMES                  #337   wild rift
+ 61  GAMES                  #342   wuthering waves
+ 61  GAMES                  #305   wwe
+ 61  GAMES                  #340   yari konkan
+ 61  GAMES                  #328   zenless zone zero
+ 61  GAMES                  #372   zzz
+ 61  GAMES                  #375   блек раша
+ 61  GAMES                  #360   геометри даш
+ 61  GAMES                  #354   шахматы
+ 61  GAMES                  #338   فري فاير
+ 61  GAMES                  #302   和平精英
+ 60  GAMES                  #416   82-0
+ 60  GAMES                  #426   acebet
+ 60  GAMES                  #385   airplane games
+ 60  GAMES                  #458   animal crossing
+ 60  GAMES                  #412   arrows
+ 60  GAMES                  #434   bet rivers casino
+ 60  GAMES                  #399   betrivers
+ 60  GAMES                  #429   block craft
+ 60  GAMES                  #407   bloons
+ 60  GAMES                  #418   boxing
+ 60  GAMES                  #403   btd 6
+ 60  GAMES                  #401   bubble pop
+ 60  GAMES                  #417   bus traffic fever
+ 60  GAMES                  #423   call of duty mobil
+ 60  GAMES                  #396   car game
+ 60  GAMES                  #409   carx street
+ 60  GAMES                  #441   ceaser casino
+ 60  GAMES                  #449   cooking mama
+ 60  GAMES                  #447   dead by daylight
+ 60  GAMES                  #413   dinosaur games
+ 60  GAMES                  #456   dragon
+ 60  GAMES                  #387   final fantasy
+ 60  GAMES                  #379   fishing games
+ 60  GAMES                  #397   flappy bird
+ 60  GAMES                  #405   friday night funkin
+ 60  GAMES                  #455   gacha club
+ 60  GAMES                  #452   gartic phone
+ 60  GAMES                  #383   golf clash
+ 60  GAMES                  #451   good pizza great pizza
+ 60  GAMES                  #420   gorebox
+ 60  GAMES                  #448   grand theft auto
+ 60  GAMES                  #425   gun
+ 60  GAMES                  #376   hole.io
+ 60  GAMES                  #382   horror games
+ 60  GAMES                  #432   i am cat
+ 60  GAMES                  #443   jewel coloring
+ 60  GAMES                  #394   jigsaw puzzle
+ 60  GAMES                  #411   jigsaw puzzles for free
+ 60  GAMES                  #457   jurassic world
+ 60  GAMES                  #422   league of legends
+ 60  GAMES                  #406   mahjong blast!
+ 60  GAMES                  #459   matching games
+ 60  GAMES                  #377   melon playground
+ 60  GAMES                  #410   mimic party
+ 60  GAMES                  #380   mlbb
+ 60  GAMES                  #419   mohegan sun casino
+ 60  GAMES                  #398   my little pony
+ 60  GAMES                  #435   netflix game controller
+ 60  GAMES                  #433   nikke
+ 60  GAMES                  #424   once human
+ 60  GAMES                  #421   onyx
+ 60  GAMES                  #428   oxide
+ 60  GAMES                  #442   packz
+ 60  GAMES                  #388   papa's games
+ 60  GAMES                  #415   pixel flow
+ 60  GAMES                  #381   pk xd
+ 60  GAMES                  #378   pkxd
+ 60  GAMES                  #436   pokemon champions
+ 60  GAMES                  #431   poly football
+ 60  GAMES                  #454   puzzles for adults
+ 60  GAMES                  #392   roblox studio
+ 60  GAMES                  #437   scary games
+ 60  GAMES                  #440   shark
+ 60  GAMES                  #404   smash fest
+ 60  GAMES                  #386   soccer superstar
+ 60  GAMES                  #446   solar smash
+ 60  GAMES                  #430   sorting games
+ 60  GAMES                  #453   spongebob
+ 60  GAMES                  #450   steam link
+ 60  GAMES                  #395   strategy games
+ 60  GAMES                  #402   street fighter
+ 60  GAMES                  #384   sudoku free no ads
+ 60  GAMES                  #445   tcg
+ 60  GAMES                  #414   top top
+ 60  GAMES                  #390   travel town
+ 60  GAMES                  #438   warframe
+ 60  GAMES                  #393   warzone
+ 60  GAMES                  #439   worldbox
+ 60  GAMES                  #400   блок бласт
+ 60  GAMES                  #391   سيارات
+ 60  GAMES                  #389   ماين كرافت
+ 60  GAMES                  #444   يلا لودو
+ 60  GAMES                  #427   星露谷物语
+ 60  GAMES                  #408   飞机大厨
+ 59  GAMES                  #494   10000 offline games
+ 59  GAMES                  #475   1234 player game
+ 59  GAMES                  #488   4 player games
+ 59  GAMES                  #492   ai dungeon
+ 59  GAMES                  #487   all dubs
+ 59  GAMES                  #498   asmr
+ 59  GAMES                  #490   betrivers casino
+ 59  GAMES                  #466   bleach mirrors high
+ 59  GAMES                  #486   block puzzle
+ 59  GAMES                  #493   brawl
+ 59  GAMES                  #467   colony flow
+ 59  GAMES                  #483   cube solver
+ 59  GAMES                  #499   disney solitaire
+ 59  GAMES                  #484   fallout shelter
+ 59  GAMES                  #495   fashion games
+ 59  GAMES                  #476   fc26
+ 59  GAMES                  #482   fifa world cup 26™
+ 59  GAMES                  #460   fruit merge
+ 59  GAMES                  #491   going balls
+ 59  GAMES                  #462   hunting
+ 59  GAMES                  #469   motorcycle games
+ 59  GAMES                  #461   onestate
+ 59  GAMES                  #496   polytopia
+ 59  GAMES                  #481   poppy playtime chapter 5
+ 59  GAMES                  #463   projeto grau
+ 59  GAMES                  #479   racing
+ 59  GAMES                  #471   rhythm hive
+ 59  GAMES                  #473   sideswipe
+ 59  GAMES                  #468   sniper
+ 59  GAMES                  #464   sodoku
+ 59  GAMES                  #465   star wars
+ 59  GAMES                  #470   super bear adventure
+ 59  GAMES                  #480   trivia crac
+ 59  GAMES                  #500   wobbly life
+ 59  GAMES                  #485   wsop
+ 59  GAMES                  #478   yalla ludo
+ 59  GAMES                  #477   чикен ган
+ 59  GAMES                  #497   بليارد
+ 59  GAMES                  #472   کالاف دیوتی
+ 59  GAMES                  #474   三角洲行动
+ 59  GAMES                  #489   我的世界

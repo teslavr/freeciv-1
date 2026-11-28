@@ -628,4 +628,13 @@ Object.assign(I18N.dict, {
   "Согласие на персональную рекламу": "Kişiselleştirilmiş reklam izni",
   "Проверяем покупки…": "Satın alımlar kontrol ediliyor…",
   "современная страна|современные страны|современных стран": {"one": "modern ülke", "other": "modern ülke"},
+  // About the game and its license
+  "Об игре": "Oyun hakkında",
+  "Freeciv, лицензия и исходный код": "Freeciv, lisans ve kaynak kodu",
+  "Исходный код": "Kaynak kodu",
+  "Построено на Freeciv": "Freeciv üzerine kurulu",
+  "Правила, искусственный интеллект, генератор карт и переводы — это Freeciv 3.2, свободная игра, которую с 1996 года делают сотни добровольцев.": "Kurallar, yapay zekâ, harita üreteci ve çeviriler, 1996'dan beri yüzlerce gönüllünün geliştirdiği özgür oyun Freeciv 3.2'den gelir.",
+  "Свободная лицензия": "Özgür lisans",
+  "Freeciv и эта игра распространяются по лицензии GNU General Public License версии 2 или более поздней. Исходный код игры открыт: его можно читать, менять и распространять на тех же условиях.": "Freeciv ve bu oyun GNU General Public License sürüm 2 veya sonrası altında dağıtılır. Oyunun kaynak kodu açıktır: aynı koşullarla okuyabilir, değiştirebilir ve paylaşabilirsin.",
+  "Шрифт Golos Text — SIL Open Font License 1.1.": "Golos Text yazı tipi: SIL Open Font License 1.1.",
 });

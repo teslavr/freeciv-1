@@ -628,4 +628,13 @@ Object.assign(I18N.dict, {
   "Согласие на персональную рекламу": "Consentimiento para anuncios personalizados",
   "Проверяем покупки…": "Comprobando compras…",
   "современная страна|современные страны|современных стран": {"one": "país moderno", "many": "países modernos", "other": "países modernos"},
+  // About the game and its license
+  "Об игре": "Acerca del juego",
+  "Freeciv, лицензия и исходный код": "Freeciv, licencia y código fuente",
+  "Исходный код": "Código fuente",
+  "Построено на Freeciv": "Basado en Freeciv",
+  "Правила, искусственный интеллект, генератор карт и переводы — это Freeciv 3.2, свободная игра, которую с 1996 года делают сотни добровольцев.": "Las reglas, la IA, el generador de mapas y las traducciones son Freeciv 3.2, un juego libre hecho por cientos de voluntarios desde 1996.",
+  "Свободная лицензия": "Licencia libre",
+  "Freeciv и эта игра распространяются по лицензии GNU General Public License версии 2 или более поздней. Исходный код игры открыт: его можно читать, менять и распространять на тех же условиях.": "Freeciv y este juego se distribuyen bajo la GNU General Public License, versión 2 o posterior. El código fuente del juego es abierto: puedes leerlo, cambiarlo y compartirlo en las mismas condiciones.",
+  "Шрифт Golos Text — SIL Open Font License 1.1.": "Fuente Golos Text: SIL Open Font License 1.1.",
 });

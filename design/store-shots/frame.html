@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- One App Store screenshot: a caption over a picture of the game, in the colours of the icon.
+     scripts/build-shots.sh opens this page with ?img=<file>&t=<caption>&w=<px>&h=<px> in headless Chrome. -->
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+html, body { margin: 0; overflow: hidden; }
+body { width: var(--w); height: var(--h); font-family: 'Golos Text', sans-serif; color: #F3F7F5;
+  background: radial-gradient(ellipse 70% 32% at 50% 15%, rgba(255, 214, 120, .38), rgba(240, 195, 86, 0) 70%), linear-gradient(#0d2a3e, #1d5f73 60%, #2f8a83); }
+h1 { margin: 0; position: absolute; left: 6%; right: 6%; top: calc(var(--h) * .045); text-align: center; font-weight: 700;
+  font-size: calc(var(--w) * .075); line-height: 1.12; letter-spacing: -.01em; text-wrap: balance; text-shadow: 0 4px 18px rgba(0, 0, 0, .35); }
+h1 b { color: #F0C356; font-weight: 700; }
+.shot { position: absolute; left: 50%; top: calc(var(--h) * .19); width: calc(var(--w) * var(--k)); transform: translateX(-50%);
+  border-radius: calc(var(--w) * .055); overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, .5), 0 0 0 calc(var(--w) * .012) #0b1c24; }
+.shot img { display: block; width: 100%; }
+</style></head><body>
+<h1 id="t"></h1><div class="shot"><img id="i"></div>
+<script>
+const q = new URLSearchParams(location.search), w = +q.get('w'), h = +q.get('h');
+document.body.style.setProperty('--w', w + 'px'); document.body.style.setProperty('--h', h + 'px');
+document.body.style.setProperty('--k', q.get('k') || '.84');
+// *word* in a caption is drawn in gold
+document.getElementById('t').innerHTML = (q.get('t') || '').replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])).replace(/\*([^*]+)\*/g, '<b>$1</b>');
+document.getElementById('i').src = q.get('img');
+</script></body></html>

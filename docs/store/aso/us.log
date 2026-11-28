@@ -1,0 +1,6 @@
+us: phase 1 — demand for 94 terms
+us: phase 2 — results for 60 terms (~4 min on a cold cache)
+  20/60
+  40/60
+  60/60
+us: 94 terms, 60 deep-checked → us.md

@@ -31,7 +31,8 @@ final class GameViewController: UIViewController, WKScriptMessageHandler, WKNavi
           lang: () => '\(lang)',
           setLang: c => webkit.messageHandlers.fcLang.postMessage(String(c)),
           dataUrl: () => 'freeciv',
-          store: (cmd, arg) => webkit.messageHandlers.fcStore.postMessage({ cmd: String(cmd), arg: String(arg || '') })
+          store: (cmd, arg) => webkit.messageHandlers.fcStore.postMessage({ cmd: String(cmd), arg: String(arg || '') }),
+          openUrl: u => webkit.messageHandlers.fcStore.postMessage({ cmd: 'open', arg: String(u) })
         };
         window.__fcIn = a => { for (const x of a) window.__fcq.push(x); if (window.FCpump) FCpump(); };
         (() => {
@@ -144,6 +145,9 @@ final class GameViewController: UIViewController, WKScriptMessageHandler, WKNavi
         case "privacy": Ads.shared.privacyOptions()
         case "review": Store.shared.requestReview(in: scene)
         case "rate": Store.shared.openWriteReview(in: scene)
+        case "open":
+            // Only web addresses, opened in the system browser
+            if let url = URL(string: arg), url.scheme == "https" { UIApplication.shared.open(url) }
         default: break
         }
     }

@@ -25,10 +25,10 @@ possible since 2022, so Russian players in Russia bring ratings, not money. The 
 serves Kazakhstan, Belarus and other Russian-speaking stores, where both work.
 
 Not used, on purpose: "civilization" / "civ" / "цивилизация" (another game's brand; App Store rule
-2.3.7), "age of empires" style names. "freeciv" is in the keywords because the game is built on it.
+2.3.7), "age of empires" style names. "freeciv" is in the name because the game is built on it.
 
 ## Name
 
-"Diorama Empires" is a placeholder proposal: free on the US first screen, matches the map style.
+"Freeciv 1" (chosen 2026-11-28): its first word is what people type ("freeciv", autocomplete 48 in the US, 38 in Russia), and the only other app with it is "Freeciv Go". In Russian the name carries the exact gap phrase "пошаговая стратегия". Before that, "Diorama Empires" was free; "Civ1.exe" was rejected as another game's brand.
 "Pocket Empires" is taken (Nov 2026), "Epochs …" is crowded with new apps.
 Keywords change only with an app update: re-run the research a month after launch.

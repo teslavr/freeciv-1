@@ -768,7 +768,7 @@ SCREENS.loading = () => `<div class="box" style="margin:auto 20px;text-align:cen
 SCREENS.menu = () => {
   const live = G && S.game.state === 3, latest = S.saves[0];
   return `<div style="padding:0 20px calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px">
-    <h1 style="font-size:40px;font-weight:700">Freeciv</h1><div class="sub" style="font-size:15px;margin-bottom:12px">${L('Пошаговая стратегия')}</div>
+    <h1 style="font-size:40px;font-weight:700">Freeciv 1</h1><div class="sub" style="font-size:15px;margin-bottom:12px">${L('Пошаговая стратегия')}</div>
     ${live ? `<button class="btn main wide" style="min-height:72px;flex-direction:column;align-items:flex-start;padding:10px 16px;text-align:left" id="continue" data-act="resume"><span style="font-size:18px">${L('Продолжить')}</span><span style="font-weight:500;font-size:14px">${L`${esc(nation()[0])} · ${esc(yearText(G.year))} · ход ${G.turn}`}</span></button>`
     : latest ? `<button class="btn main wide" style="min-height:72px;flex-direction:column;align-items:flex-start;padding:10px 16px;text-align:left" data-act="loadName" data-arg="${esc(latest.name)}"><span style="font-size:18px">${L('Продолжить')}</span><span style="font-weight:500;font-size:14px">${esc(saveInfo(latest))}</span></button>` : ''}
     <button class="btn tall wide ${R.ready ? '' : 'off'}" data-act="newGameOpen">${R.ready ? L('Новая игра') : L('Запускаем сервер…')}</button>
@@ -843,7 +843,7 @@ SCREENS.settings = () => {
 };
 // Freeciv is free software under the GPL: the app says so and where its whole source is.
 // SOURCE_URL is the public repository of this project (android, ios, design and the Freeciv patches).
-const SOURCE_URL = '';
+const SOURCE_URL = 'https://github.com/teslavr/freeciv-1';
 SCREENS.about = () => {
   const link = SOURCE_URL ? `<button class="item" data-act="openUrl" data-arg="${esc(SOURCE_URL)}"><span class="t"><b>${L('Исходный код')}</b><span class="sub">${esc(SOURCE_URL.replace(/^https:\/\//, ''))}</span></span></button>` : '';
   return `${bar(L('Об игре'))}<div class="scroll">

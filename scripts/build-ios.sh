@@ -1,5 +1,7 @@
 #!/bin/bash
-# Builds the iOS app: scripts/build-ios.sh [sim|device]
+# Builds the iOS app: scripts/build-ios.sh [sim|device|archive|upload]
+#   archive  signed App Store archive in ios/build/Freeciv1.xcarchive (Xcode signs in the cloud)
+#   upload   sends that archive to App Store Connect, where it appears in TestFlight
 # Needs the engine from scripts/build-apple.sh (iossim, ios) and the game data that
 # scripts/build-freeciv.sh stages in deps/build/data-stage.
 set -euo pipefail
@@ -20,8 +22,21 @@ if [ "$KIND" = sim ]; then
   xcodebuild -project FreecivApp.xcodeproj -scheme FreecivApp -configuration Debug -sdk iphonesimulator \
     -destination 'generic/platform=iOS Simulator' -derivedDataPath "$ROOT/ios/build/dd" build -quiet
   ls -d "$ROOT/ios/build/dd/Build/Products/Debug-iphonesimulator/FreecivApp.app"
-else
+elif [ "$KIND" = device ]; then
   xcodebuild -project FreecivApp.xcodeproj -scheme FreecivApp -configuration Release -sdk iphoneos \
     -destination 'generic/platform=iOS' -derivedDataPath "$ROOT/ios/build/dd" -allowProvisioningUpdates build -quiet
   ls -d "$ROOT/ios/build/dd/Build/Products/Release-iphoneos/FreecivApp.app"
+elif [ "$KIND" = archive ]; then
+  rm -rf "$ROOT/ios/build/Freeciv1.xcarchive"
+  xcodebuild -project FreecivApp.xcodeproj -scheme FreecivApp -configuration Release -destination 'generic/platform=iOS' \
+    -archivePath "$ROOT/ios/build/Freeciv1.xcarchive" -derivedDataPath "$ROOT/ios/build/dd-release" -allowProvisioningUpdates archive -quiet
+  APP="$ROOT/ios/build/Freeciv1.xcarchive/Products/Applications/FreecivApp.app"
+  # A release carries no debug code, no test hooks and the privacy manifest
+  ! ls "$APP"/*.debug.dylib >/dev/null 2>&1 || { echo "debug dylib in the archive" >&2; exit 1; }
+  [ -f "$APP/PrivacyInfo.xcprivacy" ] || { echo "no privacy manifest" >&2; exit 1; }
+  plutil -p "$APP/Info.plist" | grep -E "CFBundleIdentifier|CFBundleShortVersionString|CFBundleVersion|GADApplicationIdentifier"
+  du -sh "$APP"
+elif [ "$KIND" = upload ]; then
+  xcodebuild -exportArchive -archivePath "$ROOT/ios/build/Freeciv1.xcarchive" -exportOptionsPlist "$ROOT/ios/ExportOptions.plist" \
+    -exportPath "$ROOT/ios/build/export" -allowProvisioningUpdates
 fi

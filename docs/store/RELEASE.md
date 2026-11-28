@@ -1,0 +1,104 @@
+# Releasing Freeciv 1 on the App Store
+
+Who does what: steps marked **you** need the account owner (passwords, agreements, the final
+"Submit for Review"); the rest is scripted here.
+
+## 1. Once: accounts (you)
+
+1. **Xcode → Settings → Accounts**: sign in with the Apple ID of team J6M4QH9XV9. Uploading
+   needs it (`App Store Connect access for "J6M4QH9XV9" is required` means the session expired).
+2. **App Store Connect → Business**: the Paid Apps agreement, tax and banking must be active,
+   or the two purchases cannot go on sale.
+
+## 2. Register the bundle id
+
+    scripts/build-ios.sh device     # with Xcode signed in, registers app.freeciv1 in the team
+
+## 3. The app record (you)
+
+App Store Connect → Apps → **+ New App**:
+
+| Field | Value |
+|---|---|
+| Platform | iOS |
+| Name | Freeciv 1 |
+| Primary language | English (U.S.) |
+| Bundle ID | app.freeciv1 |
+| SKU | freeciv1 |
+
+Then add the **Russian** localization (App Information → Localizable information → +).
+
+## 4. Upload a build (TestFlight)
+
+    scripts/build-ios.sh archive    # bump CURRENT_PROJECT_VERSION in ios/App/project.yml first, except for build 1
+    scripts/build-ios.sh upload     # appears in TestFlight after 5–30 minutes; never submits for review
+
+Install it from TestFlight on a real iPhone before anything else: it has never run on one.
+Check heat after 20 minutes of play, the ads (Google test ads in this build), and the two
+purchases with a Sandbox account.
+
+## 5. In-app purchases (you)
+
+Monetization → In-App Purchases → **+**, type **Non-Consumable**, both with the review screenshot
+from `docs/store/review/` and family sharing off:
+
+| Reference name | Product ID | Price | Display name (en / ru) | Description (en / ru) | Screenshot |
+|---|---|---|---|---|---|
+| Full version | app.freeciv1.premium | $4.99 | Full Version / Полная версия | Modern nations, 7–8 rivals, the huge map, no ads. / Современные страны, 7–8 соперников, огромная карта, без рекламы. | iap-premium.jpg |
+| No ads | app.freeciv1.noads | $2.99 | No Ads / Без рекламы | No ads between turns. / Без рекламы между ходами. | iap-noads.jpg |
+
+Review note for both: *Unlocked on the new-game and nation screens (locked items show a padlock)
+or in Settings → Purchases; "Restore" is on the same screen.*
+
+## 6. AdMob (you, then here)
+
+1. admob.google.com → Apps → **Add app** → iOS → "No" (not on the store yet) → name Freeciv 1.
+2. Ad units → **Interstitial** → name "Between turns".
+3. Privacy & messaging → **European regulations** → create and publish a GDPR message for the app
+   (without it Google's consent form never appears in the EU and ads there stay off). Optionally an
+   **IDFA explainer** message too.
+4. Send the app id (`ca-app-pub-…~…`) and the ad unit id (`ca-app-pub-…/…`); they go into
+   `GADApplicationIdentifier` and `FCInterstitialUnit` in `ios/App/Sources/Info.plist`, and the
+   App Store build is made with them. Builds for TestFlight may keep Google's test ids.
+5. After the app is live: link it in AdMob to the store listing, and put `app-ads.txt` at the
+   root of the marketing site's domain (a `teslavr.github.io` user site).
+
+## 7. The version page (you, values from here)
+
+- Name, subtitle, promo text, description, keywords: `docs/store/metadata/<en-US|ru>/`.
+- Screenshots: `docs/store/screenshots/<en-US|ru>/` — iPhone 6.9" and iPad 13".
+- Support URL: https://github.com/teslavr/freeciv-1/issues
+- Marketing URL: https://teslavr.github.io/freeciv-1/
+- Privacy Policy URL: https://teslavr.github.io/freeciv-1/privacy.html
+- Copyright: 2026 Sergei Lavrinenko; Freeciv © the Freeciv authors
+- Category: Games → Strategy; secondary Games → Board
+- Content rights: yes, contains third-party content (Freeciv, GPL v2+), with the right to use it.
+- Encryption: none beyond Apple's (`ITSAppUsesNonExemptEncryption` is already false).
+
+**Age rating** (questionnaire): cartoon or fantasy violence — infrequent/mild; realistic violence —
+none; everything else none; in-app purchases — yes; ads — yes; no user-generated content, no web
+browsing, no gambling. Expected result: 9+.
+
+**App Privacy** ("Data used to track you" and "Data linked to you" as Google declares for AdMob):
+
+| Data type | Used for | Tracking | Linked to user |
+|---|---|---|---|
+| Identifiers → Device ID | Third-party advertising | Yes | No |
+| Location → Coarse location | Third-party advertising | Yes | No |
+| Usage data → Advertising data, Product interaction | Third-party advertising, Analytics | Yes | No |
+| Diagnostics → Crash data, Performance data | Third-party advertising | No | No |
+
+The game itself collects nothing (saves stay on the device).
+
+**Review notes**: *Fully offline turn-based strategy built on Freeciv (GPL v2+, source at
+github.com/teslavr/freeciv-1). Free with an interstitial ad at most every 8 turns from turn 10.
+In-app purchases: Full Version unlocks the modern nations (padlocked in the nation list), 7 and 8
+rivals and the huge map, and removes ads; No Ads removes ads. Both: Settings → Purchases, with
+Restore.*
+
+**Availability**: Google shows no ads in Russia and App Store purchases there hardly work since
+2022; the Russian listing still matters for Kazakhstan, Belarus and other Russian-speaking stores.
+
+## 8. Submit (you)
+
+Pick the TestFlight build on the version page → Add for Review → Submit. Only the account owner does this.

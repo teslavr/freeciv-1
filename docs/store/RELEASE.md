@@ -44,7 +44,7 @@ from `docs/store/review/` and family sharing off:
 
 | Reference name | Product ID | Price | Display name (en / ru) | Description (en / ru) | Screenshot |
 |---|---|---|---|---|---|
-| Full version | app.freeciv1.premium | $4.99 | Full Version / Полная версия | Modern nations, 7–8 rivals, the huge map, no ads. / Современные страны, 7–8 соперников, огромная карта, без рекламы. | iap-premium.jpg |
+| Full version | app.freeciv1.premium | $4.99 | Full Version / Полная версия | All nations, 8 rivals, the huge map, no ads. / Все страны, 8 соперников, огромная карта, без рекламы (55 characters at most) | iap-premium.jpg |
 | No ads | app.freeciv1.noads | $2.99 | No Ads / Без рекламы | No ads between turns. / Без рекламы между ходами. | iap-noads.jpg |
 
 Review note for both: *Unlocked on the new-game and nation screens (locked items show a padlock)

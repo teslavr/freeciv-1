@@ -1,5 +1,20 @@
 # Releasing Freeciv 1 on the App Store
 
+## Where it stands (2026-11-30)
+
+Done: App ID `app.freeciv1`; App Store Connect record (Apple id 6840964162, SKU freeciv1);
+API key "Freeciv 1 uploads admin" (Admin, cloud signing) kept in `~/.appstoreconnect/`;
+build 1.0 (1) uploaded and attached to version 1.0; listing en-US and ru, 18 screenshots,
+category Games → Strategy / Board, age rating 9+, copyright, review notes
+(`scripts/asc-listing.mjs`, `asc-shots.mjs`); both purchases ready to submit
+(`scripts/asc-iap.mjs`); free, in 173 countries — not mainland China (needs a government
+game license and the AIGC/security filings) and not Vietnam (needs a game license);
+App Privacy published. Paid Apps agreement active.
+
+Left: the review contact (name, phone, email); real AdMob ids and a build 2 with them
+(build 1 shows Google's test ads); a TestFlight check on a real iPhone; the banking
+warning in Business (sanctions-list match, affects payouts); Submit for Review.
+
 Who does what: steps marked **you** need the account owner (passwords, agreements, the final
 "Submit for Review"); the rest is scripted here.
 

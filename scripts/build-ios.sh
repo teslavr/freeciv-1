@@ -18,6 +18,13 @@ cp -R "$DATA" "$UI/freeciv"
 
 cd "$ROOT/ios/App"
 xcodegen generate --quiet
+# With an App Store Connect API key (~/.appstoreconnect/freeciv1.json, outside git) no Xcode sign-in is needed
+AUTH=()
+CONF="$HOME/.appstoreconnect/freeciv1.json"
+if [ -f "$CONF" ]; then
+  AUTH=(-authenticationKeyPath "$(plutil -extract keyPath raw "$CONF")" -authenticationKeyID "$(plutil -extract keyId raw "$CONF")"
+        -authenticationKeyIssuerID "$(plutil -extract issuerId raw "$CONF")")
+fi
 if [ "$KIND" = sim ]; then
   xcodebuild -project FreecivApp.xcodeproj -scheme FreecivApp -configuration Debug -sdk iphonesimulator \
     -destination 'generic/platform=iOS Simulator' -derivedDataPath "$ROOT/ios/build/dd" build -quiet
@@ -29,7 +36,7 @@ elif [ "$KIND" = device ]; then
 elif [ "$KIND" = archive ]; then
   rm -rf "$ROOT/ios/build/Freeciv1.xcarchive"
   xcodebuild -project FreecivApp.xcodeproj -scheme FreecivApp -configuration Release -destination 'generic/platform=iOS' \
-    -archivePath "$ROOT/ios/build/Freeciv1.xcarchive" -derivedDataPath "$ROOT/ios/build/dd-release" -allowProvisioningUpdates archive -quiet
+    -archivePath "$ROOT/ios/build/Freeciv1.xcarchive" -derivedDataPath "$ROOT/ios/build/dd-release" -allowProvisioningUpdates "${AUTH[@]}" archive -quiet
   APP="$ROOT/ios/build/Freeciv1.xcarchive/Products/Applications/FreecivApp.app"
   # A release carries no debug code, no test hooks and the privacy manifest
   ! ls "$APP"/*.debug.dylib >/dev/null 2>&1 || { echo "debug dylib in the archive" >&2; exit 1; }
@@ -38,5 +45,5 @@ elif [ "$KIND" = archive ]; then
   du -sh "$APP"
 elif [ "$KIND" = upload ]; then
   xcodebuild -exportArchive -archivePath "$ROOT/ios/build/Freeciv1.xcarchive" -exportOptionsPlist "$ROOT/ios/ExportOptions.plist" \
-    -exportPath "$ROOT/ios/build/export" -allowProvisioningUpdates
+    -exportPath "$ROOT/ios/build/export" -allowProvisioningUpdates "${AUTH[@]}"
 fi

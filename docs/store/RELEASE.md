@@ -9,10 +9,12 @@ category Games → Strategy / Board, age rating 9+, copyright, review notes
 (`scripts/asc-listing.mjs`, `asc-shots.mjs`); both purchases ready to submit
 (`scripts/asc-iap.mjs`); free, in 173 countries — not mainland China (needs a government
 game license and the AIGC/security filings) and not Vietnam (needs a game license);
-App Privacy published. Paid Apps agreement active.
+App Privacy published. Paid Apps agreement active. AdMob: app Freeciv 1
+(`ca-app-pub-1231447427682262~3683064759`), interstitial "Between turns"
+(`ca-app-pub-1231447427682262/5656949415`), GDPR message "Freeciv 1 — GDPR" published
+(Consent, Manage options, Do not consent; 32 languages). Build 1.0 (2) carries the real ids.
 
-Left: the review contact (name, phone, email); real AdMob ids and a build 2 with them
-(build 1 shows Google's test ads); a TestFlight check on a real iPhone; the banking
+Left: the review contact (name, phone, email); a TestFlight check on a real iPhone; the banking
 warning in Business (sanctions-list match, affects payouts); Submit for Review.
 
 Who does what: steps marked **you** need the account owner (passwords, agreements, the final

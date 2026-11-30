@@ -2,6 +2,10 @@
 
 ## Where it stands (2026-11-30)
 
+**Submitted for review on 2026-11-30**: version 1.0 (build 2) with both purchases, released
+automatically once approved. Build 2 is also in TestFlight (internal group "Team").
+
+
 Done: App ID `app.freeciv1`; App Store Connect record (Apple id 6840964162, SKU freeciv1);
 API key "Freeciv 1 uploads admin" (Admin, cloud signing) kept in `~/.appstoreconnect/`;
 build 1.0 (1) uploaded and attached to version 1.0; listing en-US and ru, 18 screenshots,
@@ -14,8 +18,11 @@ App Privacy published. Paid Apps agreement active. AdMob: app Freeciv 1
 (`ca-app-pub-1231447427682262/5656949415`), GDPR message "Freeciv 1 — GDPR" published
 (Consent, Manage options, Do not consent; 32 languages). Build 1.0 (2) carries the real ids.
 
-Left: the review contact (name, phone, email); a TestFlight check on a real iPhone; the banking
-warning in Business (sanctions-list match, affects payouts); Submit for Review.
+Left: a TestFlight check on a real iPhone (while in review); the banking warning in Business
+(sanctions-list match, affects payouts); after release, link the app in AdMob and add `app-ads.txt`.
+
+Next versions: `scripts/asc-submit.mjs` sends the prepared version to review. The very first
+purchases cannot go through the API; they were added to the draft from each purchase's page.
 
 Who does what: steps marked **you** need the account owner (passwords, agreements, the final
 "Submit for Review"); the rest is scripted here.

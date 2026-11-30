@@ -21,6 +21,15 @@ App Privacy published. Paid Apps agreement active. AdMob: app Freeciv 1
 Left: a TestFlight check on a real iPhone (while in review); the banking warning in Business
 (sanctions-list match, affects payouts); after release, link the app in AdMob and add `app-ads.txt`.
 
+**1.0.1** (after 1.0 is out): `docs/store/metadata` already holds its subtitles with
+"civilization" as a plain word (en "Build a Civilization, Offline", ru "Цивилизация без
+интернета"; not in the name: Civilization is Take-Two's trademark, a name with it reads as a
+knockoff) and keywords repacked around them (en +turn,based,strategy −tech,tree,world;
+ru +игры −мир). 1.0 went out with the old ones ("Turn-Based Strategy Offline", "Пошаговые
+игры без интернета"). Steps: MARKETING_VERSION 1.0.1 and CURRENT_PROJECT_VERSION 3 in
+`ios/App/project.yml`, archive, upload, create version 1.0.1 in App Store Connect, then
+`node scripts/asc-listing.mjs`, attach the build, `node scripts/asc-submit.mjs`.
+
 Next versions: `scripts/asc-submit.mjs` sends the prepared version to review. The very first
 purchases cannot go through the API; they were added to the draft from each purchase's page.
 

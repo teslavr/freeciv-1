@@ -1,1 +1,1 @@
-Turn-Based Strategy Offline
+Build a Civilization, Offline

@@ -1,1 +1,1 @@
-4x,games,empire,building,history,conquer,world,nations,wonders,tech,tree,ancient,kingdom,war
+4x,turn,based,strategy,games,empire,building,history,conquer,nations,wonders,ancient,kingdom,war

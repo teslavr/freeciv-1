@@ -15,7 +15,7 @@ packages:
 settings:
   base:
     MARKETING_VERSION: "1.0"
-    CURRENT_PROJECT_VERSION: "2"
+    CURRENT_PROJECT_VERSION: "3"
     DEVELOPMENT_TEAM: J6M4QH9XV9
     CODE_SIGN_STYLE: Automatic
 targets:

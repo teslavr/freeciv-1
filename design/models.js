@@ -816,5 +816,46 @@
   // Things on wheels, keels and wings change little from one moment to the next: four pictures of the stride are enough for them
   const STRIDE = {};
   Object.keys(UNITS).forEach(k => { STRIDE[k] = KIT[k] || RIDERS[k] || ['Settlers', 'Caravan', 'Chariot', 'Elephants'].includes(k) ? 8 : 4; });
-  root.Models = { render, tone, UNITS, STRIDE, townModel };
+  // The app icon's covered wagon: the settlers' wagon drawn large and with more care than a map figure
+  // needs. A boat-shaped blue bed on red wheels, big ones behind, under a canvas bonnet on hoops whose
+  // ends lean out. Front is +z. Only design/icon/icon.html uses it.
+  function iconWagonModel() {
+    const P = [], add = (f, col, o) => P.push(Object.assign({ f, col }, o));
+    const BLUE = hexc('#2f5f8f'), DBLUE = hexc('#24486c'), RED = hexc('#b4412e'), DRED = hexc('#7e2c20'), TYRE = hexc('#3b3633'), CANVAS = hexc('#f1ead8'), INSIDE = hexc('#3a2c20');
+    const spoked = (x, z, r, n, side) => {
+      const y = r, w = 0.55;
+      add(sub(cyl(x - w, y, z, x + w, y, z, r), cyl(x - 1.2, y, z, x + 1.2, y, z, r - 0.55)), TYRE, { spec: 0.25 });
+      add(sub(cyl(x - w * 0.9, y, z, x + w * 0.9, y, z, r - 0.5), cyl(x - 1.2, y, z, x + 1.2, y, z, r - 1.35)), RED, { mat: (px, py, pz) => frac(Math.atan2(py - y, pz - z) * n / (2 * Math.PI)) < 0.05 ? DRED : null });
+      for (let i = 0; i < n; i++) { const a = i * 2 * Math.PI / n + 0.15; add(cone(x + side * 0.35, y, z, x, y + Math.sin(a) * (r - 1), z + Math.cos(a) * (r - 1), r * 0.06, r * 0.04), RED); }
+      add(blend(0.4, cyl(x - 1.3 * side, y, z, x + 0.9 * side, y, z, r * 0.17), cyl(x + 0.9 * side, y, z, x + 1.5 * side, y, z, r * 0.11)), DRED, { mat: (px) => abs(px - x - 0.9 * side) < 0.18 ? TYRE : null });
+    };
+    // Wheels: big ones under the back, small ones in front; axles and the reach pole between them
+    [-1, 1].forEach(s => { spoked(s * 7.4, -9.6, 7.2, 14, s); spoked(s * 7.4, 9.2, 5.6, 12, s); });
+    add(box(0, 7.2, -9.6, 7, 0.7, 0.8, 0.3), DRED); add(box(0, 5.6, 9.2, 7, 0.6, 0.7, 0.3), DRED);
+    add(box(0, 8.4, 0, 0.6, 0.45, 12, 0.2), DRED);
+    // The bed: higher at both ends, as a boat is, with plank lines and a darker rail along the top
+    const top = z => 13.6 + 0.011 * z * z, bed = Object.assign((x, y, z) => max(abs(x) - 5.6, abs(z) - 13.2 - 0.12 * (y - 8.5), 8.5 - y, y - top(z)), { b: [0, 12, 0, 16] });
+    add(bed, BLUE, { mat: (x, y, z) => y > top(z) - 0.6 ? DBLUE : frac((y - 8.5) / 1.3) < 0.09 ? DBLUE : abs(frac(z / 4.4) - 0.5) < 0.04 && abs(x) > 5.4 ? DBLUE : dim(BLUE, 0.95 + noise(x * 2, y * 3, z * 0.4) * 0.1) });
+    // A toolbox on the side and the driver's lazy board
+    add(box(5.9, 10.4, 2.2, 0.7, 1.1, 2.4, 0.2), WOOD, { mat: (x, y) => abs(y - 11.3) < 0.15 ? DWOOD : null });
+    add(box(6.6, 8.9, -2.4, 1.1, 0.22, 2.4, 0.1), WOOD);
+    // The bonnet: canvas over hoops, its ends rising and leaning out; dark inside where it opens
+    const yc = z => 14 + 0.016 * z * z, rr = z => 6.4 + 0.004 * z * z, L = 13.8;
+    const bonnet = Object.assign((x, y, z) => {
+      const dy = y - yc(z), q = Math.hypot(x, max(dy, 0) * 0.92) , shell = abs(q - rr(z)) - 0.32;
+      return max(shell, top(z) - 0.2 - y, abs(z) - L - 0.32 * (y - 13));
+    }, { b: [0, 18, 0, 20] });
+    add(bump(bonnet, (x, y, z) => -0.16 * Math.pow(max(0, Math.cos(z * Math.PI / 3.1)), 10)), CANVAS, { mat: (x, y, z) => {
+      const dy = y - yc(z), q = Math.hypot(x, max(dy, 0) * 0.92);
+      if (q < rr(z) - 0.12) return dim(INSIDE, 0.8 + 0.2 * (y - 13) / 8);
+      return dim(CANVAS, 0.9 + noise(x * 0.6, y * 1.2, z * 0.35) * 0.12 - (abs(frac(z / 3.1) - 0.5) > 0.44 ? 0.06 : 0));
+    } });
+    // The tongue with its crossbar, resting forward on the ground
+    add(cap(0, 6, 10, 0, 2.2, 25, 0.5), DRED); add(cap(-3.4, 2.6, 23.6, 3.4, 2.6, 23.6, 0.45), WOOD);
+    // A bucket hung under the back
+    add(cyl(0, 7.6, -14.4, 0, 9.6, -14.4, 1.3), WOOD, { mat: (x, y) => abs(y - 8.2) < 0.2 || abs(y - 9.2) < 0.2 ? TYRE : null });
+    return { prims: P, yaw: Math.PI / 4, r: 30, cy: 12, reach: 46, ring: 22, scale: 1 };
+  }
+
+  root.Models = { render, tone, UNITS, STRIDE, townModel, iconWagonModel };
 })(typeof module !== 'undefined' && module.exports ? module.exports : (window.FC = window.FC || {}));

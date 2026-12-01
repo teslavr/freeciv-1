@@ -1,0 +1,23 @@
+Screen recording: attached to this App Review Information section (recorded on iPhone, latest iOS, TestFlight build 1.0 (2)). It starts at app launch and shows a new game, a few turns, the ad consent and an interstitial ad, the locked modern nations, buying Full Version with a Sandbox account, and the unlocked content. The app has no accounts, no login and no user-generated content.
+
+1. Purpose and audience
+Freeciv 1 is a single-player turn-based strategy game (build cities, research technologies, explore, trade and fight AI rivals) for players who like classic 4X strategy and want a full game on a phone, played in portrait mode and fully offline. It is built on Freeciv, the open-source strategy game (GPL v2 or later); the complete source of this app is public at https://github.com/teslavr/freeciv-1.
+
+2. How to use the main features (no login, no sample files needed)
+- Launch → New game: pick a nation, map size and number of rivals → Start.
+- Tap a unit, then an order (move, found city, build road…); tap a city to choose what it builds.
+- "End turn" passes the turn; the AI rivals move.
+- Settings → Save / Load, Language, Purchases (Full Version, No Ads, Restore purchases).
+- Ads: a full-screen interstitial at most every 8 turns (and 4 minutes), starting from turn 10. The Google consent form (in GDPR regions) and the App Tracking Transparency prompt appear at the first end of turn.
+- Paid content: Full Version ($4.99, non-consumable) unlocks the modern nations (marked with a padlock in the nation list), 7 and 8 rivals and the largest map size, and removes ads. No Ads (non-consumable) removes ads only. Locked options open the purchase sheet.
+
+3. External services
+- Google AdMob (Google Mobile Ads SDK) for interstitial ads, with Google User Messaging Platform for consent.
+- Apple StoreKit for the two in-app purchases.
+Nothing else: the game engine and AI run entirely on the device; there is no backend, no analytics service, no AI service and no network play.
+
+4. Regional differences
+The app works the same in every region where it is offered. The only difference is the ad consent form, which Google shows only where the law requires it (EEA, UK, Switzerland). The app is not offered in mainland China or Vietnam.
+
+5. Third-party material
+The game rules, nation names and flags come from Freeciv (GPL v2+), which allows commercial distribution provided the source is published; it is published at the link above, and Settings → About ("Freeciv, license and source code") carries the GPL notice and the source link. All graphics, the interface and the unit and city models are our own. The app is not affiliated with or using the "Civilization" trademark.

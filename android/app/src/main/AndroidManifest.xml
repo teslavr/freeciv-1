@@ -8,6 +8,7 @@
 
     <application
         android:label="Freeciv 1"
+        android:icon="@mipmap/ic_launcher"
         android:allowBackup="true"
         android:hardwareAccelerated="true"
         android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">

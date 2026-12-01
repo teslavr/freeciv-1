@@ -1,12 +1,13 @@
 <!doctype html>
 <!-- The app icon: the settlers' covered wagon, drawn from the game's own solid model (design/models.js).
      scripts/build-icon.sh renders this page with headless Chrome into the 1024 px picture the App Store
-     wants. ?size=N draws it smaller; ?v= picks a variant while the look is being chosen. -->
-<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+     wants. ?size=N draws it smaller; ?v= picks a variant while the look is being chosen.
+     ?layer=bg|fg draws the two layers of the Android adaptive icon (scripts/build-icon.sh android). -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style></head>
 <body><canvas id="c"></canvas>
 <script src="../models.js"></script>
 <script>
-const Q = new URLSearchParams(location.search), S = +(Q.get('size') || 1024), V = Q.get('v') || 'a';
+const Q = new URLSearchParams(location.search), S = +(Q.get('size') || 1024), V = Q.get('v') || 'a', LAYER = Q.get('layer');
 const c = document.getElementById('c'), g = c.getContext('2d');
 c.width = c.height = S; g.scale(S / 1024, S / 1024);
 // Variants: yaw of the wagon (270 = side on, going left), whether the ox pulls it, the canvas band colour, the backdrop
@@ -15,9 +16,12 @@ const VAR = {
   a: { yaw: 270, bg: 'plain', fill: 0.9 },
   b: { yaw: 300, bg: 'field', fill: 0.62 },
 }[V];
+// Android crops the foreground of its icons to a circle of 66 of 108 units: the wagon must fit inside it
+if (LAYER === 'fg') VAR.fill = 0.6;
 
 // Backdrop
-if (VAR.bg === 'field') {
+if (LAYER === 'fg') {
+} else if (VAR.bg === 'field') {
   let sky = g.createLinearGradient(0, 0, 0, 1024); sky.addColorStop(0, '#7fb6d6'); sky.addColorStop(0.45, '#cfe3dc'); sky.addColorStop(0.45, '#86b85a'); sky.addColorStop(1, '#4f8a37');
   g.fillStyle = sky; g.fillRect(0, 0, 1024, 1024);
   // a far line of hills
@@ -28,6 +32,7 @@ if (VAR.bg === 'field') {
   g.fillStyle = bg; g.fillRect(0, 0, 1024, 1024);
 }
 
+if (LAYER === 'bg') { document.title = 'done'; throw 0; }
 // The wagon, rendered at twice the size and halved for smooth edges
 const m = FC.Models.iconWagonModel(); m.yaw = VAR.yaw * Math.PI / 180;
 const R = +(Q.get('r') || 21), SS = 2, box = [-46, -32, 50, 10];

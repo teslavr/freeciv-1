@@ -1,6 +1,17 @@
 # Releasing Freeciv 1 on the App Store
 
-## Where it stands (2026-11-30)
+## Where it stands (2026-12-01)
+
+**Resubmitted on 2026-12-01** with build 3 (new wagon icon). 1.0 had come back under Guideline 2.1
+"Information Needed": App Review wanted a screen recording from a physical iPhone and answers to five
+questions. The recording (a tester's iPhone, TestFlight build 3) is attached to App Review Information;
+the answers are in `docs/store/review/notes-1.0.txt` and in the review notes. To resubmit after such a
+reply: mark the rejected item resolved (PATCH reviewSubmissionItems {resolved: true}), then PATCH the
+review submission {submitted: true}.
+
+TestFlight: internal group "Team"; external group "Public link" (https://testflight.apple.com/join/36YBgNsZ,
+at most 5 testers) opens once Beta App Review approves a build.
+
 
 **Submitted for review on 2026-11-30**: version 1.0 (build 2) with both purchases, released
 automatically once approved. Build 2 is also in TestFlight (internal group "Team").

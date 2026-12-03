@@ -26,7 +26,7 @@ MADE FOR PLAYING ANYWHERE
 • Plays in 14 languages
 
 FULL VERSION
-The game is free to play with short ads between turns. The Full Version — a single purchase, no subscription — unlocks today's nations (more than 200 modern countries), 7 and 8 rivals and the huge map, and removes all ads. Prefer to keep it simple? "No Ads" removes the ads on its own.
+The game is free to play with short ads between turns. The Full Version — a single purchase, no subscription — unlocks today's nations (more than 200 modern countries), 7 and 8 rivals and the huge map, and removes all ads.
 
 FREE AT HEART
 The rules, the AI and the map generator come from Freeciv, the open-source strategy game made by volunteers since 1996. This app is free software under the GNU GPL: its full source code is public.

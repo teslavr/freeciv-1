@@ -2,9 +2,9 @@
    reaches StoreKit and AdMob (ios/App/Sources/Store.swift, Ads.swift). Elsewhere (Android, the browser
    prototype) nothing is locked and no ads are shown; ?store=fake in the browser plays the iOS store.
 
-   Two purchases, each bought once:
-   - premium, the full version: today's countries (Freeciv's group Modern), 7 and 8 rivals, the huge map, no ads
-   - noads: no ads, nothing else
+   One purchase, bought once: premium, the full version: today's countries (Freeciv's group Modern), 7 and 8
+   rivals, the huge map, no ads. Version 1.0 also sold noads (no ads, nothing else); it is no longer offered,
+   but whoever bought it keeps playing without ads.
    Native code answers through window.__fcStore({ t: 'ent' | 'products' | 'bought' | 'failed' | 'ad', ... }). */
 'use strict';
 const STORE = (() => {
@@ -27,8 +27,8 @@ const STORE = (() => {
     if (!fake) return;
     // The browser stand-in for StoreKit and AdMob
     setTimeout(() => {
-      if (cmd === 'hello') receive({ t: 'products', prices: { premium: '$4.99', noads: '$2.99' } }), receive({ t: 'ent', premium: st.premium, noads: st.noads });
-      else if (cmd === 'buy') { receive({ t: 'bought', id: arg }); receive({ t: 'ent', premium: st.premium || arg === 'premium', noads: st.noads || arg === 'noads' }); }
+      if (cmd === 'hello') receive({ t: 'products', prices: { premium: '$4.99' } }), receive({ t: 'ent', premium: st.premium, noads: st.noads });
+      else if (cmd === 'buy') { receive({ t: 'bought', id: arg }); receive({ t: 'ent', premium: st.premium || arg === 'premium', noads: st.noads }); }
       else if (cmd === 'restore') receive({ t: 'ent', premium: st.premium, noads: st.noads, restored: 1 });
       else if (cmd === 'showAd') { toast(L('Реклама (проверка)')); receive({ t: 'ad', state: 'shown' }); setTimeout(() => receive({ t: 'ad', state: 'closed' }), 1500); }
       else if (cmd === 'review') toast(L('Окно оценки (проверка)'));
@@ -46,7 +46,7 @@ const STORE = (() => {
       Object.assign(st.prices, m.prices || {}); refresh();
     } else if (m.t === 'bought') {
       st.busy = '';
-      toast(m.id === 'premium' ? L('Полная версия открыта. Спасибо!') : L('Реклама отключена. Спасибо!'));
+      toast(L('Полная версия открыта. Спасибо!'));
     } else if (m.t === 'failed') {
       st.busy = ''; refresh();
       // Cancelled by the player: nothing to say
@@ -63,32 +63,23 @@ const STORE = (() => {
   // Redraw whatever shows prices or locks
   function refresh() {
     if (!$('#modal').hidden && $('#paywall')) $('#paywall').outerHTML = paywallBody(ui.paywallWhy);
-    if (!$('#modal').hidden && $('#noads')) $('#noads').outerHTML = noAdsBody();
     if (['newgame', 'nations', 'menu', 'settings'].includes(ui.screen)) render();
   }
 
   const lock = '<svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>';
   const price = id => st.prices[id] || '';
-  const buyBtn = (id, name, main) => `<button class="btn tall wide ${main ? 'main' : ''} ${st.busy ? 'off' : ''}" data-act="storeBuy" data-arg="${id}">${price(id) ? L`${name} · ${price(id)}` : name}</button>`;
+  const buyBtn = (id, name) => `<button class="btn tall wide main ${st.busy ? 'off' : ''}" data-act="storeBuy" data-arg="${id}">${price(id) ? L`${name} · ${price(id)}` : name}</button>`;
 
   /* ----- The full version ----- */
   function paywallBody(why) {
     const line = t => `<div class="item" style="background:var(--raised);min-height:0;padding:10px 14px"><span style="color:var(--gold);font-weight:700;margin-right:10px">✓</span><span class="t"><b>${t}</b></span></div>`;
-    const head = why === 'nation' ? L('Современные страны входят в полную версию') : why === 'rivals' ? L('7 и 8 соперников входят в полную версию') : why === 'size' ? L('Огромная карта входит в полную версию') : L('Полная версия');
+    const head = why === 'ads' ? L('Играть без рекламы') : why === 'nation' ? L('Современные страны входят в полную версию') : why === 'rivals' ? L('7 и 8 соперников входят в полную версию') : why === 'size' ? L('Огромная карта входит в полную версию') : L('Полная версия');
     return `<div id="paywall"><h2>${head}</h2><p class="sub" style="font-size:14px">${L('Одна покупка навсегда, без подписки.')}</p>
       <div class="row" style="gap:6px;margin:10px 0">${line(`${STORE.modernCount() || 209} ${plural(STORE.modernCount() || 209, 'современная страна', 'современные страны', 'современных стран')}`)}${line(L('7 и 8 соперников'))}${line(L('Огромная карта'))}${line(L('Без рекламы'))}</div>
-      ${st.premium ? `<p class="sub">${L('Полная версия уже открыта.')}</p>` : buyBtn('premium', L('Купить'), true)}
+      ${st.premium ? `<p class="sub">${L('Полная версия уже открыта.')}</p>` : buyBtn('premium', L('Купить'))}
       <div class="row c2" style="margin-top:8px"><button class="btn tall" data-act="storeRestore">${L('Восстановить')}</button><button class="btn tall" data-act="closeModal">${L('Не сейчас')}</button></div></div>`;
   }
   function paywall(why) { ui.paywallWhy = why || ''; modal(paywallBody(ui.paywallWhy)); call('hello'); }
-
-  /* ----- No ads ----- */
-  function noAdsBody() {
-    return `<div id="noads"><h2>${L('Играть без рекламы')}</h2><p class="sub" style="font-size:14px">${L('Реклама между ходами исчезнет навсегда. Полная версия тоже убирает рекламу и открывает современные страны, 7 и 8 соперников и огромную карту.')}</p>
-      <div class="row" style="margin-top:10px">${buyBtn('noads', L('Без рекламы'), true)}${buyBtn('premium', L('Полная версия'), false)}</div>
-      <div class="row c2" style="margin-top:8px"><button class="btn tall" data-act="storeRestore">${L('Восстановить')}</button><button class="btn tall" data-act="closeModal">${L('Не сейчас')}</button></div></div>`;
-  }
-  function noAds() { modal(noAdsBody()); call('hello'); }
 
   /* ----- Ads between turns ----- */
   const adsOn = () => sells && !st.premium && !st.noads;
@@ -110,7 +101,7 @@ const STORE = (() => {
     const n = get('adsShown', 0);
     if (n % OFFER_EVERY || Date.now() - get('offerAt', 0) < OFFER_GAP_MS) return;
     put('offerAt', Date.now());
-    setTimeout(() => { if ($('#modal').hidden && ui.screen === 'game') noAds(); }, 600);
+    setTimeout(() => { if ($('#modal').hidden && ui.screen === 'game') paywall('ads'); }, 600);
   }
 
   /* ----- Rating ----- */
@@ -138,7 +129,6 @@ const STORE = (() => {
     const row = (act, name, note) => `<button class="item" data-act="${act}"><span class="t"><b>${name}</b><span class="sub">${note}</span></span></button>`;
     return `<div class="label" style="margin-top:8px">${L('Покупки')}</div>
       ${st.premium ? row('storeFull', L('Полная версия'), L('Открыта. Спасибо!')) : row('storeFull', L('Полная версия'), L('Современные страны, 7 и 8 соперников, огромная карта, без рекламы'))}
-      ${adsOn() ? row('storeNoAds', L('Убрать рекламу'), L('Навсегда, одной покупкой')) : ''}
       ${row('storeRestore', L('Восстановить покупки'), L('Если игра стоит на новом телефоне'))}
       ${row('storeRate', L('Оценить игру'), L('Отзыв в App Store помогает игре'))}
       ${privacyRequired ? row('storePrivacy', L('Конфиденциальность рекламы'), L('Согласие на персональную рекламу')) : ''}`;
@@ -149,13 +139,13 @@ const STORE = (() => {
     storeBuy(id) { if (st.busy) return; st.busy = id; refresh(); call('buy', id); if (fake) st.busy = ''; },
     storeRestore() { call('restore'); toast(L('Проверяем покупки…')); },
     storeFull() { paywall(''); },
-    storeNoAds() { noAds(); },
+    storeNoAds() { paywall('ads'); },
     storeRate() { call('rate'); },
     storePrivacy() { call('privacy'); }
   });
   call('hello');
   return {
-    sells, adsOn, optLocked, nationLocked, paywall, noAds, afterEndTurn, onTurn, settingsRows, menuButton, lock,
+    sells, adsOn, optLocked, nationLocked, paywall, afterEndTurn, onTurn, settingsRows, menuButton, lock,
     won() { rateMoment('won'); },
     modernCount: () => (typeof NATIONS !== 'undefined' ? NATIONS.filter(n => n[11]).length : 0),
     get premium() { return st.premium; }, get noads() { return st.noads; }, _st: st

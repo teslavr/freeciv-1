@@ -21,7 +21,7 @@
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>FCAppStoreID</key>
-	<string></string>
+	<string>6840964162</string>
 	<key>FCInterstitialUnit</key>
 	<string>ca-app-pub-1231447427682262/5656949415</string>
 	<key>GADApplicationIdentifier</key>

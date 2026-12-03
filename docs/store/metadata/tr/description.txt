@@ -1,0 +1,32 @@
+Bir yerleşimci kabilesini Taş Devri'nden çıkar ve yıldızlara uzanan bir imparatorluğa dönüştür. Bir tur daha mı? Hadi.
+
+Bu gerçek ve derin bir 4X stratejisi — keşfet, genişle, geliştir, fethet — en baştan telefon için yapıldı. Dikey ekranda, tek elle. Birime dokun, gideceği yere kaydır, turu bitir. Sayaç yok, enerji yok, bekleme yok.
+
+İMPARATORLUĞUNU KENDİ YOLUNLA KUR
+• Şehirler kur, toprağı işle, köyleri büyük başkentlere dönüştür
+• Harikalar inşa et: Piramitler, Büyük Kütüphane, Kolossos ve daha niceleri
+• Bronz işlemeden uzay uçuşuna 87 teknoloji araştır
+• Yönetim biçimini seç: despotluk, monarşi, cumhuriyet, demokrasi ve diğerleri
+
+KARŞILIK VEREN BİR DÜNYA
+• Gerçek strateji yapay zekâsına sahip rakipler: yerleşir, ticaret yapar, entrika çevirir, saldırır
+• Rahat bir başlangıçtan hile yapan rakiplere üç zorluk seviyesi
+• Diplomasi: elçilikler, anlaşmalar, ateşkes, barış, ittifaklar — ya da savaş
+• Fetihle kazan ya da Alfa Centauri'ye ilk uzay gemisini sen gönder
+
+HER OYUN YENİ BİR DÜNYA
+• Her seferinde yeni harita: adalar, kıtalar ya da ikisi birden
+• 1 ila 6 rakip; küçük, orta ya da büyük dünya
+• Tarihten yüzlerce ulus, her birinin kendi şehirleri ve liderleri var
+
+HER YERDE OYNA
+• Tamamen internetsiz: uçakta, metroda, dağda
+• Her tur otomatik kayıt
+• Üç boyutlu görünen şehir ve birimleriyle diorama tarzı harita
+• 14 dilde oynanır
+
+TAM SÜRÜM
+Oyun ücretsizdir, turlar arasında kısa reklamlar vardır. Tam sürüm — tek satın alma, abonelik yok — günümüz ülkelerini (200'den fazla), 7 ve 8 rakibi ve devasa haritayı açar, tüm reklamları kaldırır.
+
+ÖZÜNDE ÖZGÜR
+Kurallar, yapay zekâ ve harita üreteci, gönüllülerin 1996'dan beri geliştirdiği açık kaynaklı strateji oyunu Freeciv'den gelir. Bu uygulama GNU GPL lisanslı özgür yazılımdır: kaynak kodunun tamamı herkese açıktır.

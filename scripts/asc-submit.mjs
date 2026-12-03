@@ -27,7 +27,10 @@ if (!items.length) await api('POST', '/v1/reviewSubmissionItems', { data: { type
 // The API refuses the app's first non-consumables (FIRST_NON_CONSUMABLE_MUST_BE_SUBMITTED_ON_VERSION):
 // those go in by hand — each purchase's page → "Add for Review" → the iOS draft — then Submit there.
 for (const iap of await all(`/v1/apps/${app.id}/inAppPurchasesV2?limit=200`)) {
-  if (iap.attributes.state !== 'READY_TO_SUBMIT') continue;
+  // An approved purchase goes again only when it has new texts (a language added or changed)
+  const fresh = iap.attributes.state === 'APPROVED'
+    && (await all(`/v2/inAppPurchases/${iap.id}/inAppPurchaseLocalizations`)).some(l => l.attributes.state === 'PREPARE_FOR_SUBMISSION');
+  if (iap.attributes.state !== 'READY_TO_SUBMIT' && !fresh) continue;
   try {
     await api('POST', '/v1/inAppPurchaseSubmissions', { data: { type: 'inAppPurchaseSubmissions',
       relationships: { inAppPurchaseV2: { data: { type: 'inAppPurchases', id: iap.id } } } } });

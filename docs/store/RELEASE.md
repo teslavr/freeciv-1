@@ -32,14 +32,23 @@ App Privacy published. Paid Apps agreement active. AdMob: app Freeciv 1
 Left: a TestFlight check on a real iPhone (while in review); the banking warning in Business
 (sanctions-list match, affects payouts); after release, link the app in AdMob and add `app-ads.txt`.
 
-**1.0.1** (after 1.0 is out): `docs/store/metadata` already holds its subtitles with
-"civilization" as a plain word (en "Build a Civilization, Offline", ru "Цивилизация без
-интернета"; not in the name: Civilization is Take-Two's trademark, a name with it reads as a
-knockoff) and keywords repacked around them (en +turn,based,strategy −tech,tree,world;
-ru +игры −мир). 1.0 went out with the old ones ("Turn-Based Strategy Offline", "Пошаговые
-игры без интернета"). Steps: MARKETING_VERSION 1.0.1 and CURRENT_PROJECT_VERSION 3 in
-`ios/App/project.yml`, archive, upload, create version 1.0.1 in App Store Connect, then
-`node scripts/asc-listing.mjs`, attach the build, `node scripts/asc-submit.mjs`.
+**1.0 is live** since 2026-12-01 (build 3, wagon icon, commit 7808fad).
+
+**1.0.1** (build 4, sent to review 2026-12-03, released automatically once approved):
+
+- **One purchase.** The full version ($4.99) is the only thing on sale; "No Ads" is gone from the game, but
+  whoever bought it in 1.0 keeps playing without ads (Store.swift still reads that entitlement).
+  Once 1.0.1 is live: `node scripts/asc-iap.mjs retire-noads` (not before, 1.0 still offers it).
+- **20 store locales**: the 14 languages of the game plus en-GB, en-AU, en-CA, fr-CA, es-MX, pt-PT, each with
+  its own keywords and its own screenshots (`scripts/take-shots.sh`, `scripts/build-shots.sh`).
+- **Keywords.** "Civilization" goes in as a plain word in the subtitles, "civ" in the keywords, never in the
+  name (Take-Two's trademark), and no other game's name anywhere (rule 2.3.7). Apple's own October list
+  (`docs/store/aso/locales/appleads-*.txt`) shows the demand is in "offline games" / "no wifi" (US #26, GB #10,
+  DE #13, TR #9, UA #10, MX #4 among games), so those words are in every locale.
+- Settings → Rate the game opens the store page (FCAppStoreID).
+
+Steps: `scripts/build-ios.sh archive`, `upload`, create version 1.0.1 in App Store Connect,
+`node scripts/asc-listing.mjs`, `asc-shots.mjs`, `asc-iap.mjs`, attach the build, `node scripts/asc-submit.mjs`.
 
 Next versions: `scripts/asc-submit.mjs` sends the prepared version to review. The very first
 purchases cannot go through the API; they were added to the draft from each purchase's page.
@@ -89,7 +98,7 @@ from `docs/store/review/` and family sharing off:
 | Reference name | Product ID | Price | Display name (en / ru) | Description (en / ru) | Screenshot |
 |---|---|---|---|---|---|
 | Full version | app.freeciv1.premium | $4.99 | Full Version / Полная версия | All nations, 8 rivals, the huge map, no ads. / Все страны, 8 соперников, огромная карта, без рекламы (55 characters at most) | iap-premium.jpg |
-| No ads | app.freeciv1.noads | $2.99 | No Ads / Без рекламы | No ads between turns. / Без рекламы между ходами. | iap-noads.jpg |
+| No ads (1.0 only) | app.freeciv1.noads | $2.99 | No Ads / Без рекламы | No ads between turns. / Без рекламы между ходами. | iap-noads.jpg |
 
 Review note for both: *Unlocked on the new-game and nation screens (locked items show a padlock)
 or in Settings → Purchases; "Restore" is on the same screen.*

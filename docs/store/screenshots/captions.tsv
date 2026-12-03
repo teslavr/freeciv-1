@@ -8,6 +8,33 @@ iphone	en-US	6	2-close	Offline. *One hand.* No rush.
 ipad	en-US	1	1-map	A whole *world* on your iPad
 ipad	en-US	2	3-city	Grow *cities*, raise wonders
 ipad	en-US	3	4-research	From bronze to the *stars*
+iphone	en-GB	1	1-map	Build an *empire*, turn by turn
+iphone	en-GB	2	6-nationpick	Lead one of *hundreds* of nations
+iphone	en-GB	3	3-city	Grow *cities*, raise wonders
+iphone	en-GB	4	4-research	From bronze to the *stars*
+iphone	en-GB	5	5-nations	Make *peace*, or make war
+iphone	en-GB	6	2-close	Offline. *One hand.* No rush.
+ipad	en-GB	1	1-map	A whole *world* on your iPad
+ipad	en-GB	2	3-city	Grow *cities*, raise wonders
+ipad	en-GB	3	4-research	From bronze to the *stars*
+iphone	en-AU	1	1-map	Build an *empire*, turn by turn
+iphone	en-AU	2	6-nationpick	Lead one of *hundreds* of nations
+iphone	en-AU	3	3-city	Grow *cities*, raise wonders
+iphone	en-AU	4	4-research	From bronze to the *stars*
+iphone	en-AU	5	5-nations	Make *peace*, or make war
+iphone	en-AU	6	2-close	Offline. *One hand.* No rush.
+ipad	en-AU	1	1-map	A whole *world* on your iPad
+ipad	en-AU	2	3-city	Grow *cities*, raise wonders
+ipad	en-AU	3	4-research	From bronze to the *stars*
+iphone	en-CA	1	1-map	Build an *empire*, turn by turn
+iphone	en-CA	2	6-nationpick	Lead one of *hundreds* of nations
+iphone	en-CA	3	3-city	Grow *cities*, raise wonders
+iphone	en-CA	4	4-research	From bronze to the *stars*
+iphone	en-CA	5	5-nations	Make *peace*, or make war
+iphone	en-CA	6	2-close	Offline. *One hand.* No rush.
+ipad	en-CA	1	1-map	A whole *world* on your iPad
+ipad	en-CA	2	3-city	Grow *cities*, raise wonders
+ipad	en-CA	3	4-research	From bronze to the *stars*
 iphone	ru	1	1-map	Строй *империю* ход за ходом
 iphone	ru	2	6-nationpick	*Сотни* народов на выбор
 iphone	ru	3	3-city	Расти *города*, строй чудеса
@@ -17,3 +44,138 @@ iphone	ru	6	2-close	Без сети. *Одной рукой.* Без спешк�
 ipad	ru	1	1-map	Целый *мир* на твоём iPad
 ipad	ru	2	3-city	Расти *города*, строй чудеса
 ipad	ru	3	4-research	От бронзы до *звёзд*
+iphone	de-DE	1	1-map	Bau dein *Reich*, Runde für Runde
+iphone	de-DE	2	6-nationpick	Führe eine von *Hunderten* Nationen
+iphone	de-DE	3	3-city	Lass *Städte* wachsen, baue Wunder
+iphone	de-DE	4	4-research	Von der Bronze zu den *Sternen*
+iphone	de-DE	5	5-nations	Schließ *Frieden* oder führ Krieg
+iphone	de-DE	6	2-close	Offline. *Eine Hand.* Keine Eile.
+ipad	de-DE	1	1-map	Eine ganze *Welt* auf deinem iPad
+ipad	de-DE	2	3-city	Lass *Städte* wachsen, baue Wunder
+ipad	de-DE	3	4-research	Von der Bronze zu den *Sternen*
+iphone	fr-FR	1	1-map	Bâtis un *empire*, tour par tour
+iphone	fr-FR	2	6-nationpick	Des *centaines* de nations à mener
+iphone	fr-FR	3	3-city	Des *villes* et des merveilles
+iphone	fr-FR	4	4-research	Du bronze aux *étoiles*
+iphone	fr-FR	5	5-nations	Fais la *paix*, ou la guerre
+iphone	fr-FR	6	2-close	Hors ligne. *Une main.* Sans hâte.
+ipad	fr-FR	1	1-map	Tout un *monde* sur ton iPad
+ipad	fr-FR	2	3-city	Des *villes* et des merveilles
+ipad	fr-FR	3	4-research	Du bronze aux *étoiles*
+iphone	fr-CA	1	1-map	Bâtis un *empire*, tour par tour
+iphone	fr-CA	2	6-nationpick	Des *centaines* de nations à mener
+iphone	fr-CA	3	3-city	Des *villes* et des merveilles
+iphone	fr-CA	4	4-research	Du bronze aux *étoiles*
+iphone	fr-CA	5	5-nations	Fais la *paix*, ou la guerre
+iphone	fr-CA	6	2-close	Hors ligne. *Une main.* Sans hâte.
+ipad	fr-CA	1	1-map	Tout un *monde* sur ton iPad
+ipad	fr-CA	2	3-city	Des *villes* et des merveilles
+ipad	fr-CA	3	4-research	Du bronze aux *étoiles*
+iphone	es-ES	1	1-map	Crea un *imperio*, turno a turno
+iphone	es-ES	2	6-nationpick	Lidera una de *cientos* de naciones
+iphone	es-ES	3	3-city	Haz crecer *ciudades* y maravillas
+iphone	es-ES	4	4-research	Del bronce a las *estrellas*
+iphone	es-ES	5	5-nations	Haz la *paz*, o la guerra
+iphone	es-ES	6	2-close	Sin internet. *Una mano.* Sin prisa.
+ipad	es-ES	1	1-map	Todo un *mundo* en tu iPad
+ipad	es-ES	2	3-city	Haz crecer *ciudades* y maravillas
+ipad	es-ES	3	4-research	Del bronce a las *estrellas*
+iphone	es-MX	1	1-map	Crea un *imperio*, turno a turno
+iphone	es-MX	2	6-nationpick	Lidera una de *cientos* de naciones
+iphone	es-MX	3	3-city	Haz crecer *ciudades* y maravillas
+iphone	es-MX	4	4-research	Del bronce a las *estrellas*
+iphone	es-MX	5	5-nations	Haz la *paz*, o la guerra
+iphone	es-MX	6	2-close	Sin internet. *Una mano.* Sin prisa.
+ipad	es-MX	1	1-map	Todo un *mundo* en tu iPad
+ipad	es-MX	2	3-city	Haz crecer *ciudades* y maravillas
+ipad	es-MX	3	4-research	Del bronce a las *estrellas*
+iphone	pt-BR	1	1-map	Crie um *império*, turno a turno
+iphone	pt-BR	2	6-nationpick	Lidere uma de *centenas* de nações
+iphone	pt-BR	3	3-city	Grandes *cidades* e maravilhas
+iphone	pt-BR	4	4-research	Do bronze às *estrelas*
+iphone	pt-BR	5	5-nations	Faça a *paz*, ou a guerra
+iphone	pt-BR	6	2-close	Offline. *Uma mão.* Sem pressa.
+ipad	pt-BR	1	1-map	Um *mundo* inteiro no seu iPad
+ipad	pt-BR	2	3-city	Grandes *cidades* e maravilhas
+ipad	pt-BR	3	4-research	Do bronze às *estrelas*
+iphone	pt-PT	1	1-map	Cria um *império*, turno a turno
+iphone	pt-PT	2	6-nationpick	Lidera uma de *centenas* de nações
+iphone	pt-PT	3	3-city	Grandes *cidades* e maravilhas
+iphone	pt-PT	4	4-research	Do bronze às *estrelas*
+iphone	pt-PT	5	5-nations	Faz a *paz*, ou a guerra
+iphone	pt-PT	6	2-close	Offline. *Uma mão.* Sem pressa.
+ipad	pt-PT	1	1-map	Um *mundo* inteiro no teu iPad
+ipad	pt-PT	2	3-city	Grandes *cidades* e maravilhas
+ipad	pt-PT	3	4-research	Do bronze às *estrelas*
+iphone	it	1	1-map	Crea un *impero*, turno dopo turno
+iphone	it	2	6-nationpick	Guida una di *centinaia* di nazioni
+iphone	it	3	3-city	Grandi *città* e meraviglie
+iphone	it	4	4-research	Dal bronzo alle *stelle*
+iphone	it	5	5-nations	Fai la *pace*, o la guerra
+iphone	it	6	2-close	Offline. *Una mano.* Senza fretta.
+ipad	it	1	1-map	Un *mondo* intero sul tuo iPad
+ipad	it	2	3-city	Grandi *città* e meraviglie
+ipad	it	3	4-research	Dal bronzo alle *stelle*
+iphone	pl	1	1-map	Buduj *imperium*, tura po turze
+iphone	pl	2	6-nationpick	*Setki* narodów do wyboru
+iphone	pl	3	3-city	Rozwijaj *miasta*, wznoś cuda
+iphone	pl	4	4-research	Od brązu do *gwiazd*
+iphone	pl	5	5-nations	Zawrzyj *pokój* albo ruszaj na wojnę
+iphone	pl	6	2-close	Offline. *Jedną ręką.* Bez pośpiechu.
+ipad	pl	1	1-map	Cały *świat* na twoim iPadzie
+ipad	pl	2	3-city	Rozwijaj *miasta*, wznoś cuda
+ipad	pl	3	4-research	Od brązu do *gwiazd*
+iphone	uk	1	1-map	Будуй *імперію* хід за ходом
+iphone	uk	2	6-nationpick	*Сотні* народів на вибір
+iphone	uk	3	3-city	Розвивай *міста*, зводь дива
+iphone	uk	4	4-research	Від бронзи до *зірок*
+iphone	uk	5	5-nations	*Мир*, союз або війна
+iphone	uk	6	2-close	Без мережі. *Однією рукою.* Без поспіху.
+ipad	uk	1	1-map	Цілий *світ* на твоєму iPad
+ipad	uk	2	3-city	Розвивай *міста*, зводь дива
+ipad	uk	3	4-research	Від бронзи до *зірок*
+iphone	tr	1	1-map	Tur tur bir *imparatorluk* kur
+iphone	tr	2	6-nationpick	*Yüzlerce* ulustan birini yönet
+iphone	tr	3	3-city	*Şehirleri* büyüt, harikalar kur
+iphone	tr	4	4-research	Bronzdan *yıldızlara*
+iphone	tr	5	5-nations	*Barış* yap ya da savaş
+iphone	tr	6	2-close	İnternetsiz. *Tek elle.* Acele yok.
+ipad	tr	1	1-map	iPad’inde koca bir *dünya*
+ipad	tr	2	3-city	*Şehirleri* büyüt, harikalar kur
+ipad	tr	3	4-research	Bronzdan *yıldızlara*
+iphone	id	1	1-map	Bangun *kekaisaran*, giliran demi giliran
+iphone	id	2	6-nationpick	Pimpin satu dari *ratusan* bangsa
+iphone	id	3	3-city	Besarkan *kota*, bangun keajaiban
+iphone	id	4	4-research	Dari perunggu ke *bintang*
+iphone	id	5	5-nations	Pilih *damai*, atau perang
+iphone	id	6	2-close	Offline. *Satu tangan.* Santai.
+ipad	id	1	1-map	Seluruh *dunia* di iPad-mu
+ipad	id	2	3-city	Besarkan *kota*, bangun keajaiban
+ipad	id	3	4-research	Dari perunggu ke *bintang*
+iphone	ja	1	1-map	1ターンずつ、*帝国*を築く
+iphone	ja	2	6-nationpick	*数百*の民族から選ぶ
+iphone	ja	3	3-city	*都市*を育て、|不思議を建てる
+iphone	ja	4	4-research	青銅から*星々*へ
+iphone	ja	5	5-nations	*和平*か、戦争か
+iphone	ja	6	2-close	オフライン。|*片手で。*のんびり。
+ipad	ja	1	1-map	iPadに広がる*世界*
+ipad	ja	2	3-city	*都市*を育て、|不思議を建てる
+ipad	ja	3	4-research	青銅から*星々*へ
+iphone	ko	1	1-map	한 턴씩 *제국*을 세우세요
+iphone	ko	2	6-nationpick	*수백* 개의 민족 중 하나로
+iphone	ko	3	3-city	*도시*를 키우고 불가사의를 건설
+iphone	ko	4	4-research	청동에서 *별*까지
+iphone	ko	5	5-nations	*평화*냐, 전쟁이냐
+iphone	ko	6	2-close	오프라인.|*한 손으로.* 느긋하게.
+ipad	ko	1	1-map	iPad에 담긴 온 *세계*
+ipad	ko	2	3-city	*도시*를 키우고 불가사의를 건설
+ipad	ko	3	4-research	청동에서 *별*까지
+iphone	zh-Hans	1	1-map	一回合一回合，建立*帝国*
+iphone	zh-Hans	2	6-nationpick	*数百*个民族任你选择
+iphone	zh-Hans	3	3-city	发展*城市*，建造奇迹
+iphone	zh-Hans	4	4-research	从青铜到*群星*
+iphone	zh-Hans	5	5-nations	*和平*，还是战争
+iphone	zh-Hans	6	2-close	离线。*单手。*不慌不忙。
+ipad	zh-Hans	1	1-map	iPad 上的整个*世界*
+ipad	zh-Hans	2	3-city	发展*城市*，建造奇迹
+ipad	zh-Hans	3	4-research	从青铜到*群星*

@@ -1,0 +1,32 @@
+Führe einen Stamm von Siedlern aus der Steinzeit und mach daraus ein Reich, das nach den Sternen greift. Noch eine Runde? Na los.
+
+Das ist echte, tiefe 4X-Strategie – erkunden, ausbreiten, ausbauen, erobern – von Grund auf fürs Handy gemacht. Im Hochformat, mit einer Hand. Tippe eine Einheit an, wische zum Ziel, beende die Runde. Keine Timer, keine Energie, kein Warten.
+
+BAU DEIN REICH AUF DEINE ART
+• Gründe Städte, bewirtschafte das Land und mach aus Dörfern große Hauptstädte
+• Errichte Weltwunder: die Pyramiden, die Große Bibliothek, den Koloss und viele mehr
+• Erforsche 87 Technologien, von der Bronzeverarbeitung bis zur Raumfahrt
+• Wähle deine Regierungsform: Despotismus, Monarchie, Republik, Demokratie und mehr
+
+EINE WELT, DIE SICH WEHRT
+• Gegner mit echter Strategie-KI, die siedeln, handeln, intrigieren und angreifen
+• Drei Schwierigkeitsstufen, vom sanften Einstieg bis zu Gegnern, die schummeln
+• Diplomatie: Botschaften, Verträge, Waffenstillstand, Frieden, Bündnisse – oder Krieg
+• Gewinne durch Eroberung oder schicke als Erster ein Raumschiff nach Alpha Centauri
+
+JEDES SPIEL EINE NEUE WELT
+• Immer neue Karten: Inseln, Kontinente oder beides
+• 1 bis 6 Gegner, kleine, mittlere oder große Welt
+• Hunderte Nationen der Geschichte, jede mit eigenen Städten und Anführern
+
+ÜBERALL SPIELBAR
+• Komplett offline: im Flugzeug, in der U-Bahn, in den Bergen
+• Speichert automatisch jede Runde
+• Eine Diorama-Karte mit plastischen Städten und Einheiten
+• Spielbar in 14 Sprachen
+
+VOLLVERSION
+Das Spiel ist kostenlos, mit kurzer Werbung zwischen den Runden. Die Vollversion – ein einmaliger Kauf, kein Abo – schaltet die heutigen Länder (über 200), 7 und 8 Gegner und die riesige Karte frei und entfernt die gesamte Werbung.
+
+FREI IM KERN
+Regeln, KI und Kartengenerator stammen aus Freeciv, dem quelloffenen Strategiespiel, das Freiwillige seit 1996 entwickeln. Diese App ist freie Software unter der GNU GPL: Der komplette Quellcode ist öffentlich.

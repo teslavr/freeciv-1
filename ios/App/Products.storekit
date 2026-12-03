@@ -12,17 +12,6 @@
       "productID" : "app.freeciv1.premium",
       "referenceName" : "Full version",
       "type" : "NonConsumable"
-    },
-    {
-      "displayPrice" : "2.99",
-      "familyShareable" : false,
-      "internalID" : "6740000002",
-      "localizations" : [
-        { "description" : "No ads between turns.", "displayName" : "No ads", "locale" : "en_US" }
-      ],
-      "productID" : "app.freeciv1.noads",
-      "referenceName" : "No ads",
-      "type" : "NonConsumable"
     }
   ],
   "settings" : { "_failTransactionsEnabled" : false },

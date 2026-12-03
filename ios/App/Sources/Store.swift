@@ -2,9 +2,10 @@ import Foundation
 import StoreKit
 import UIKit
 
-/// The two purchases, each bought once (StoreKit 2): the full version and no ads.
-/// The page knows them as "premium" and "noads"; in App Store Connect their ids are the bundle id
-/// with ".premium" and ".noads" appended. The page decides what they unlock (design/store.js).
+/// The one purchase on sale, bought once (StoreKit 2): the full version, "premium" to the page.
+/// Version 1.0 also sold "noads"; it is no longer offered but still counts for whoever owns it.
+/// In App Store Connect the ids are the bundle id with ".premium" and ".noads" appended.
+/// The page decides what they unlock (design/store.js).
 @MainActor
 final class Store {
     static let shared = Store()
@@ -13,6 +14,7 @@ final class Store {
     var send: (([String: Any]) -> Void)?
 
     private let ids: [String: String]
+    private let onSale: [String]
     private var products: [String: Product] = [:]
     private var updates: Task<Void, Never>?
     private(set) var premium = UserDefaults.standard.bool(forKey: "store.premium")
@@ -21,6 +23,7 @@ final class Store {
     private init() {
         let bundle = Bundle.main.bundleIdentifier ?? "app"
         ids = ["premium": bundle + ".premium", "noads": bundle + ".noads"]
+        onSale = [bundle + ".premium"]
         // Purchases made elsewhere (another device, Ask to Buy, a refund) arrive here
         updates = Task { [weak self] in
             for await result in Transaction.updates {
@@ -40,8 +43,8 @@ final class Store {
     }
 
     private func loadProducts() async {
-        guard products.count < ids.count else { sendPrices(); return }
-        if let list = try? await Product.products(for: Array(ids.values)) {
+        guard products.count < onSale.count else { sendPrices(); return }
+        if let list = try? await Product.products(for: onSale) {
             for product in list { if let k = key(of: product.id) { products[k] = product } }
         }
         sendPrices()

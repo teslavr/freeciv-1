@@ -26,6 +26,8 @@ for (const loc of fs.readdirSync(META).filter(d => fs.statSync(path.join(META, d
   const infoAttrs = { name: read(loc, 'name.txt'), subtitle: read(loc, 'subtitle.txt'), privacyPolicyUrl: read(loc, 'privacy_url.txt') };
   const verAttrs = { description: read(loc, 'description.txt'), keywords: read(loc, 'keywords.txt'), promotionalText: read(loc, 'promotional_text.txt'),
     supportUrl: read(loc, 'support_url.txt'), marketingUrl: read(loc, 'marketing_url.txt') };
+  // "What's New" exists only from the second version on; the API refuses it for 1.0
+  if (version.attributes.versionString !== '1.0') verAttrs.whatsNew = read(loc, 'release_notes.txt');
   const il = infoLocs.find(x => x.attributes.locale === loc);
   if (il) await api('PATCH', `/v1/appInfoLocalizations/${il.id}`, { data: { type: 'appInfoLocalizations', id: il.id, attributes: infoAttrs } });
   else await api('POST', '/v1/appInfoLocalizations', { data: { type: 'appInfoLocalizations', attributes: { locale: loc, ...infoAttrs }, relationships: { appInfo: { data: { type: 'appInfos', id: info.id } } } } });

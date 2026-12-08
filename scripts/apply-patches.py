@@ -986,6 +986,199 @@ int fcsrv_kill(pid_t pid, int sig)
     ('utility/randseed.c',
      'static bool generate_seed_getentropy(randseed *ret)\n{\n#if HAVE_GETENTROPY\n',
      'static bool generate_seed_getentropy(randseed *ret)\n{\n#if HAVE_GETENTROPY && (!defined(FREECIV_INPROC_SERVER) || defined(HAVE_SYS_RANDOM_H))\n'),
+    # Civilization 1's garrison. Stock Freeciv keeps one soldier in a town and adds more only for
+    # enemies a few moves away, so Hard and Cheating left about half their towns empty at turn 30
+    # (Novice fewer, as it always thinks itself in danger). Civ1 (see the reconstruction in
+    # github.com/sjmelia/civd, ECONOMY.C find_slot and UNITAI.C) keeps size / 4 + 1 defenders whatever
+    # it sees, builds nothing else while short of them, and never moves a fortified one out. Here:
+    # the same norm, one more in the capital's reckoning, and on Hard and Cheating one more in a town
+    # near a neighbour without peace or on a coast such a neighbour can sail to. Freeciv's own
+    # reaction to threats works on top. Measured with scripts/garrisoncheck.py and scripts/aitrial.py.
+    ("ai/default/daimilitary.c",
+     "struct adv_choice *military_advisor_choose_build(struct ai_type *ait,\n",
+     "/**********************************************************************//**\n"
+     "  Can a unit of this type be part of a town's standing garrison?\n"
+     "**************************************************************************/\n"
+     "bool dai_garrison_type(const struct unit_type *ptype)\n"
+     "{\n"
+     "  return !utype_has_flag(ptype, UTYF_CIVILIAN) && 0 < ptype->defense_strength\n"
+     "    && uclass_has_flag(utype_class(ptype), UCF_CAN_OCCUPY_CITY)\n"
+     "    && (utype_has_role(ptype, L_DEFEND_GOOD) || utype_has_role(ptype, L_DEFEND_OK));\n"
+     "}\n"
+     "\n"
+     "/**********************************************************************//**\n"
+     "  How many soldiers of the standing garrison stand in the town.\n"
+     "**************************************************************************/\n"
+     "int dai_garrison_count(const struct city *pcity)\n"
+     "{\n"
+     "  int n = 0;\n"
+     "\n"
+     "  unit_list_iterate(city_tile(pcity)->units, punit) {\n"
+     "    if (unit_owner(punit) == city_owner(pcity) && dai_garrison_type(unit_type_get(punit))) {\n"
+     "      n++;\n"
+     "    }\n"
+     "  } unit_list_iterate_end;\n"
+     "  return n;\n"
+     "}\n"
+     "\n"
+     "/**********************************************************************//**\n"
+     "  Is the town near a neighbour without peace, or on a coast such a\n"
+     "  neighbour can sail to?\n"
+     "**************************************************************************/\n"
+     "static bool dai_city_exposed(const struct civ_map *nmap, struct player *pplayer,\n"
+     "                             const struct city *pcity)\n"
+     "{\n"
+     "  struct advance *sail = advance_by_rule_name(\"Navigation\");\n"
+     "  bool coast = is_terrain_class_near_tile(nmap, city_tile(pcity), TC_OCEAN);\n"
+     "\n"
+     "  players_iterate_alive(aplayer) {\n"
+     "    if (aplayer == pplayer || is_barbarian(aplayer) || NEVER_MET(pplayer, aplayer)\n"
+     "        || pplayers_in_peace(pplayer, aplayer)) {\n"
+     "      continue;\n"
+     "    }\n"
+     "    if (coast && sail != NULL\n"
+     "        && research_invention_state(research_get(aplayer), advance_number(sail)) == TECH_KNOWN) {\n"
+     "      return TRUE;\n"
+     "    }\n"
+     "    city_list_iterate(aplayer->cities, acity) {\n"
+     "      if (real_map_distance(city_tile(pcity), city_tile(acity)) <= 8) {\n"
+     "        return TRUE;\n"
+     "      }\n"
+     "    } city_list_iterate_end;\n"
+     "  } players_iterate_alive_end;\n"
+     "  return FALSE;\n"
+     "}\n"
+     "\n"
+     "/**********************************************************************//**\n"
+     "  How many defenders the town keeps whatever it sees coming.\n"
+     "**************************************************************************/\n"
+     "int dai_garrison_norm(const struct civ_map *nmap, struct player *pplayer,\n"
+     "                      const struct city *pcity)\n"
+     "{\n"
+     "  int norm;\n"
+     "\n"
+     "  if (is_barbarian(pplayer) || !is_ai(pplayer)) {\n"
+     "    return 0;\n"
+     "  }\n"
+     "  norm = city_size_get(pcity) / (is_capital(pcity) ? 3 : 4) + 1;\n"
+     "  if ((pplayer->ai_common.skill_level == AI_LEVEL_HARD\n"
+     "       || pplayer->ai_common.skill_level == AI_LEVEL_CHEATING)\n"
+     "      && dai_city_exposed(nmap, pplayer, pcity)) {\n"
+     "    norm++;\n"
+     "  }\n"
+     "  return norm;\n"
+     "}\n"
+     "\n"
+     "struct adv_choice *military_advisor_choose_build(struct ai_type *ait,\n"),
+    ("ai/default/daimilitary.c",
+     "  } /* Ok, don't need to defend */\n",
+     "  } /* Ok, don't need to defend */\n"
+     "\n"
+     "  /* The standing garrison comes before anything else: an empty town before\n"
+     "   * even an emergency elsewhere, a short one before anything domestic. */\n"
+     "  {\n"
+     "    int norm = dai_garrison_norm(nmap, pplayer, pcity);\n"
+     "    int have = dai_garrison_count(pcity);\n"
+     "\n"
+     "    if (have < norm) {\n"
+     "      struct adv_choice gchoice;\n"
+     "\n"
+     "      adv_init_choice(&gchoice);\n"
+     "      if (dai_process_defender_want(ait, nmap, pplayer, pcity, 100, &gchoice, 0)\n"
+     "          && dai_garrison_type(gchoice.value.utype)) {\n"
+     "        gchoice.want = have == 0 ? DAI_WANT_MILITARY_EMERGENCY : DAI_WANT_DOMESTIC_MAX + 1;\n"
+     "        if (gchoice.want > choice->want) {\n"
+     "          adv_choice_copy(choice, &gchoice);\n"
+     "          adv_choice_set_use(choice, \"garrison\");\n"
+     "        }\n"
+     "      }\n"
+     "      adv_deinit_choice(&gchoice);\n"
+     "    }\n"
+     "  }\n"),
+    ("ai/default/daimilitary.h",
+     "int assess_defense(struct ai_type *ait, struct city *pcity);\n",
+     "int assess_defense(struct ai_type *ait, struct city *pcity);\n"
+     "bool dai_garrison_type(const struct unit_type *ptype);\n"
+     "int dai_garrison_count(const struct city *pcity);\n"
+     "int dai_garrison_norm(const struct civ_map *nmap, struct player *pplayer,\n"
+     "                      const struct city *pcity);\n"),
+    # The garrison is picked first in each town, strongest first, and stays home
+    ("ai/default/daiunit.c",
+     "    martless_unhappy += entertainers; /* We want to use martial law instead\n"
+     "                                       * of entertainers. */\n",
+     "    martless_unhappy += entertainers; /* We want to use martial law instead\n"
+     "                                       * of entertainers. */\n"
+     "\n"
+     "    {\n"
+     "      int norm = dai_garrison_norm(&(wld.map), pplayer, pcity);\n"
+     "\n"
+     "      while (count < norm) {\n"
+     "        int best_want = 0;\n"
+     "        struct unit *best = NULL;\n"
+     "\n"
+     "        unit_list_iterate(pcity->tile->units, punit) {\n"
+     "          if (def_ai_unit_data(punit, ait)->task == AIUNIT_NONE\n"
+     "              && unit_owner(punit) == pplayer\n"
+     "              && dai_garrison_type(unit_type_get(punit))) {\n"
+     "            int want = assess_defense_unit(ait, pcity, punit, FALSE);\n"
+     "\n"
+     "            if (want > best_want || best == NULL) {\n"
+     "              best_want = want;\n"
+     "              best = punit;\n"
+     "            }\n"
+     "          }\n"
+     "        } unit_list_iterate_end;\n"
+     "        if (best == NULL) {\n"
+     "          break;\n"
+     "        }\n"
+     "        total_defense += best_want;\n"
+     "        dai_unit_new_task(ait, best, AIUNIT_DEFEND_HOME, pcity->tile);\n"
+     "        count++;\n"
+     "      }\n"
+     "    }\n"),
+    ("ai/default/daiunit.c",
+     "  if (unit_role_defender(unit_type_get(punit))) {\n"
+     "    /* This is a defending unit that doesn't need to stay put.\n",
+     "  if (unit_role_defender(unit_type_get(punit))\n"
+     "      && unit_data->task != AIUNIT_DEFEND_HOME) {\n"
+     "    /* This is a defending unit that doesn't need to stay put.\n"),
+    # An empty town buys its first defender even from no shields, as a new town needs five to ten
+    # turns to make one. It has to happen here: stock 3.2.6 resets every town's want before
+    # dai_spend_gold() looks at them, so that function never buys anything.
+    ("ai/default/daicity.c",
+     "  city_list_iterate(pplayer->cities, pcity) {\n"
+     "    dai_city_choose_build(ait, pplayer, pcity);\n"
+     "\n",
+     "  city_list_iterate(pplayer->cities, pcity) {\n"
+     "    dai_city_choose_build(ait, pplayer, pcity);\n"
+     "    if (def_ai_city_data(pcity, ait)->choice.type == CT_DEFENDER\n"
+     "        && VUT_UTYPE == pcity->production.kind\n"
+     "        && !pcity->did_buy && pcity->anarchy == 0\n"
+     "        && dai_garrison_count(pcity) == 0\n"
+     "        && dai_garrison_norm(&(wld.map), pplayer, pcity) > 0\n"
+     "        && city_production_buy_gold_cost(pcity) > 0\n"
+     "        && pplayer->economic.gold >= city_production_buy_gold_cost(pcity)) {\n"
+     "      really_handle_city_buy(pplayer, pcity);\n"
+     "    }\n"
+     "\n"),
+    # Stock Freeciv turns a wanted soldier into the barracks that would make it a veteran, at half
+    # the want: a new town that needed its first defender built 30 shields of barracks first and
+    # stood empty for 15 turns or more. A town short of its garrison now builds the soldier.
+    ("ai/default/daimilitary.c",
+     "      || city_production_unit_veteran_level(pcity, choice->value.utype)) {\n"
+     "    return;\n"
+     "  }\n"
+     "\n"
+     "  /*  N.B.: have to check that we haven't already built the building --mck */\n",
+     "      || city_production_unit_veteran_level(pcity, choice->value.utype)) {\n"
+     "    return;\n"
+     "  }\n"
+     "  if (choice->type == CT_DEFENDER\n"
+     "      && dai_garrison_count(pcity) < dai_garrison_norm(&(wld.map), city_owner(pcity), pcity)) {\n"
+     "    return;\n"
+     "  }\n"
+     "\n"
+     "  /*  N.B.: have to check that we haven't already built the building --mck */\n"),
 ]
 
 # The phone interface replaces the client's own graphics: the stub client, which has game

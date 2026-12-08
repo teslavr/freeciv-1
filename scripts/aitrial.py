@@ -101,8 +101,9 @@ def main():
     p.add_argument("--limit", type=int, default=900)
     p.add_argument("--set", action="append", default=[], help="an extra server command, for example 'set foodbox 80'")
     p.add_argument("--stock", action="store_true", help="play on Freeciv without this project's changes (deps/hostsrv/stock)")
+    p.add_argument("--server", help="play on another freeciv-server binary, for comparing a change")
     a = p.parse_args()
-    a.server = os.path.join(HOST, "stock", "bin", "freeciv-server") if a.stock else SERVER
+    a.server = a.server or (os.path.join(HOST, "stock", "bin", "freeciv-server") if a.stock else SERVER)
     a.at = [int(t) for t in a.at.split(",") if int(t) <= a.turns]
     if not os.path.exists(a.server):
         sys.exit("no server: run scripts/build-host-server.sh first")

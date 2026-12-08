@@ -47,6 +47,9 @@ Left: a TestFlight check on a real iPhone (while in review); the banking warning
   DE #13, TR #9, UA #10, MX #4 among games), so those words are in every locale.
 - Settings → Rate the game opens the store page (FCAppStoreID).
 
+**1.0.1 is live.** **1.0.2** (build 5, sent to review 2026-12-08, released automatically once approved):
+computer rivals keep a standing garrison in every town (commit 9bc447a); What's New in all 20 locales.
+
 Steps: `scripts/build-ios.sh archive`, `upload`, create version 1.0.1 in App Store Connect,
 `node scripts/asc-listing.mjs`, `asc-shots.mjs`, `asc-iap.mjs`, attach the build, `node scripts/asc-submit.mjs`.
 

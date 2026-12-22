@@ -19,4 +19,17 @@ final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         window.makeKeyAndVisible()
         self.window = window
     }
+
+    /// The page sends its last statistics when it goes out of sight (design/stats.js). Without a moment
+    /// in the background the request dies with the suspended app, and with it how a player left for good.
+    func sceneDidEnterBackground(_ scene: UIScene) {
+        var task = UIBackgroundTaskIdentifier.invalid
+        let end = {
+            guard task != .invalid else { return }
+            UIApplication.shared.endBackgroundTask(task)
+            task = .invalid
+        }
+        task = UIApplication.shared.beginBackgroundTask(withName: "statistics", expirationHandler: end)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 6, execute: end)
+    }
 }

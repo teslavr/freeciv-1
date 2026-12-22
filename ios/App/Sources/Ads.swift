@@ -1,107 +1,103 @@
+import Appodeal
 import AppTrackingTransparency
-import GoogleMobileAds
+import StackConsentManager
 import UIKit
-import UserMessagingPlatform
 
-/// Interstitial ads between turns (AdMob). The page decides when (design/store.js); this side asks for
-/// consent first (Google's form, shown where the law requires it, then Apple's tracking question),
-/// keeps one ad loaded and shows it on request.
-/// The app id is GADApplicationIdentifier and the ad unit FCInterstitialUnit in Info.plist.
+/// Interstitial ads between turns. Appodeal asks several ad networks (AdMob is one of them) and takes the
+/// best offer. The page decides when to show (design/store.js); this side asks for consent first (Google's
+/// form through Appodeal's consent manager, only where the law requires it, then Apple's tracking
+/// question). After that the SDK keeps an ad loaded by itself and replaces one that is shown or expired.
+/// The app key is AppodealAppKey in Info.plist; GADApplicationIdentifier stays for the AdMob adapter.
 @MainActor
-final class Ads: NSObject, FullScreenContentDelegate {
+final class Ads: NSObject {
     static let shared = Ads()
 
     /// Messages to the page: { t: "ad", state: "shown" | "closed" | "none" } and { t: "privacy", required }
     var send: (([String: Any]) -> Void)?
     weak var host: UIViewController?
 
-    private var started = false
-    private var sdkReady = false
-    private var loading = false
-    private var ad: InterstitialAd?
+    private var asked = false
+    private var sdkStarted = false
 
-    private var unitID: String { (Bundle.main.object(forInfoDictionaryKey: "FCInterstitialUnit") as? String) ?? "" }
+    private let appKey = (Bundle.main.object(forInfoDictionaryKey: "AppodealAppKey") as? String) ?? ""
+    private var consent: ConsentManager { ConsentManager.shared }
 
-    /// The first game of a session asks for this, long before the first ad is due
+    /// The first turn of a session asks for this, long before the first ad is due
     func prepare() {
-        guard !started else { load(); return }
-        started = true
-        let parameters = RequestParameters()
-        ConsentInformation.shared.requestConsentInfoUpdate(with: parameters) { [weak self] _ in
-            Task { @MainActor in
-                guard let self = self else { return }
-                ConsentForm.loadAndPresentIfRequired(from: self.host) { _ in
-                    Task { @MainActor in self.afterConsent() }
-                }
-            }
+        guard !asked, !appKey.isEmpty, host != nil else { return }
+        asked = true
+        let parameters = ConsentUpdateRequestParameters(
+            appKey: appKey, mediationSdkName: "Appodeal", mediationSdkVersion: Appodeal.getVersion(), COPPA: false)
+        Task { [weak self] in
+            guard let self = self else { return }
+            // Without a connection both calls fail and the answer kept from an earlier session decides
+            try? await self.consent.requestConsentInfoUpdate(parameters: parameters)
+            if let host = self.host { try? await self.consent.loadAndPresentIfNeeded(rootViewController: host) }
+            await self.afterConsent()
         }
     }
 
-    private func afterConsent() {
-        send?(["t": "privacy", "required": ConsentInformation.shared.privacyOptionsRequirementStatus == .required])
-        guard ConsentInformation.shared.canRequestAds else { return }
-        let start = { [weak self] in
-            MobileAds.shared.start { _ in
-                Task { @MainActor in
-                    self?.sdkReady = true
-                    self?.load()
-                }
-            }
+    private func afterConsent() async {
+        send?(["t": "privacy", "required": consent.privacyOptionsRequirementStatus == .required])
+        guard consent.status == .obtained || consent.status == .notRequired else {
+            // No answer yet (offline, or the form did not load): the next turn that wants an ad asks again
+            asked = false
+            return
         }
-        if #available(iOS 14.5, *), ATTrackingManager.trackingAuthorizationStatus == .notDetermined {
-            ATTrackingManager.requestTrackingAuthorization { _ in Task { @MainActor in start() } }
-        } else {
-            start()
+        guard !sdkStarted else { return }
+        sdkStarted = true
+        if ATTrackingManager.trackingAuthorizationStatus == .notDetermined, !declinedConsent {
+            _ = await ATTrackingManager.requestTrackingAuthorization()
         }
+        #if DEBUG
+        // Test ads always fill and do not count as real traffic
+        Appodeal.setTestingEnabled(true)
+        Appodeal.setLogLevel(.debug)
+        #endif
+        Appodeal.setInterstitialDelegate(self)
+        Appodeal.initialize(withApiKey: appKey, types: .interstitial)
     }
 
-    private func load() {
-        guard sdkReady, ad == nil, !loading, !unitID.isEmpty, ConsentInformation.shared.canRequestAds else { return }
-        loading = true
-        InterstitialAd.load(with: unitID, request: Request()) { [weak self] ad, _ in
-            Task { @MainActor in
-                guard let self = self else { return }
-                self.loading = false
-                self.ad = ad
-                ad?.fullScreenContentDelegate = self
-            }
-        }
+    /// The form keeps the answer under the standard IAB TCF keys. A player who refused storage on the
+    /// device (purpose 1) has said no; Apple's tracking question right after that would only annoy.
+    private var declinedConsent: Bool {
+        let defaults = UserDefaults.standard
+        guard defaults.integer(forKey: "IABTCF_gdprApplies") == 1 else { return false }
+        return defaults.string(forKey: "IABTCF_PurposeConsents")?.first != "1"
     }
 
     /// Shows the loaded ad; without one the turn simply goes on
     func show() {
-        guard !Store.shared.premium, !Store.shared.noads, let ad = ad, let host = host else {
+        guard !Store.shared.premium, !Store.shared.noads, let host = host, host.presentedViewController == nil,
+              sdkStarted, Appodeal.isReadyForShow(with: .interstitial),
+              Appodeal.showAd(.interstitial, rootViewController: host) else {
             send?(["t": "ad", "state": "none"])
-            load()
+            prepare()
             return
         }
-        ad.present(from: host)
     }
 
-    /// Google's form for changing the consent, which the settings offer where it is required
+    /// The form for changing the consent, which the settings offer where it is required
     func privacyOptions() {
-        ConsentForm.presentPrivacyOptionsForm(from: host) { [weak self] _ in
-            Task { @MainActor in self?.afterConsent() }
+        guard let host = host else { return }
+        Task { [weak self] in
+            guard let self = self else { return }
+            try? await self.consent.showPrivacyOptionsForm(rootViewController: host)
+            await self.afterConsent()
         }
     }
+}
 
-    nonisolated func adWillPresentFullScreenContent(_ ad: FullScreenPresentingAd) {
+extension Ads: AppodealInterstitialDelegate {
+    nonisolated func interstitialWillPresent() {
         Task { @MainActor in self.send?(["t": "ad", "state": "shown"]) }
     }
 
-    nonisolated func adDidDismissFullScreenContent(_ ad: FullScreenPresentingAd) {
-        Task { @MainActor in
-            self.ad = nil
-            self.send?(["t": "ad", "state": "closed"])
-            self.load()
-        }
+    nonisolated func interstitialDidDismiss() {
+        Task { @MainActor in self.send?(["t": "ad", "state": "closed"]) }
     }
 
-    nonisolated func ad(_ ad: FullScreenPresentingAd, didFailToPresentFullScreenContentWithError error: Error) {
-        Task { @MainActor in
-            self.ad = nil
-            self.send?(["t": "ad", "state": "none"])
-            self.load()
-        }
+    nonisolated func interstitialDidFailToPresent() {
+        Task { @MainActor in self.send?(["t": "ad", "state": "none"]) }
     }
 }

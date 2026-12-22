@@ -638,4 +638,12 @@ Object.assign(I18N.dict, {
   "{0}: война с тобой! Их войска могут напасть уже на этом ходу. Проверь гарнизоны у границы.": "{0} : en guerre contre toi ! Leurs troupes peuvent attaquer dès ce tour. Vérifie les garnisons à la frontière.",
   "Тебе объявили войну": "On t’a déclaré la guerre",
   "К странам": "Vers les nations",
+  "Помочь сделать игру лучше?": "Aider à améliorer le jeu ?",
+  "Игра может отправлять анонимную статистику: до какого хода дошла партия, её настройки и на каком экране ты вышел. Так видно, где игра скучная или непонятная.": "Le jeu peut envoyer des statistiques anonymes : le nombre de tours joués, les réglages de la partie et l’écran que tu as quitté. Elles montrent où le jeu est ennuyeux ou peu clair.",
+  "Без имён и рекламных идентификаторов. Передумать можно в настройках.": "Ni noms ni identifiants publicitaires. Tu peux changer d’avis dans les réglages.",
+  "Не отправлять": "Ne pas envoyer",
+  "Отправлять": "Envoyer",
+  "Спасибо!": "Merci !",
+  "Анонимная статистика": "Statistiques anonymes",
+  "Помогает понять, где игру бросают. Если выключить, отправленное удалится": "Montre où les joueurs abandonnent. Les désactiver efface ce qui a été envoyé",
 });

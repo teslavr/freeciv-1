@@ -20,6 +20,17 @@ final class GameViewController: UIViewController, WKScriptMessageHandler, WKNavi
         UIDevice.current.userInterfaceIdiom == .pad ? .all : .portrait
     }
 
+    /// "ios|<version>|store, testflight or debug", for the anonymous statistics (design/stats.js)
+    private static var appInfo: String {
+        let version = (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String) ?? "0"
+        #if DEBUG
+        let from = "debug"
+        #else
+        let from = Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt" ? "testflight" : "store"
+        #endif
+        return "ios|\(version)|\(from)"
+    }
+
     override func loadView() {
         let config = WKWebViewConfiguration()
         let content = WKUserContentController()
@@ -29,6 +40,7 @@ final class GameViewController: UIViewController, WKScriptMessageHandler, WKNavi
           send: l => webkit.messageHandlers.fc.postMessage(String(l)),
           take: () => { const s = window.__fcq.join('\\n'); window.__fcq = []; return s; },
           lang: () => '\(lang)',
+          app: () => '\(Self.appInfo)',
           setLang: c => webkit.messageHandlers.fcLang.postMessage(String(c)),
           dataUrl: () => 'freeciv',
           store: (cmd, arg) => webkit.messageHandlers.fcStore.postMessage({ cmd: String(cmd), arg: String(arg || '') }),

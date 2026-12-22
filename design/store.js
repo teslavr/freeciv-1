@@ -1,5 +1,5 @@
 /* Purchases, ads and the rating request. Only the iOS app sells anything: there FreecivBridge.store()
-   reaches StoreKit and AdMob (ios/App/Sources/Store.swift, Ads.swift). Elsewhere (Android, the browser
+   reaches StoreKit and Appodeal (ios/App/Sources/Store.swift, Ads.swift). Elsewhere (Android, the browser
    prototype) nothing is locked and no ads are shown; ?store=fake in the browser plays the iOS store.
 
    One purchase, bought once: premium, the full version: today's countries (Freeciv's group Modern), 7 and 8
@@ -25,7 +25,7 @@ const STORE = (() => {
   function call(cmd, arg = '') {
     if (native) { B.store(cmd, String(arg)); return; }
     if (!fake) return;
-    // The browser stand-in for StoreKit and AdMob
+    // The browser stand-in for StoreKit and Appodeal
     setTimeout(() => {
       if (cmd === 'hello') receive({ t: 'products', prices: { premium: '$4.99' } }), receive({ t: 'ent', premium: st.premium, noads: st.noads });
       else if (cmd === 'buy') { receive({ t: 'bought', id: arg }); receive({ t: 'ent', premium: st.premium || arg === 'premium', noads: st.noads }); }
@@ -56,6 +56,8 @@ const STORE = (() => {
     } else if (m.t === 'ad') {
       if (m.state === 'shown') { adOpen = true; put('lastAdAt', Date.now()); put('adsShown', get('adsShown', 0) + 1); }
       if (m.state === 'closed' || m.state === 'none') { adOpen = false; if (m.state === 'closed') afterAd(); }
+      // No ad was ready: this place is not lost for another eight turns, the next try comes in two
+      if (m.state === 'none' && G) lastAdTurn = G.turn - AD_EVERY + 2;
     }
   }
   window.__fcStore = receive;
@@ -79,7 +81,7 @@ const STORE = (() => {
       ${st.premium ? `<p class="sub">${L('Полная версия уже открыта.')}</p>` : buyBtn('premium', L('Купить'))}
       <div class="row c2" style="margin-top:8px"><button class="btn tall" data-act="storeRestore">${L('Восстановить')}</button><button class="btn tall" data-act="closeModal">${L('Не сейчас')}</button></div></div>`;
   }
-  function paywall(why) { ui.paywallWhy = why || ''; modal(paywallBody(ui.paywallWhy)); call('hello'); }
+  function paywall(why) { if (window.STATS && STATS.paywall) STATS.paywall(why); ui.paywallWhy = why || ''; modal(paywallBody(ui.paywallWhy)); call('hello'); }
 
   /* ----- Ads between turns ----- */
   const adsOn = () => sells && !st.premium && !st.noads;
@@ -136,7 +138,7 @@ const STORE = (() => {
   const menuButton = () => adsOn() ? `<button class="btn tall wide" style="color:var(--gold)" data-act="storeNoAds">${L('Без рекламы')}</button>` : '';
 
   Object.assign(ACT, {
-    storeBuy(id) { if (st.busy) return; st.busy = id; refresh(); call('buy', id); if (fake) st.busy = ''; },
+    storeBuy(id) { if (st.busy) return; st.busy = id; if (window.STATS) STATS.event('buy', { detail: id }); refresh(); call('buy', id); if (fake) st.busy = ''; },
     storeRestore() { call('restore'); toast(L('Проверяем покупки…')); },
     storeFull() { paywall(''); },
     storeNoAds() { paywall('ads'); },

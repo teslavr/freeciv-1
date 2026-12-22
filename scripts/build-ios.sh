@@ -16,6 +16,9 @@ DATA="$ROOT/deps/build/data-stage/freeciv"
 rm -rf "$UI/freeciv"
 cp -R "$DATA" "$UI/freeciv"
 
+# The ad SDKs (about 1 GB) are downloaded once, for every kind of build
+SPM=(-clonedSourcePackagesDirPath "$ROOT/ios/build/spm")
+
 cd "$ROOT/ios/App"
 xcodegen generate --quiet
 # With an App Store Connect API key (~/.appstoreconnect/freeciv1.json, outside git) no Xcode sign-in is needed
@@ -27,21 +30,21 @@ if [ -f "$CONF" ]; then
 fi
 if [ "$KIND" = sim ]; then
   xcodebuild -project FreecivApp.xcodeproj -scheme FreecivApp -configuration Debug -sdk iphonesimulator \
-    -destination 'generic/platform=iOS Simulator' -derivedDataPath "$ROOT/ios/build/dd" build -quiet
+    -destination 'generic/platform=iOS Simulator' -derivedDataPath "$ROOT/ios/build/dd" "${SPM[@]}" build -quiet
   ls -d "$ROOT/ios/build/dd/Build/Products/Debug-iphonesimulator/FreecivApp.app"
 elif [ "$KIND" = device ]; then
   xcodebuild -project FreecivApp.xcodeproj -scheme FreecivApp -configuration Release -sdk iphoneos \
-    -destination 'generic/platform=iOS' -derivedDataPath "$ROOT/ios/build/dd" -allowProvisioningUpdates build -quiet
+    -destination 'generic/platform=iOS' -derivedDataPath "$ROOT/ios/build/dd" "${SPM[@]}" -allowProvisioningUpdates build -quiet
   ls -d "$ROOT/ios/build/dd/Build/Products/Release-iphoneos/FreecivApp.app"
 elif [ "$KIND" = archive ]; then
   rm -rf "$ROOT/ios/build/Freeciv1.xcarchive"
   xcodebuild -project FreecivApp.xcodeproj -scheme FreecivApp -configuration Release -destination 'generic/platform=iOS' \
-    -archivePath "$ROOT/ios/build/Freeciv1.xcarchive" -derivedDataPath "$ROOT/ios/build/dd-release" -allowProvisioningUpdates "${AUTH[@]}" archive -quiet
+    -archivePath "$ROOT/ios/build/Freeciv1.xcarchive" -derivedDataPath "$ROOT/ios/build/dd-release" "${SPM[@]}" -allowProvisioningUpdates "${AUTH[@]}" archive -quiet
   APP="$ROOT/ios/build/Freeciv1.xcarchive/Products/Applications/FreecivApp.app"
   # A release carries no debug code, no test hooks and the privacy manifest
   ! ls "$APP"/*.debug.dylib >/dev/null 2>&1 || { echo "debug dylib in the archive" >&2; exit 1; }
   [ -f "$APP/PrivacyInfo.xcprivacy" ] || { echo "no privacy manifest" >&2; exit 1; }
-  plutil -p "$APP/Info.plist" | grep -E "CFBundleIdentifier|CFBundleShortVersionString|CFBundleVersion|GADApplicationIdentifier"
+  plutil -p "$APP/Info.plist" | grep -E "CFBundleIdentifier|CFBundleShortVersionString|CFBundleVersion|GADApplicationIdentifier|AppodealAppKey"
   du -sh "$APP"
 elif [ "$KIND" = upload ]; then
   xcodebuild -exportArchive -archivePath "$ROOT/ios/build/Freeciv1.xcarchive" -exportOptionsPlist "$ROOT/ios/ExportOptions.plist" \

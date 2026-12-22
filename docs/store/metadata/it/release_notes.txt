@@ -1,1 +1,1 @@
-Gli avversari controllati dal computer ora difendono le loro città: ogni città mantiene una guarnigione che cresce con essa, e una città vuota arruola prima di tutto un difensore. Gli imperi rivali sono più difficili da conquistare e crescono più in fretta.
+Gli annunci ora arrivano tramite una nuova piattaforma pubblicitaria. Il gioco può anche inviare statistiche anonime che ci aiutano a migliorarlo: prima chiede, non invia nulla senza il tuo consenso e puoi disattivarle nelle impostazioni.

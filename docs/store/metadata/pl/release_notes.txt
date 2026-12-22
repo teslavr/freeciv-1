@@ -1,1 +1,1 @@
-Przeciwnicy komputerowi bronią teraz swoich miast: każde miasto utrzymuje garnizon, który rośnie wraz z nim, a puste miasto najpierw wystawia obrońcę. Wrogie imperia trudniej teraz podbić i szybciej się rozwijają.
+Reklamy pochodzą teraz z nowej platformy reklamowej. Gra może też wysyłać anonimowe statystyki, które pomagają nam ją ulepszać: najpierw pyta, bez zgody niczego nie wysyła, a wyłączyć je można w ustawieniach.

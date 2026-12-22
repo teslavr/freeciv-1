@@ -5,9 +5,10 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 UI="$1"
 mkdir -p "$UI"
-# native.js connects the page to the engine; store.js adds purchases and ads (they only exist in the iOS app)
-sed 's#^</html>#<script src="native.js"></script>\n<script src="store.js"></script>\n</html>#' "$ROOT/design/prototype.html" > "$UI/index.html"
-cp "$ROOT/design/native.js" "$ROOT/design/store.js" "$UI/"
+# native.js connects the page to the engine; store.js adds purchases and ads (they only exist in the iOS app);
+# stats.js sends anonymous statistics once the player agrees
+sed 's#^</html>#<script src="native.js"></script>\n<script src="store.js"></script>\n<script src="stats.js"></script>\n</html>#' "$ROOT/design/prototype.html" > "$UI/index.html"
+cp "$ROOT/design/native.js" "$ROOT/design/store.js" "$ROOT/design/stats.js" "$UI/"
 # Interface languages: the switch and one dictionary per language
 cp "$ROOT/design/i18n.js" "$UI/i18n.js"
 rm -rf "$UI/lang"

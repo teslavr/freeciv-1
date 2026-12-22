@@ -50,6 +50,22 @@ Left: a TestFlight check on a real iPhone (while in review); the banking warning
 **1.0.1 is live.** **1.0.2** (build 5, sent to review 2026-12-08, released automatically once approved):
 computer rivals keep a standing garrison in every town (commit 9bc447a); What's New in all 20 locales.
 
+**1.0.2 is live** since 2026-12-09.
+
+**1.0.3** (build 6, in preparation 2026-12-22): ads through Appodeal, and anonymous statistics.
+
+- **Appodeal instead of AdMob alone** (`ios/App/Sources/Ads.swift`; one SPM adapter per network in `project.yml`).
+  Why: in the week to 2026-12-21 AdMob matched 11% of 947 requests, but 840 of them came from Russia, where Google
+  serves nothing; everywhere else it matched all 107. Yandex is the network that can fill those, so look at Russia
+  first when judging the change. Dashboard: app.appodeal.com, the same account as Pro Metronome. The public app key is
+  `AppodealAppKey` in Info.plist; `GADApplicationIdentifier` stays because AdMob is one of the networks and serves
+  the consent form. `app-ads.txt` on teslavr.github.io already has Appodeal's lines (shared by all the apps).
+  Debug builds ask for test ads. When no ad is ready, the game tries again two turns later (`design/store.js`).
+- **Anonymous statistics** (`design/stats.js`; asked once in the menu, off until the player agrees). The worker and
+  the dashboard are live since 2026-12-21. Debug builds send nothing; to test, set `stats.url` in localStorage.
+- Before submitting: push `docs/privacy.html`; in App Privacy add what `PrivacyInfo.xcprivacy` lists (Analytics, not
+  linked, not tracking); review notes are `docs/store/review/notes-1.0.3.txt`.
+
 Steps: `scripts/build-ios.sh archive`, `upload`, create version 1.0.1 in App Store Connect,
 `node scripts/asc-listing.mjs`, `asc-shots.mjs`, `asc-iap.mjs`, attach the build, `node scripts/asc-submit.mjs`.
 

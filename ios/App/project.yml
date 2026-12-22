@@ -6,16 +6,44 @@ options:
     iOS: "15.0"
   createIntermediateGroups: true
 packages:
-  GoogleMobileAds:
-    url: https://github.com/googleads/swift-package-manager-google-mobile-ads
-    from: 12.0.0
-  UserMessagingPlatform:
-    url: https://github.com/googleads/swift-package-manager-google-user-messaging-platform
-    from: 3.0.0
+  # Appodeal mediation and one adapter per ad network it may buy from.
+  AppodealSDK:
+    url: https://github.com/appodeal/Appodeal-Swift-Package.git
+    from: 4.4.3
+  AppodealGoogle:
+    url: https://github.com/appodeal/Appodeal-Swift-Package-Google.git
+    from: 13120000.0.1
+  AppodealBidMachine:
+    url: https://github.com/appodeal/Appodeal-Swift-Package-BidMachine.git
+    from: 3080200.0.0
+  AppodealIAB:
+    url: https://github.com/appodeal/Appodeal-Swift-Package-IAB.git
+    from: 4040101.0.0
+  AppodealAppLovin:
+    url: https://github.com/appodeal/Appodeal-Swift-Package-AppLovin.git
+    from: 13070000.0.0
+  AppodealMintegral:
+    url: https://github.com/appodeal/Appodeal-Swift-Package-Mintegral.git
+    from: 8010601.0.0
+  AppodealUnityAds:
+    url: https://github.com/appodeal/Appodeal-Swift-Package-UnityAds.git
+    from: 4210000.0.0
+  AppodealVungle:
+    url: https://github.com/appodeal/Appodeal-Swift-Package-Vungle.git
+    from: 7080000.0.0
+  AppodealInMobi:
+    url: https://github.com/appodeal/Appodeal-Swift-Package-InMobi.git
+    from: 11050000.0.0
+  AppodealDTExchange:
+    url: https://github.com/appodeal/Appodeal-Swift-Package-DTExchange.git
+    from: 8050200.0.0
+  AppodealYandex:
+    url: https://github.com/appodeal/Appodeal-Swift-Package-Yandex.git
+    from: 8070000.0.0
 settings:
   base:
-    MARKETING_VERSION: "1.0.2"
-    CURRENT_PROJECT_VERSION: "5"
+    MARKETING_VERSION: "1.0.3"
+    CURRENT_PROJECT_VERSION: "6"
     DEVELOPMENT_TEAM: J6M4QH9XV9
     CODE_SIGN_STYLE: Automatic
 targets:
@@ -23,9 +51,28 @@ targets:
     type: application
     platform: iOS
     dependencies:
-      - package: GoogleMobileAds
-      - package: UserMessagingPlatform
-        product: GoogleUserMessagingPlatform
+      - package: AppodealSDK
+        product: AppodealSDK
+      - package: AppodealGoogle
+        product: APDGoogleAdMobAdapter
+      - package: AppodealBidMachine
+        product: AppodealBidMachineAdapter
+      - package: AppodealIAB
+        product: AppodealIABAdapter
+      - package: AppodealAppLovin
+        product: AppodealAppLovinAdapter
+      - package: AppodealMintegral
+        product: AppodealMintegralAdapter
+      - package: AppodealUnityAds
+        product: AppodealUnityAdapter
+      - package: AppodealVungle
+        product: AppodealVungleAdapter
+      - package: AppodealInMobi
+        product: AppodealInMobiAdapter
+      - package: AppodealDTExchange
+        product: AppodealDTExchangeAdapter
+      - package: AppodealYandex
+        product: AppodealYandexAdapter
     # Purchases run against Products.storekit when the app is started from Xcode
     scheme:
       storeKitConfiguration: Products.storekit

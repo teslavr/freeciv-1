@@ -1,1 +1,1 @@
-Os rivais controlados pelo computador agora defendem suas cidades: cada cidade mantém uma guarnição que cresce com ela, e uma cidade vazia recruta primeiro um defensor. Os impérios rivais estão mais difíceis de conquistar e crescem mais rápido.
+Os anúncios agora vêm de uma nova plataforma de publicidade. O jogo também pode enviar estatísticas anônimas que nos ajudam a melhorá-lo: ele pergunta antes, não envia nada sem a sua permissão e você pode desativá-las nas configurações.

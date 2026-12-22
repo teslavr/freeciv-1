@@ -1,1 +1,1 @@
-Les rivaux contrôlés par l'ordinateur défendent désormais leurs villes : chaque ville garde une garnison qui grandit avec elle, et une ville vide lève d'abord un défenseur. Les empires rivaux sont plus difficiles à conquérir et se développent plus vite.
+Les publicités passent désormais par une nouvelle plateforme. Le jeu peut aussi envoyer des statistiques anonymes qui nous aident à l'améliorer : il demande d'abord, n'envoie rien sans votre accord, et vous pouvez les désactiver dans les paramètres.

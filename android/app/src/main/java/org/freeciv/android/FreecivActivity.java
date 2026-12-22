@@ -10,6 +10,7 @@ import android.content.MutableContextWrapper;
 import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.os.Bundle;
 import android.os.Process;
@@ -217,6 +218,16 @@ public class FreecivActivity extends Activity {
         @JavascriptInterface
         public String lang() {
             return lang;
+        }
+
+        /** Platform, version and origin, for the anonymous statistics (design/stats.js). */
+        @JavascriptInterface
+        public String app() {
+            try {
+                return "android|" + app.getPackageManager().getPackageInfo(app.getPackageName(), 0).versionName + "|apk";
+            } catch (PackageManager.NameNotFoundException e) {
+                return "android|0|apk";
+            }
         }
 
         /** Stores the language and starts the app again: the client can run only once per process. */

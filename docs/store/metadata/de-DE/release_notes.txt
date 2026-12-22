@@ -1,1 +1,1 @@
-Computergegner verteidigen jetzt ihre Städte: Jede Stadt hält eine Garnison, die mit ihrer Größe wächst, und eine leere Stadt stellt zuerst einen Verteidiger auf. Gegnerische Reiche sind schwerer zu erobern und wachsen schneller.
+Werbung kommt jetzt über eine neue Werbeplattform. Außerdem kann das Spiel anonyme Statistiken senden, die uns helfen, es zu verbessern: Es fragt vorher, sendet ohne deine Zustimmung nichts, und du kannst es in den Einstellungen abschalten.

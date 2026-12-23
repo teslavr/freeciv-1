@@ -52,7 +52,8 @@ computer rivals keep a standing garrison in every town (commit 9bc447a); What's 
 
 **1.0.2 is live** since 2026-12-09.
 
-**1.0.3** (build 6, in preparation 2026-12-22): ads through Appodeal, and anonymous statistics.
+**1.0.3** (build 6) **submitted on 2026-12-23**, releases itself once approved: ads through Appodeal, and anonymous
+statistics.
 
 - **Appodeal instead of AdMob alone** (`ios/App/Sources/Ads.swift`; one SPM adapter per network in `project.yml`).
   Why: in the week to 2026-12-21 AdMob matched 11% of 947 requests, but 840 of them came from Russia, where Google
@@ -61,10 +62,14 @@ computer rivals keep a standing garrison in every town (commit 9bc447a); What's 
   `AppodealAppKey` in Info.plist; `GADApplicationIdentifier` stays because AdMob is one of the networks and serves
   the consent form. `app-ads.txt` on teslavr.github.io already has Appodeal's lines (shared by all the apps).
   Debug builds ask for test ads. When no ad is ready, the game tries again two turns later (`design/store.js`).
+  Appodeal's consent manager (4.4.3) keeps saying "required" after the player answers Google's form, so `Ads.swift`
+  also asks Google's `canRequestAds`; without it a new player in the EEA got no ads in the first session.
+  Checked in the simulator on 2026-12-23: agreeing and refusing both lead to a test ad. If "Add App" in the Appodeal
+  dashboard opens the metronome's onboarding, press Finish Onboarding there first.
 - **Anonymous statistics** (`design/stats.js`; asked once in the menu, off until the player agrees). The worker and
   the dashboard are live since 2026-12-21. Debug builds send nothing; to test, set `stats.url` in localStorage.
-- Before submitting: push `docs/privacy.html`; in App Privacy add what `PrivacyInfo.xcprivacy` lists (Analytics, not
-  linked, not tracking); review notes are `docs/store/review/notes-1.0.3.txt`.
+- The privacy policy (`docs/privacy.html`) and App Privacy cover both; review notes are
+  `docs/store/review/notes-1.0.3.txt`.
 
 Steps: `scripts/build-ios.sh archive`, `upload`, create version 1.0.1 in App Store Connect,
 `node scripts/asc-listing.mjs`, `asc-shots.mjs`, `asc-iap.mjs`, attach the build, `node scripts/asc-submit.mjs`.

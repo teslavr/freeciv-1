@@ -40,6 +40,10 @@ packages:
   AppodealYandex:
     url: https://github.com/appodeal/Appodeal-Swift-Package-Yandex.git
     from: 8070000.0.0
+  # Google's consent form, which Appodeal also uses; Ads.swift reads its state directly
+  UserMessagingPlatform:
+    url: https://github.com/googleads/swift-package-manager-google-user-messaging-platform
+    from: 3.0.0
 settings:
   base:
     MARKETING_VERSION: "1.0.3"
@@ -73,6 +77,8 @@ targets:
         product: AppodealDTExchangeAdapter
       - package: AppodealYandex
         product: AppodealYandexAdapter
+      - package: UserMessagingPlatform
+        product: GoogleUserMessagingPlatform
     # Purchases run against Products.storekit when the app is started from Xcode
     scheme:
       storeKitConfiguration: Products.storekit

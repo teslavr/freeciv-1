@@ -2,6 +2,7 @@ import Appodeal
 import AppTrackingTransparency
 import StackConsentManager
 import UIKit
+import UserMessagingPlatform
 
 /// Interstitial ads between turns. Appodeal asks several ad networks (AdMob is one of them) and takes the
 /// best offer. The page decides when to show (design/store.js); this side asks for consent first (Google's
@@ -39,7 +40,10 @@ final class Ads: NSObject {
 
     private func afterConsent() async {
         send?(["t": "privacy", "required": consent.privacyOptionsRequirementStatus == .required])
-        guard consent.status == .obtained || consent.status == .notRequired else {
+        // Appodeal's manager still says "required" right after the player answers Google's form;
+        // Google's own state knows the answer at once
+        guard consent.status == .obtained || consent.status == .notRequired
+                || ConsentInformation.shared.canRequestAds else {
             // No answer yet (offline, or the form did not load): the next turn that wants an ad asks again
             asked = false
             return
